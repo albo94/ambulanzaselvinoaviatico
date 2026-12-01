@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-11-30T02:43:07+01:00",
+ "aggiornato": "2026-12-01T02:43:23+01:00",
  "annoCorrente": 2026,
  "anni": [
   2019,
@@ -1175,10 +1175,10 @@
     354,
     114,
     162,
-    119,
+    151,
     0
    ],
-   "totale": 1885,
+   "totale": 1917,
    "parziale": true
   }
  ],
@@ -1201,7 +1201,7 @@
    "tipo": "Amministrazione",
    "valori": [
     275,
-    320
+    352
    ]
   },
   {
@@ -1257,22 +1257,22 @@
   },
   {
    "anno": 2026,
-   "ore": 15941,
-   "oreTutti": 29005,
-   "giorni": 333,
-   "al": "2026-11-29"
+   "ore": 15975,
+   "oreTutti": 29077,
+   "giorni": 334,
+   "al": "2026-11-30"
   }
  ],
  "confronto": {
-  "finoAMese": 11,
-  "giorno": 30,
+  "finoAMese": 12,
+  "giorno": 1,
   "missioni": {
-   "prec": 449,
-   "corr": 494
+   "prec": 519,
+   "corr": 496
   },
   "ore": {
-   "prec": 1560,
-   "corr": 1885
+   "prec": 1621,
+   "corr": 1917
   }
  }
 }
