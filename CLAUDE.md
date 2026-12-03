@@ -16,6 +16,7 @@ Repository: `https://github.com/albo94/ambulanzaselvinoaviatico`
 ├── numeri.html         – Dashboard statistiche pubblica (vedi sezione dedicata)
 ├── sciesopoli/         – Pagina nascosta: modulo di manleva visitatori (vedi *Pagine nascoste*)
 ├── checklist/          – Pagina nascosta: check list dei mezzi, uso interno (vedi *Pagine nascoste*)
+├── gestionale/         – Pagina nascosta: gestionale missioni, GENERATA (vedi *Pagine nascoste*)
 ├── sitemap.xml
 ├── robots.txt
 ├── llms.txt            – Fatti essenziali per i motori generativi (vedi *SEO*)
@@ -260,7 +261,7 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
 
 ## Pagine nascoste (fuori dal menu)
 
-Due pagine del sito **non** sono raggiungibili dalla navigazione, **non** stanno in
+Tre pagine del sito **non** sono raggiungibili dalla navigazione, **non** stanno in
 `sitemap.xml` e portano `<meta name="robots" content="noindex, nofollow, noarchive">`.
 Ci si arriva solo con un link diretto o un QR code.
 
@@ -271,6 +272,19 @@ Ci si arriva solo con un link diretto o un QR code.
 C'era anche `quiz60.html`, il quiz del 60° AVIS: **rimosso il 22/10/2026** perché non si
 usa più. Chi apre un vecchio link o QR code finisce sulla `404.html`. Resta nella storia
 di git se mai servisse.
+
+### `gestionale/index.html` — gestionale missioni (dal 03/12/2026)
+
+- **Non modificarla a mano: è generata** da
+  `PROGRAMMA GESTIONE MISSIONI/script/genera_gestionale_sito.py` partendo da `Index.html`,
+  `Stile.html` e `App.html` della web app (`PROGRAMMA GESTIONE MISSIONI/web-app/`). Dopo ogni
+  modifica di quei file: rilanciare lo script, poi commit e push qui
+- È la stessa pagina della web app Apps Script, ma invece di `google.script.run` chiama il
+  `doPost` della web app con una POST senza cookie in `text/plain` (come la check list). Serve perché
+  sui telefoni con più account Google la pagina su `script.google.com` dà "Impossibile aprire il file
+  in questo momento". Il `doPost` accetta solo le 4 funzioni della pagina (`apiStaff` = nickname per
+  i menu, e i tre salvataggi): niente che restituisca dati del foglio
+- Deployment della web app: `AKfycbzwrxy9…` (`URL_EXEC` nello script), @7 dal 03/12/2026
 
 ### `sciesopoli/index.html` — modulo di manleva dei visitatori di Sciesopoli
 Modulo digitale che sostituisce il cartaceo del Comune di Selvino per l'accesso al
