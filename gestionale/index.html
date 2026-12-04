@@ -254,6 +254,10 @@ html, body {
 }
 
 .time-field { font-family: 'Cascadia Code', 'Courier New', monospace; letter-spacing: .5px; }
+/* Calendario / orologio: input nativo trasparente sopra l'icona (04/12/2026) */
+.selettore-btn { position: relative; overflow: hidden; cursor: pointer; min-width: 46px; justify-content: center; }
+.selettore-btn input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.selettore-btn input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 
 /* ═══════════════════════════════════════════════
    UPLOAD AREA
@@ -1198,16 +1202,53 @@ html, body {
 // text/plain per non far partire la richiesta preliminare CORS. Generata da
 // PROGRAMMA GESTIONE MISSIONI/script/genera_gestionale_sito.py: non modificarla a mano.
 const URL_EXEC = 'https://script.google.com/macros/s/AKfycbzwrxy9I0zH-dTlBojbt2-LxqrY0MWPHPOVJVwjsV7SMxoi9_GmRJYE1Kd54JOSTsoNMg/exec';
+// 04/12/2026: Apps Script a volte non risponde per 20-60 s (anche alle chiamate piu' semplici,
+// lato Google). Per questo ogni richiesta ha un tempo massimo e le letture partono "in parallelo":
+// se la prima tarda, dopo 5 s ne parte un'altra, e vince la prima risposta. I salvataggi NO:
+// una sola richiesta (ripeterla potrebbe scrivere due volte la stessa riga), attesa lunga.
+async function _gsUnaVolta(fn, args, ms) {
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), ms);
+  try {
+    const r = await fetch(URL_EXEC, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ fn, args }),
+      credentials: 'omit',
+      redirect: 'follow',
+      signal: ac.signal,
+    });
+    if (!r.ok) throw new Error('il server ha risposto ' + r.status);
+    const testo = await r.text();
+    try { return JSON.parse(testo); } catch (_) { throw new Error('risposta non valida dal server'); }
+  } catch (e) {
+    if (e && e.name === 'AbortError') throw new Error('il server non ha risposto entro ' + Math.round(ms / 1000) + ' s');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const _SOLO_LETTURA = { apiStaff: true };
 async function _gs(fn, ...args) {
-  const r = await fetch(URL_EXEC, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ fn, args }),
-    credentials: 'omit',
-    redirect: 'follow',
+  if (!_SOLO_LETTURA[fn]) {
+    try {
+      return await _gsUnaVolta(fn, args, 120000);
+    } catch (e) {
+      throw new Error(e.message + '. Prima di riprovare controlla nel foglio se la riga è stata salvata');
+    }
+  }
+  return new Promise((ok, ko) => {
+    const N = 4;
+    let finite = 0, vinto = false, ultimo = null;
+    for (let i = 0; i < N; i++) {
+      setTimeout(() => {
+        if (vinto) { finite++; return; }
+        _gsUnaVolta(fn, args, 25000).then(
+          r => { if (!vinto) { vinto = true; ok(r); } },
+          e => { ultimo = e; if (++finite === N && !vinto) ko(ultimo); });
+      }, i * 5000);
+    }
   });
-  if (!r.ok) throw new Error('il server ha risposto ' + r.status);
-  return r.json();
 }
 
 const _API = {
@@ -1420,6 +1461,9 @@ document.addEventListener('DOMContentLoaded', () => {
     el.addEventListener('input', () => autoFormatTime(el));
   });
 
+  // Calendario e orologio del telefono accanto a date e orari (04/12/2026)
+  _aggiungiSelettori();
+
   // Form submit
   document.getElementById('form-missione').addEventListener('submit', e => {
     e.preventDefault();
@@ -1494,21 +1538,43 @@ function _initAllStaffSelects() {
   });
 }
 
+// Elenco volontari: prima la copia salvata sul telefono (menu pieni subito), poi il server,
+// con tre tentativi (al primo avvio Apps Script puo' metterci 5-10 s o rispondere con un errore).
+// Prima del 04/12/2026 un errore lasciava i menu vuoti senza dire niente.
+const STAFF_CACHE = 'gm-staff';
 async function loadStaff() {
   try {
-    const res = await _gs('apiStaff');
-    if (res.success && res.staff.length) {
-      _staffList = res.staff;
-      _populateStaffSelects();
-    }
+    const salvato = JSON.parse(localStorage.getItem(STAFF_CACHE) || 'null');
+    if (Array.isArray(salvato) && salvato.length) { _staffList = salvato; _populateStaffSelects(); }
   } catch (_) {}
+  let ultimoErrore = '';
+  for (const attesa of [0, 2000, 5000]) {
+    if (attesa) await new Promise(r => setTimeout(r, attesa));
+    try {
+      const res = await _gs('apiStaff');
+      if (res && res.success && res.staff && res.staff.length) {
+        _staffList = res.staff;
+        _populateStaffSelects();
+        try { localStorage.setItem(STAFF_CACHE, JSON.stringify(res.staff)); } catch (_) {}
+        return;
+      }
+      ultimoErrore = (res && res.message) || 'elenco vuoto';
+    } catch (e) {
+      ultimoErrore = (e && e.message) || String(e);
+    }
+  }
+  showToast(_staffList.length
+    ? 'Elenco volontari non aggiornato (uso quello salvato): ' + ultimoErrore
+    : 'Elenco volontari non caricato: ' + ultimoErrore + '. Ricarica la pagina.', 'error');
 }
 
 function _populateStaffSelects() {
   STAFF_IDS.forEach(id => {
     const ts = _tsMap[id];
     if (!ts) return;
+    const scelto = ts.getValue();           // non perdere chi era gia' selezionato
     ts.clearOptions();
+    if (scelto) ts.addOption({ value: scelto, text: scelto });
     _staffList.forEach(name => ts.addOption({ value: name, text: name }));
     ts.refreshOptions(false);
   });
@@ -1925,6 +1991,63 @@ function showToast(msg, type = 'info') {
     <button class="toast-close" onclick="this.parentElement.remove()"><i class="bi bi-x-lg"></i></button>`;
   document.getElementById('toast-container').appendChild(el);
   setTimeout(() => el.remove(), 5000);
+}
+
+// ── Calendario / orologio ───────────────────────────────────
+// Accanto al campo di testo (che resta: si puo' sempre scrivere a mano) un pulsante con
+// sopra un <input type=date|time> trasparente: toccandolo il telefono apre il suo
+// selettore. La scelta viene riscritta nel formato che il server si aspetta
+// (gg/mm/aaaa, hh.mm.ss). Se il campo e' vuoto il selettore parte da oggi / adesso.
+const _p2 = n => String(n).padStart(2, '0');
+function _testoInIso(tipo, v) {
+  v = (v || '').trim();
+  if (tipo === 'date') {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+    if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+    const d = new Date();
+    return `${d.getFullYear()}-${_p2(d.getMonth() + 1)}-${_p2(d.getDate())}`;
+  }
+  const m = /^(\d{1,2})[.:](\d{2})(?:[.:](\d{2}))?$/.exec(v);
+  if (m) return `${_p2(m[1])}:${m[2]}:${m[3] || '00'}`;
+  const d = new Date();
+  return `${_p2(d.getHours())}:${_p2(d.getMinutes())}:00`;
+}
+function _isoInTesto(tipo, v) {
+  if (!v) return '';
+  if (tipo === 'date') { const [a, me, g] = v.split('-'); return `${g}/${me}/${a}`; }
+  const [h, mi, s] = v.split(':');
+  return `${h}.${mi}.${s || '00'}`;
+}
+function _aggiungiSelettori() {
+  const campi = [...document.querySelectorAll('#m-data, #mn-data, #a-data')].map(el => [el, 'date'])
+    .concat([...document.querySelectorAll('.time-field')].map(el => [el, 'time']));
+  campi.forEach(([campo, tipo]) => {
+    const gruppo = document.createElement('div');
+    gruppo.className = 'input-group';
+    campo.parentNode.insertBefore(gruppo, campo);
+    gruppo.appendChild(campo);
+    const btn = document.createElement('span');
+    btn.className = 'input-group-text selettore-btn';
+    btn.title = tipo === 'date' ? 'Scegli dal calendario' : "Scegli l'ora";
+    btn.innerHTML = `<i class="bi bi-${tipo === 'date' ? 'calendar3' : 'clock'}"></i>`;
+    const nat = document.createElement('input');
+    nat.type = tipo;
+    if (tipo === 'time') nat.step = 1;
+    nat.tabIndex = -1;
+    nat.setAttribute('aria-label', btn.title);
+    const prepara = () => { nat.value = _testoInIso(tipo, campo.value); };
+    nat.addEventListener('pointerdown', prepara);
+    nat.addEventListener('focus', prepara);
+    nat.addEventListener('click', () => { try { nat.showPicker && nat.showPicker(); } catch (_) {} });
+    nat.addEventListener('change', () => {
+      if (!nat.value) return;
+      campo.value = _isoInTesto(tipo, nat.value);
+      campo.classList.remove('is-invalid');
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    btn.appendChild(nat);
+    gruppo.appendChild(btn);
+  });
 }
 
 function autoFormatDate(el) {
