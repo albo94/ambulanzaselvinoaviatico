@@ -669,6 +669,21 @@ html, body {
   .modal-dialog { margin: 10px; }
 }
 
+
+/* Salvataggio ed esito (04/12/2026) */
+.salva-schermo { position: fixed; inset: 0; z-index: 3000; background: rgba(15, 23, 42, .78);
+  display: flex; align-items: center; justify-content: center; padding: 20px; }
+.salva-box { text-align: center; color: #fff; }
+.salva-titolo { font-size: 1.4rem; font-weight: 700; }
+.salva-sotto { opacity: .85; margin-top: 4px; }
+.esito-box { background: #fff; border-radius: 16px; padding: 24px 22px; max-width: 440px; width: 100%;
+  text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); border-top: 8px solid; }
+.esito-ok { border-color: #16a34a; } .esito-ok .esito-icona { color: #16a34a; }
+.esito-avviso { border-color: #d97706; } .esito-avviso .esito-icona { color: #d97706; }
+.esito-errore { border-color: #dc2626; } .esito-errore .esito-icona { color: #dc2626; }
+.esito-icona { font-size: 3.5rem; line-height: 1; }
+.esito-titolo { font-size: 1.5rem; font-weight: 800; margin: 10px 0 8px; }
+.esito-riga { margin: 6px 0; font-size: 1.02rem; color: #1f2937; }
 </style>
 
 </head>
@@ -1655,19 +1670,59 @@ function _summaryTable(rows) {
   return '<table class="table table-sm table-borderless mb-1">' + rows.filter(r=>r).join('') + '</table>';
 }
 
+// ── Esito del salvataggio (04/12/2026) ───────────────────────
+// Prima c'erano solo lo spinner sul pulsante (spesso fuori schermo) e un riquadro che spariva
+// dopo 5 s: chi non lo vedeva non sapeva se la missione era salvata. Ora durante il salvataggio
+// uno schermo copre la pagina ("non chiudere"), poi una finestra con l'esito resta finche' non
+// si preme OK. Se va male i dati restano nel modulo.
+function _esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function _schermoSalvataggio(conFile) {
+  const el = document.createElement('div');
+  el.className = 'salva-schermo';
+  el.innerHTML = `<div class="salva-box"><div class="spinner-border text-light mb-3" style="width:3rem;height:3rem"></div>
+    <div class="salva-titolo">Salvataggio in corso…</div>
+    <div class="salva-sotto">${conFile ? 'Sto caricando anche il referto. ' : ''}Non chiudere la pagina.</div>
+    <div class="salva-sotto salva-sec">0 s</div></div>`;
+  document.body.appendChild(el);
+  const t0 = Date.now();
+  const timer = setInterval(() => { el.querySelector('.salva-sec').textContent = Math.round((Date.now() - t0) / 1000) + ' s'; }, 1000);
+  return () => { clearInterval(timer); el.remove(); };
+}
+function _finestraEsito(tipo, titolo, righe) {
+  const icone = { ok: 'bi-check-circle-fill', avviso: 'bi-exclamation-triangle-fill', errore: 'bi-x-circle-fill' };
+  const el = document.createElement('div');
+  el.className = 'salva-schermo';
+  el.innerHTML = `<div class="esito-box esito-${tipo}" role="alertdialog" aria-live="assertive">
+    <i class="bi ${icone[tipo]} esito-icona"></i>
+    <div class="esito-titolo">${_esc(titolo)}</div>
+    ${righe.filter(Boolean).map(r => `<p class="esito-riga">${_esc(r)}</p>`).join('')}
+    <button type="button" class="btn btn-lg ${tipo === 'errore' ? 'btn-danger' : tipo === 'avviso' ? 'btn-warning' : 'btn-success'} w-100 mt-2">OK</button></div>`;
+  el.querySelector('button').addEventListener('click', () => el.remove());
+  document.body.appendChild(el);
+  el.querySelector('button').focus();
+}
+
 async function _doPost(url, fd, btnId, isWarning) {
   const btn = document.getElementById(btnId);
   setLoading(btn, true);
+  const conFile = [...fd.values()].some(v => v instanceof File && v.name);
+  const chiudi = _schermoSalvataggio(conFile);
   try {
     const res = await _gs(_API[url], await _fdInOggetto(fd));
+    chiudi();
     if (res.success) {
-      showToast(res.message, res.warning ? 'warning' : 'success');
+      _finestraEsito(res.warning ? 'avviso' : 'ok',
+                     res.warning ? 'Salvata, ma il referto non è stato caricato' : 'Salvato ✔',
+                     [res.message, res.referto]);
       resetForm();
       switchTipo(currentTipo);   // ripropone i default del tipo (mezzo, volontari tipici)
+    } else {
+      _finestraEsito('errore', 'NON salvato', [res.message, 'I dati sono ancora nel modulo: correggi e riprova.']);
     }
-    else              showToast(res.message, 'error');
   } catch (e) {
-    showToast('Errore: ' + (e && e.message ? e.message : e), 'error');
+    chiudi();
+    _finestraEsito('errore', 'Esito non sicuro', [(e && e.message ? e.message : String(e)),
+                   'I dati sono ancora nel modulo.']);
   } finally {
     setLoading(btn, false);
   }
