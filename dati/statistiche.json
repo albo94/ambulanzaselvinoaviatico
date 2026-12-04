@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-03T02:43:26+01:00",
+ "aggiornato": "2026-12-04T02:43:23+01:00",
  "annoCorrente": 2026,
  "anni": [
   2019,
@@ -161,7 +161,7 @@
   },
   {
    "anno": 2026,
-   "totale": 500,
+   "totale": 502,
    "mesi": [
     30,
     29,
@@ -174,7 +174,7 @@
     36,
     42,
     32,
-    6
+    8
    ],
    "fonte": "dettaglio",
    "parziale": true,
@@ -231,7 +231,7 @@
     26,
     36,
     37,
-    47
+    49
    ]
   },
   {
@@ -1092,8 +1092,8 @@
   },
   {
    "anno": 2026,
-   "quota": 0.53,
-   "totale": 500
+   "quota": 0.528,
+   "totale": 502
   }
  ],
  "km": [
@@ -1134,7 +1134,7 @@
   },
   {
    "anno": 2026,
-   "km": 18631,
+   "km": 18735,
    "interrotte": 25
   }
  ],
@@ -1175,10 +1175,10 @@
     354,
     114,
     162,
-    151,
-    0
+    148,
+    6
    ],
-   "totale": 1917,
+   "totale": 1920,
    "parziale": true
   }
  ],
@@ -1194,7 +1194,7 @@
    "tipo": "Programmate",
    "valori": [
     412,
-    522
+    528
    ]
   },
   {
@@ -1226,17 +1226,10 @@
    ]
   },
   {
-   "tipo": "RAPPR",
+   "tipo": "Eventi di rappresentanza",
    "valori": [
     0,
     15
-   ]
-  },
-  {
-   "tipo": "OSP",
-   "valori": [
-    0,
-    3
    ]
   },
   {
@@ -1257,22 +1250,22 @@
   },
   {
    "anno": 2026,
-   "ore": 16064,
-   "oreTutti": 29228,
-   "giorni": 336,
-   "al": "2026-12-02"
+   "ore": 16108,
+   "oreTutti": 29306,
+   "giorni": 337,
+   "al": "2026-12-03"
   }
  ],
  "confronto": {
   "finoAMese": 12,
-  "giorno": 3,
+  "giorno": 4,
   "missioni": {
    "prec": 519,
-   "corr": 500
+   "corr": 502
   },
   "ore": {
    "prec": 1621,
-   "corr": 1917
+   "corr": 1920
   }
  }
 }
