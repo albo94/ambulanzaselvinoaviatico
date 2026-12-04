@@ -868,7 +868,6 @@ html, body {
               <label class="form-label req">Mezzo</label>
               <select class="form-select" id="m-mezzo">
                 <option value="">— seleziona —</option>
-                <option value="3">Mezzo 3 – VW T5</option>
                 <option value="5">Mezzo 5 – Ducato</option>
                 <option value="6">Mezzo 6 – VW Crafter 006</option>
                 <option value="7">Mezzo 7 – VW Crafter 007</option>
@@ -982,7 +981,6 @@ html, body {
               <label class="form-label req">Mezzo</label>
               <select class="form-select" id="mn-mezzo">
                 <option value="">— seleziona —</option>
-                <option value="3">Mezzo 3 – VW T5</option>
                 <option value="5">Mezzo 5 – Ducato</option>
                 <option value="6">Mezzo 6 – VW Crafter 006</option>
                 <option value="7">Mezzo 7 – VW Crafter 007</option>
@@ -1066,7 +1064,6 @@ html, body {
               <select class="form-select" id="a-mezzo">
                 <option value="">— nessuno —</option>
                 <option value="5">Mezzo 5 – Ducato</option>
-                <option value="3">Mezzo 3 – VW T5</option>
                 <option value="6">Mezzo 6 – VW Crafter 006</option>
                 <option value="7">Mezzo 7 – VW Crafter 007</option>
               </select>
@@ -2023,7 +2020,7 @@ function showToast(msg, type = 'info') {
 // Accanto al campo di testo (che resta: si puo' sempre scrivere a mano) un pulsante con
 // sopra un <input type=date|time> trasparente: toccandolo il telefono apre il suo
 // selettore. La scelta viene riscritta nel formato che il server si aspetta
-// (gg/mm/aaaa, hh.mm.ss). Se il campo e' vuoto il selettore parte da oggi / adesso.
+// (gg/mm/aaaa, hh.mm.ss).
 const _p2 = n => String(n).padStart(2, '0');
 function _testoInIso(tipo, v) {
   v = (v || '').trim();
@@ -2061,16 +2058,25 @@ function _aggiungiSelettori() {
     if (tipo === 'time') nat.step = 1;
     nat.tabIndex = -1;
     nat.setAttribute('aria-label', btn.title);
-    const prepara = () => { nat.value = _testoInIso(tipo, campo.value); };
+    // 04/12/2026: prima il selettore partiva gia' su oggi/adesso; scegliendo proprio quel valore
+    // il browser non segnala nessun cambiamento e il campo restava vuoto (si potevano mettere
+    // solo date e ore diverse). Ora parte vuoto se il campo e' vuoto (il telefono propone
+    // comunque oggi/adesso) e il valore si scrive anche alla chiusura del selettore.
+    const prepara = () => { nat.value = campo.value.trim() ? _testoInIso(tipo, campo.value) : ''; };
+    const scrivi = () => {
+      if (!nat.value) return;
+      const v = _isoInTesto(tipo, nat.value);
+      if (v === campo.value) return;
+      campo.value = v;
+      campo.classList.remove('is-invalid');
+      campo.dispatchEvent(new Event('change', { bubbles: true }));
+    };
     nat.addEventListener('pointerdown', prepara);
     nat.addEventListener('focus', prepara);
     nat.addEventListener('click', () => { try { nat.showPicker && nat.showPicker(); } catch (_) {} });
-    nat.addEventListener('change', () => {
-      if (!nat.value) return;
-      campo.value = _isoInTesto(tipo, nat.value);
-      campo.classList.remove('is-invalid');
-      campo.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+    nat.addEventListener('input', scrivi);
+    nat.addEventListener('change', scrivi);
+    nat.addEventListener('blur', scrivi);
     btn.appendChild(nat);
     gruppo.appendChild(btn);
   });
