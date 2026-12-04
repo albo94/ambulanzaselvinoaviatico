@@ -1542,11 +1542,37 @@ function _initAllStaffSelects() {
 // con tre tentativi (al primo avvio Apps Script puo' metterci 5-10 s o rispondere con un errore).
 // Prima del 04/12/2026 un errore lasciava i menu vuoti senza dire niente.
 const STAFF_CACHE = 'gm-staff';
+// Pagina sul sito: l'elenco sta in gestionale/volontari.json, riscritto la notte da
+// pubblicaVolontari() (apps-script/35_volontari.gs). Qui null: lo imposta lo script che
+// genera la pagina del sito. Se il file non si legge si chiede al server come prima.
+const STAFF_URL = 'volontari.json';
+async function _staffDalSito() {
+  if (!STAFF_URL) return null;
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 10000);
+  try {
+    const r = await fetch(STAFF_URL, { cache: 'no-cache', signal: ac.signal });
+    if (!r.ok) return null;
+    const d = await r.json();
+    return Array.isArray(d.volontari) && d.volontari.length ? d.volontari : null;
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 async function loadStaff() {
   try {
     const salvato = JSON.parse(localStorage.getItem(STAFF_CACHE) || 'null');
     if (Array.isArray(salvato) && salvato.length) { _staffList = salvato; _populateStaffSelects(); }
   } catch (_) {}
+  const dalSito = await _staffDalSito();
+  if (dalSito) {
+    _staffList = dalSito;
+    _populateStaffSelects();
+    try { localStorage.setItem(STAFF_CACHE, JSON.stringify(dalSito)); } catch (_) {}
+    return;
+  }
   let ultimoErrore = '';
   for (const attesa of [0, 2000, 5000]) {
     if (attesa) await new Promise(r => setTimeout(r, attesa));
