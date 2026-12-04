@@ -284,7 +284,22 @@ di git se mai servisse.
   sui telefoni con più account Google la pagina su `script.google.com` dà "Impossibile aprire il file
   in questo momento". Il `doPost` accetta solo le 4 funzioni della pagina (`apiStaff` = nickname per
   i menu, e i tre salvataggi): niente che restituisca dati del foglio
-- Deployment della web app: `AKfycbzwrxy9…` (`URL_EXEC` nello script), @7 dal 03/12/2026
+- Deployment della web app: `AKfycbzwrxy9…` (`URL_EXEC` nello script), @12 dal 04/12/2026
+- **Apps Script a volte non risponde per 20-60 s** (misurato il 04/12/2026: anche le chiamate vuote, lato
+  Google). Per questo il ponte `_gs` generato ha un tempo massimo per richiesta; per le sole letture
+  (`apiStaff`) parte una richiesta di riserva ogni 5 s e vince la prima risposta; i salvataggi fanno una
+  sola richiesta (ripeterla scriverebbe due righe) con attesa di 120 s e, se scade, dicono di controllare
+  il foglio prima di riprovare. L'elenco volontari è salvato anche nel telefono (`localStorage` `gm-staff`)
+- **Esito del salvataggio** (dal 04/12/2026, @12): mentre salva, uno schermo copre la pagina ("non chiudere",
+  secondi trascorsi); poi una finestra resta aperta finché non si preme OK: verde con numero/data della
+  missione e percorso del referto su Drive, arancio se la riga è salvata ma il PDF no (non risalvare),
+  rossa se non è salvata (i dati restano nel modulo). Prima c'era solo un avviso di 5 s, che sfuggiva
+- Dal 04/12/2026 è il link del bot 118 (`/missioni`)
+- **`gestionale/volontari.json`** (dal 04/12/2026): i nickname per i menu dell'equipaggio. La pagina li
+  legge da qui (in 0,2 s, nessuna chiamata a Google all'apertura); solo se il file manca chiede `apiStaff`.
+  **Non modificarlo a mano**: lo riscrive ogni notte `pubblicaVolontari()` del progetto automazioni
+  missioni (`apps-script/35_volontari.gs`), con un commit solo quando l'elenco cambia. Contiene solo
+  nickname (esclusi i TIPO `Usciti`), è pubblico come la pagina
 
 ### `sciesopoli/index.html` — modulo di manleva dei visitatori di Sciesopoli
 Modulo digitale che sostituisce il cartaceo del Comune di Selvino per l'accesso al
