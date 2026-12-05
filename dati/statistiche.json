@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-04T02:43:23+01:00",
+ "aggiornato": "2026-12-05T02:44:13+01:00",
  "annoCorrente": 2026,
  "anni": [
   2019,
@@ -161,7 +161,7 @@
   },
   {
    "anno": 2026,
-   "totale": 502,
+   "totale": 503,
    "mesi": [
     30,
     29,
@@ -174,7 +174,7 @@
     36,
     42,
     32,
-    8
+    9
    ],
    "fonte": "dettaglio",
    "parziale": true,
@@ -231,7 +231,7 @@
     26,
     36,
     37,
-    49
+    50
    ]
   },
   {
@@ -1092,8 +1092,8 @@
   },
   {
    "anno": 2026,
-   "quota": 0.528,
-   "totale": 502
+   "quota": 0.527,
+   "totale": 503
   }
  ],
  "km": [
@@ -1134,7 +1134,7 @@
   },
   {
    "anno": 2026,
-   "km": 18735,
+   "km": 18785,
    "interrotte": 25
   }
  ],
@@ -1176,9 +1176,9 @@
     114,
     162,
     148,
-    6
+    20
    ],
-   "totale": 1920,
+   "totale": 1934,
    "parziale": true
   }
  ],
@@ -1194,7 +1194,7 @@
    "tipo": "Programmate",
    "valori": [
     412,
-    528
+    542
    ]
   },
   {
@@ -1250,22 +1250,22 @@
   },
   {
    "anno": 2026,
-   "ore": 16108,
-   "oreTutti": 29306,
-   "giorni": 337,
-   "al": "2026-12-03"
+   "ore": 16135,
+   "oreTutti": 29378,
+   "giorni": 338,
+   "al": "2026-12-04"
   }
  ],
  "confronto": {
   "finoAMese": 12,
-  "giorno": 4,
+  "giorno": 5,
   "missioni": {
    "prec": 519,
-   "corr": 502
+   "corr": 503
   },
   "ore": {
    "prec": 1621,
-   "corr": 1920
+   "corr": 1934
   }
  }
 }
