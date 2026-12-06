@@ -67,7 +67,7 @@ images/
 │       └── mg-6071/6108/6129.jpg
 │
 ├── servizi/                     – Foto di servizi.html, una cartella per sezione
-│   ├── emergenza/               – ambulanza3.jpg (hero pagina + OG image), ambulanza4.jpg, elicottero.jpg
+│   ├── emergenza/               – ambulanza3.jpg (hero pagina + OG image), ambulanza4.jpg, elicottero.jpg, elicottero-notte-1/2.jpg (dal 06/12/2026)
 │   ├── trasporto/               – trasporti-programmati.jpg
 │   ├── manifestazioni/          – manifestazioni6.jpg (sp-wide), manifestazioni-2.jpg, manifestazioni5.jpg
 │   ├── territorio/              – territorio1,2,3,6,7.jpg + guardia-medica.jpg (usate);
@@ -84,7 +84,7 @@ images/
     ├── gruppo11.jpg             – Sezione "La Nostra Associazione" (index.html)
     ├── team2.jpg + vol8/12/15.jpg – Photo strip home page (4 foto)
     ├── gruppo.jpg, gruppo2-7, gruppo10-12.jpg – Carosello squadra
-    ├── team-rosso.jpg, team-gruppo.jpg, arena-verona.jpg – Carosello squadra
+    ├── team-rosso.jpg, team-gruppo.jpg, arena-verona.jpg, gruppo-gonfalone.jpg, escursione-volontari.jpg, archivio-equipaggio-ambulanza.jpg – Carosello squadra
     └── vol1-16.jpg              – Pool volontari (usate: vol8, vol11, vol12, vol15)
 ```
 
@@ -93,6 +93,8 @@ i percorsi sono **case-sensitive**, a differenza di Windows: attenzione a maiusc
 minuscole quando si aggiunge o si rinomina un file.
 
 **Nota:** Per aggiungere foto al carosello "La Nostra Squadra" (associazione.html) basta mettere il file in `images/team/` e aggiungere una riga `<div class="carousel-slide"><img src="..."></div>` nel div `id="gallery-carousel"`.
+
+- **Foto aggiunte il 06/12/2026** dal Drive `FOTO - calendario` (scelte dal presidente; originali e foglio delle proposte in `_materiali/proposte-foto/`): ridimensionate a max 1920 px e salvate **senza EXIF** (niente coordinate GPS). Presidio: `territorio/banchetto-informativo.jpg` (sp-wide in fondo alla griglia). Le foto dei mezzi del 2021 (drone) sono state scartate perché i mezzi non sono più quelli attuali.
 
 ## Dati associazione
 
@@ -159,7 +161,8 @@ Sfondo **arancione** (`var(--orange)`). Usare `btn-white` (non `btn-orange`) per
 ### Carosello (carousel)
 Il sito ha **due caroselli** in `associazione.html`, entrambi gestiti dallo stesso JS tramite `querySelectorAll('.carousel')`:
 1. **`#main-carousel`** – "Inaugurazione 26 Aprile 2026" (6 foto in `images/eventi/inaugurazione/`: taglio-nastro, benedizione, presidente, mg-6071/6108/6129)
-2. **`#gallery-carousel`** – "La Nostra Squadra" (16 foto, tutte in `images/team/`: gruppo, gruppo2-7, gruppo10-12, team-rosso, team-gruppo, vol8/11/12, arena-verona)
+2. **`#gallery-carousel`** – "La Nostra Squadra" (19 foto, tutte in `images/team/`: gruppo, gruppo2-7, gruppo10-12, team-rosso, team-gruppo, vol8/11/12, arena-verona, gruppo-gonfalone, escursione-volontari, archivio-equipaggio-ambulanza).
+   ⚠️ `archivio-equipaggio-ambulanza.jpg` ritrae la **penultima** ambulanza, non quella inaugurata il 26/04/2026: fino al 06/12/2026 stava per errore nel carosello dell'inaugurazione (`mg-6108.jpg`, rimossa) e ora è nella squadra come foto d'archivio
 - JS in `main.js` (sezione 6 – CAROUSEL)
 - CSS in `style.css` (sezione CAROUSEL)
 - Auto-play 4.5s, pausa su hover, swipe touch, dot indicators, prev/next buttons
@@ -177,7 +180,7 @@ Tab sticky sotto l'header con 5 sezioni:
 5. **#formazione** – 4 sub-blocchi con layout `servizio-grid` separati da `.formazione-divider`:
    - **Scuole**: griglia 3 foto in `formazione/scuole/` (`formazione-scuole.jpg` come sp-wide, `-2`, `-3`)
    - **Soccorritori**: 2 foto affiancate senza sp-wide (`formazione-soccorritori-1`, `formazione-soccorritori-2`)
-   - **Comunità**: griglia 3 foto (`formazione4.jpg` sp-wide, `formazione2.jpg`, `formazione6.jpg`)
+   - **Comunità**: griglia 5 foto (`formazione4.jpg` sp-wide, `formazione2.jpg`, `formazione6.jpg`, `formazione-comunita-massaggio.jpg`, `formazione-comunita-bls.jpg`)
    - **Aziende**: foto `aziende/formazione-aziende.jpg`
 
 ### Home (index.html) – contenuti rivisti il 16/10/2026
