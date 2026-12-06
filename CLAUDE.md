@@ -253,8 +253,12 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
   Script, che è anche quello che genera il menu a tendina del foglio. In `dashboard.js` c'è
   solo un ripiego minimo (`TIPI_RIPIEGO`, dipendenti + volontari) per payload più vecchi del
   codice: non aggiungere liste di tipi qui.
-- La pagina è raggiungibile dal menu del **footer** di tutte le pagine (non dal menu
-  principale) ed è in `sitemap.xml`.
+- Dal 06/12/2026 la pagina è nel **menu principale** («Numeri», tra Servizi e Contatti, anche nel
+  menu mobile), oltre che nel footer e in `sitemap.xml`. Per farci stare cinque voci, tra 769 e
+  1180 px l'intestazione è compatta (blocco «Intestazione compatta» in `style.css`: gap ridotti e
+  icone social nascoste; sotto i 900 px anche il pulsante «Dona Adesso», che resta nel menu mobile).
+- Scheda «Le ore oltre l'emergenza»: le attività sotto **50 ore** (`MIN_ORE_EXTRA`) vanno in
+  un'unica barra **«Altro»** in fondo; il totale nel testo resta quello di tutte le ore.
 - Sulla pagina finiscono **solo dati aggregati**: niente nomi di volontari, niente dati
   per persona. Il sito è statico e pubblico, qualsiasi "area riservata" lato browser
   sarebbe aggirabile — i dati per volontario stanno solo nella web app autenticata.

@@ -647,10 +647,19 @@ var AMB_DASH = (function () {
     // grafico le attività si riducono a un trattino. Due schede, due scale.
     if (d.tipologie.length) {
       var ultimoIdx = d.anniExtra.length - 1;
-      var vociExtra = d.tipologie.map(function (t) {
+      var tutteExtra = d.tipologie.map(function (t) {
         return { nome: t.tipo, valore: t.valori[ultimoIdx] || 0 };
-      }).filter(function (v) { return v.valore > 0; });
-      var totExtra = vociExtra.reduce(function (a, v) { return a + v.valore; }, 0);
+      });
+      // Le attività sotto MIN_ORE_EXTRA ore finiscono in un'unica voce "Altro",
+      // in fondo (dal 06/12/2026: manutenzioni, eventi di rappresentanza e
+      // simili erano barre minuscole). Il totale resta quello di tutte le ore.
+      var MIN_ORE_EXTRA = 50;
+      var vociExtra = tutteExtra.filter(function (v) { return v.valore >= MIN_ORE_EXTRA; });
+      var oreAltro = tutteExtra.reduce(function (a, v) {
+        return v.valore > 0 && v.valore < MIN_ORE_EXTRA ? a + v.valore : a;
+      }, 0);
+      if (oreAltro > 0) vociExtra.push({ nome: 'Altro', valore: oreAltro });
+      var totExtra = tutteExtra.reduce(function (a, v) { return a + v.valore; }, 0);
 
       var c5 = scheda("Le ore oltre l'emergenza",
         n(totExtra) + ' ore nel ' + annoCorr + ' che non hanno a che fare con le chiamate ' +

@@ -1955,6 +1955,19 @@ ul {
   }
 }
 
+/* Intestazione compatta tra tablet e desktop piccolo (dal 06/12/2026, con la
+   voce "Numeri" nel menu): a 1024 px i cinque link, le icone social e i due
+   pulsanti non ci stavano. Le icone social restano nel footer e nel menu mobile. */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .header-nav { gap: 18px; }
+  .nav-links { gap: 18px; }
+  .header-social { display: none; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.4px; }
+  .header-cta .btn-orange-outline { display: none; }
+}
+
 /* ============================================================
    RESPONSIVE – 768px
    ============================================================ */
