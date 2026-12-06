@@ -26,7 +26,11 @@
   var ID_GA = 'G-831DHLZPVE';
 
   /* dove si ricorda la scelta, e per quanto */
-  var CHIAVE = 'amb-consenso';
+  /* -v2 dal 06/12/2026: il consenso ora copre anche la misurazione degli
+     annunci Google Ad Grants. Chi aveva accettato solo le statistiche va
+     richiesto, quindi la chiave vecchia non vale piu' (e viene tolta). */
+  var CHIAVE = 'amb-consenso-v2';
+  try { localStorage.removeItem('amb-consenso'); } catch (e) {}
   var MESI_VALIDITA = 6;   // dopo, si richiede: il consenso non e' per sempre
 
   /* ---------- niente ID, niente di niente ---------- */
@@ -83,7 +87,10 @@
   function pulisciCookie() {
     var nomi = document.cookie.split(';')
       .map(function (c) { return c.split('=')[0].trim(); })
-      .filter(function (n) { return n.indexOf('_ga') === 0 || n === '_gid' || n === '_gat'; });
+      .filter(function (n) {
+        return n.indexOf('_ga') === 0 || n === '_gid' || n === '_gat' ||
+               n.indexOf('_gcl') === 0;   // cookie di misurazione degli annunci
+      });
     if (!nomi.length) return;
 
     var pezzi = location.hostname.split('.');
@@ -110,9 +117,13 @@
   }
 
   function accetta() {
+    /* Dal 06/12/2026 l'associazione si prepara a usare Google Ad Grants (annunci gratuiti
+       nella ricerca Google): con il consenso si misura anche se chi arriva
+       da un annuncio poi ci contatta. ad_personalization resta negato:
+       niente remarketing, niente pubblicita' personalizzata. */
     gtag('consent', 'update', {
-      ad_storage: 'denied',           // non facciamo pubblicita': resta negato
-      ad_user_data: 'denied',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
       ad_personalization: 'denied',
       analytics_storage: 'granted'
     });
@@ -131,11 +142,13 @@
     b.setAttribute('aria-label', 'Informativa sui cookie');
     b.innerHTML =
       '<div class="consenso-testo">' +
-        '<strong>Cookie di statistica</strong>' +
+        '<strong>Cookie di statistica e misurazione</strong>' +
         '<p>Vorremmo capire quante persone visitano il sito e quali pagine leggono, ' +
-        'per renderlo più utile. Lo facciamo con Google Analytics, che usa cookie. ' +
-        'Non raccogliamo dati sanitari e non facciamo pubblicità. ' +
-        'Puoi rifiutare: il sito funziona esattamente allo stesso modo.</p>' +
+        'e se i nostri annunci gratuiti nella ricerca Google (programma Google Ad Grants) ' +
+        'aiutano a trovare nuovi volontari. Lo facciamo con Google Analytics, che usa cookie. ' +
+        'Niente pubblicità personalizzata e nessun dato sanitario. ' +
+        'Puoi rifiutare: il sito funziona esattamente allo stesso modo. ' +
+        '<a href="privacy.html">Privacy</a></p>' +
       '</div>' +
       '<div class="consenso-bottoni">' +
         '<button type="button" class="btn-consenso btn-consenso--no" data-c="no">Rifiuta</button>' +
@@ -168,6 +181,40 @@
     pulisciCookie();   /* residui di un consenso precedente, o di prima del banner */
   }
   /* dopo un rifiuto non si richiede piu' fino alla scadenza */
+
+  /* ---------- eventi: chi ci contatta o vuole donare ----------
+     Servono per misurare cosa porta davvero a un contatto (anche come
+     conversioni per Google Ad Grants, che ne chiede almeno una al mese).
+     Si inviano solo se GA e' stato caricato, cioe' dopo il consenso:
+     senza consenso questo codice non manda nulla a nessuno.
+     Nessun dato personale: solo il tipo di clic e la pagina.
+       volontario_email  mailto con oggetto "volontari..."  (candidatura)
+       contatto_email    ogni altro mailto
+       contatto_telefono link tel:
+       donazione_clic    PayPal o Satispay
+     In GA4 vanno segnati come "eventi chiave" (Amministrazione > Eventi). */
+  function tipoClic(href) {
+    var h = href.toLowerCase();
+    if (h.indexOf('mailto:') === 0) {
+      return /subject=[^&]*volontari/.test(h) ? 'volontario_email' : 'contatto_email';
+    }
+    if (h.indexOf('tel:') === 0) return 'contatto_telefono';
+    if (/paypal\.|satispay\./.test(h)) return 'donazione_clic';
+    return null;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!caricato) return;
+    var a = e.target.closest('a[href]');
+    if (!a) return;
+    var tipo = tipoClic(a.getAttribute('href'));
+    if (!tipo) return;
+    gtag('event', tipo, {
+      pagina: location.pathname,
+      metodo: tipo === 'donazione_clic' ? (/paypal/i.test(a.href) ? 'paypal' : 'satispay') : undefined,
+      transport_type: 'beacon'
+    });
+  });
 
   /* Per cambiare idea: un link con href="#cookie" in qualunque pagina
      cancella la scelta e fa ricomparire il banner. Serve perche' il

@@ -977,14 +977,17 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   nessuna richiesta a Google. È il modo per disattivare l'analytics senza rimuovere codice.
 - **Senza consenso GA non viene nemmeno scaricato.** Il default di Consent Mode è `denied`
   per tutto e viene dichiarato *prima* di caricare lo script: se qualcosa va storto, il
-  punto di partenza resta "negato". `ad_storage` resta negato anche dopo l'accettazione —
-  l'associazione non fa pubblicità, le servono solo le visite.
+  punto di partenza resta "negato". Dal 06/12/2026, con l'accettazione, diventano `granted` anche
+  `ad_storage` e `ad_user_data` (misurazione delle conversioni di **Google Ad Grants**);
+  `ad_personalization` resta **sempre negato**: niente remarketing. Fino al 06/12 anche
+  `ad_storage` restava negato e il banner diceva «non facciamo pubblicità».
 - ⚠️ **Rifiutare cancella anche i cookie già scritti** (`pulisciCookie()`): senza, chi
   accetta e poi cambia idea se li ritrova addosso e la revoca non revoca niente. Trovato in
   collaudo il 16/10/2026: il rifiuto non caricava GA ma lasciava i `_ga` di un consenso
   precedente. I cookie si cancellano provando il dominio corrente **e** quelli padre, perché
   GA li scrive sul dominio padre.
-- La scelta sta in `localStorage` (`amb-consenso`) e **scade dopo 6 mesi**: il consenso non è
+- La scelta sta in `localStorage` (`amb-consenso-v2`; la vecchia `amb-consenso`, che copriva solo
+  le statistiche, viene cancellata così chi aveva accettato prima viene richiesto) e **scade dopo 6 mesi**: il consenso non è
   per sempre. Un link `href="#cookie"` in qualunque pagina la azzera e riapre il banner —
   c'è nel footer di tutte e sei. I due pulsanti hanno lo stesso peso visivo di proposito: un
   «rifiuta» sbiadito accanto a un «accetta» acceso non è una scelta libera.
@@ -1006,6 +1009,25 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   riscrive gruppi interi di record (A, CNAME www e MX compresi).
   La nota precedente in questo file («verificato via TXT DNS») era superata: prima del
   16/10/2026 sul dominio c'era solo il TXT dell'SPF.
+
+- **Eventi di contatto (dal 06/12/2026)**, in fondo a `js/analytics.js`: `volontario_email`
+  (mailto con oggetto "volontari…"), `contatto_email`, `contatto_telefono`, `donazione_clic`
+  (PayPal/Satispay, parametro `metodo`). Partono **solo dopo il consenso** (`caricato`), senza
+  dati personali. Servono come conversioni per **Google Ad Grants** (almeno 1 al mese): in GA4
+  vanno segnati come eventi chiave e poi importati in Google Ads.
+  Banner e consenso aggiornati di conseguenza lo stesso giorno (vedi sopra). Pulsante PayPal:
+  `hosted_button_id=JRVQSPKSKB5VW`; il bottone Satispay è stato tolto finché non c'è il link
+  del negozio (prima puntava alla home di satispay.com).
+
+## Privacy (`privacy.html`, dal 06/12/2026)
+
+- Informativa art. 13 GDPR per il **solo sito**: titolare, dati di navigazione (GitHub Pages),
+  GA4 con consenso, scelta sui cookie in `localStorage`, email/telefono, donazioni, Google Maps
+  e cdnjs, destinatari, conservazione, diritti e Garante. Linkata dal footer di tutte le pagine
+  pubbliche (riga dopo «Cookie») e in `sitemap.xml`. Stile: `.privacy-testo` in fondo a `style.css`.
+- ⚠️ **Testo da far approvare al Consiglio direttivo.** Se cambia qualcosa di ciò che il sito
+  raccoglie (un modulo, un nuovo servizio esterno, la pubblicità) va aggiornata l'informativa
+  e la data di «Ultimo aggiornamento».
 
 ## DNS e hosting
 
