@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-08T02:43:27+01:00",
+ "aggiornato": "2026-12-09T02:43:18+01:00",
  "annoCorrente": 2026,
  "anni": [
   2019,
@@ -1250,15 +1250,15 @@
   },
   {
    "anno": 2026,
-   "ore": 16250,
-   "oreTutti": 29618,
-   "giorni": 341,
-   "al": "2026-12-07"
+   "ore": 16294,
+   "oreTutti": 29690,
+   "giorni": 342,
+   "al": "2026-12-08"
   }
  ],
  "confronto": {
   "finoAMese": 12,
-  "giorno": 8,
+  "giorno": 9,
   "missioni": {
    "prec": 519,
    "corr": 506
