@@ -18,11 +18,19 @@ var AMB_DASH = (function () {
   var NS = 'http://www.w3.org/2000/svg';
   var MESI = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu',
               'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+  var MESI_LUNGHI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno',
+                     'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   var COLORI = ['#E8601C', '#1a5f7a', '#1A8B3C', '#6b46c1', '#b45309', '#475569'];
 
   /* ── utilità ────────────────────────────────────────────── */
 
-  function n(v) { return (v || 0).toLocaleString('it-IT'); }
+  // Il punto delle migliaia sempre: toLocaleString('it-IT') non lo mette sui
+  // numeri di quattro cifre, e accanto a "29.766" usciva "1942".
+  function n(v) {
+    var p = String((v || 0).toLocaleString('it-IT', { maximumFractionDigits: 1 })).split(',');
+    p[0] = p[0].replace(/\./g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return p.join(',');
+  }
 
   /**
    * In italiano una parola di una o due lettere non si lascia a fine riga.
@@ -92,10 +100,19 @@ var AMB_DASH = (function () {
     return Math.max(minimo, Math.round(String(t).length * 7 + 14));
   }
 
-  function scalaY(g, max, x0, x1, y0, y1, formato) {
+  /**
+   * Griglia e numeri dell'asse verticale. Con `soloBase` disegna solo la riga
+   * dello zero: quando ogni barra porta scritto il suo valore la scala non
+   * serve piu', e i suoi numeri accanto a quelli delle barre confondono.
+   */
+  function scalaY(g, max, x0, x1, y0, y1, formato, soloBase) {
     var righe = 4;
     var p = passo(max || 1, righe);
     var cima = Math.ceil((max || 1) / p) * p;
+    if (soloBase) {
+      g.appendChild(el('line', { x1: x0, x2: x1, y1: y1, y2: y1, stroke: '#c9d2da', 'stroke-width': 1 }));
+      return cima;
+    }
     for (var v = 0; v <= cima + 0.0001; v += p) {
       var y = y1 - (v / cima) * (y1 - y0);
       g.appendChild(el('line', {
@@ -107,6 +124,14 @@ var AMB_DASH = (function () {
       }, formato ? formato(v) : n(Math.round(v))));
     }
     return cima;
+  }
+
+  /** Larghezza approssimata di un'etichetta di valore (font 13 px, .dash-valore). */
+  function largTesto(t) { return String(t).length * 7.4 + 4; }
+
+  /** Testo del valore scritto sul grafico: formato dedicato, poi quello dell'asse. */
+  function testoValore(o, v) {
+    return o.formato ? o.formato(v) : o.formatoAsse ? o.formatoAsse(v) : n(Math.round(v));
   }
 
   function legenda(host, serie) {
@@ -134,13 +159,33 @@ var AMB_DASH = (function () {
     o.serie.forEach(function (se) {
       se.valori.forEach(function (v) { if (v > max) max = v; });
     });
-    var ml = margineAsse(max, o.formatoAsse, stretto ? 40 : 54), mr = 14, mt = 14, mb = 34;
+    var nCat = o.etichette.length;
+
+    // Valori scritti sopra le barre (dal 11/12/2026), cosi' non si deve leggere
+    // la scala. Si scrivono per le serie "piene": quelle tenui sono il termine
+    // di confronto, e 36 numeri su un grafico non li legge nessuno. Una serie o
+    // si scrive tutta o per niente: meta' barre numerate e meta' no sembra un
+    // errore. Se non c'e' spazio (telefono, molte barre) resta la scala.
+    var piene = o.serie.filter(function (se) { return !se.tenue; });
+    if (!piene.length) piene = o.serie;
+    // con una sola serie numerata il numero puo' occupare tutto il mese, non
+    // solo la sua barra: le barre accanto sono chiare e l'alone bianco lo stacca
+    var provaLargh = (function () {
+      var lc = (W - (stretto ? 40 : 54) - 14) / nCat;
+      return piene.length === 1 && o.serie.length > 1 ? lc - 4 : (lc - lc * 0.36) / o.serie.length;
+    })();
+    var scritte = o.valori === false ? [] : piene.filter(function (se) {
+      return se.valori.every(function (v) { return !v || largTesto(testoValore(o, v)) <= provaLargh + 6; });
+    });
+    var tutteScritte = scritte.length === o.serie.length;
+
+    var ml = tutteScritte ? 14 : margineAsse(max, o.formatoAsse, stretto ? 40 : 54);
+    var mr = 14, mt = scritte.length ? 24 : 14, mb = 34;
     var s = tela(host, W, H, o.etichetta);
     var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb;
 
-    var cima = scalaY(s, max, x0, x1, y0, y1, o.formatoAsse);
+    var cima = scalaY(s, max, x0, x1, y0, y1, o.formatoAsse, tutteScritte);
 
-    var nCat = o.etichette.length;
     var larghCat = (x1 - x0) / nCat;
     // su schermo stretto le etichette si sovrappongono: ne mostro una sì e una no
     var saltaEtichette = stretto && nCat > 6 ? 2 : 1;
@@ -166,6 +211,12 @@ var AMB_DASH = (function () {
         });
         r.appendChild(el('title', {}, se.nome + ' · ' + etichetta + ': ' + n(v)));
         s.appendChild(r);
+        if (v && scritte.indexOf(se) >= 0) {
+          s.appendChild(el('text', {
+            x: bx + Math.max(larghBarra - 2, 1) / 2, y: y1 - h - 6,
+            'text-anchor': 'middle', class: 'dash-valore'
+          }, testoValore(o, v)));
+        }
       });
     });
     return s;
@@ -182,14 +233,31 @@ var AMB_DASH = (function () {
     o.serie.forEach(function (se) {
       se.valori.forEach(function (v) { if (v !== null && v > max) max = v; });
     });
-    var ml = margineAsse(max, o.formatoAsse, stretto ? 40 : 54), mr = 14, mt = 14, mb = 34;
+    // Valori scritti sul grafico (dal 11/12/2026). Una linea sola: un numero
+    // sopra ogni punto, se c'e' spazio, e la scala sparisce. Piu' linee: ogni
+    // linea porta scritto il suo ULTIMO valore, a destra, dove finisce; i
+    // numeri su tutti i punti di piu' linee si accavallerebbero.
+    var nCat = o.etichette.length;
+    var una = o.serie.length === 1 && o.valori !== false;
+    var testi = [];
+    o.serie.forEach(function (se) {
+      se.valori.forEach(function (v) { if (v !== null && v !== undefined) testi.push(testoValore(o, v)); });
+    });
+    var piuLungo = testi.reduce(function (a, t) { return Math.max(a, largTesto(t)); }, 0);
+    var tuttiPunti = una && nCat > 1 &&
+      (W - 28) / (nCat - 1) >= piuLungo + 4;
+    var fine = o.serie.length > 1 && o.valori !== false;
+
+    var ml = tuttiPunti ? 22 : margineAsse(max, o.formatoAsse, stretto ? 40 : 54);
+    var mr = fine ? Math.round(piuLungo + 14) : (tuttiPunti ? 22 : 14);
+    var mt = tuttiPunti ? 26 : 14, mb = 34;
     var s = tela(host, W, H, o.etichetta);
     var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb;
 
-    var cima = scalaY(s, max, x0, x1, y0, y1, o.formatoAsse);
+    var cima = scalaY(s, max, x0, x1, y0, y1, o.formatoAsse, tuttiPunti);
 
-    var nCat = o.etichette.length;
     var passoX = nCat > 1 ? (x1 - x0) / (nCat - 1) : 0;
+    var finali = [];
     var salta = stretto && nCat > 6 ? 2 : 1;
 
     o.etichette.forEach(function (etichetta, i) {
@@ -220,7 +288,26 @@ var AMB_DASH = (function () {
         c.appendChild(el('title', {}, se.nome + ' · ' + o.etichette[i] + ': ' +
           (o.formatoAsse ? o.formatoAsse(se.valori[i]) : n(se.valori[i]))));
         s.appendChild(c);
+        if (tuttiPunti) {
+          s.appendChild(el('text', { x: p[0], y: p[1] - 10, 'text-anchor': 'middle',
+                                     class: 'dash-valore' }, testoValore(o, se.valori[i])));
+        }
       });
+      if (fine) {
+        var u = punti[punti.length - 1];
+        finali.push({ x: u[0] + 8, y: u[1] + 4, t: testoValore(o, se.valori[u[2]]), colore: colore });
+      }
+    });
+
+    // valori finali: se due linee finiscono vicine, si allontanano le scritte
+    finali.sort(function (a, b) { return a.y - b.y; });
+    for (var k = 1; k < finali.length; k++) {
+      if (Math.abs(finali[k].x - finali[k - 1].x) < 40 && finali[k].y - finali[k - 1].y < 14) {
+        finali[k].y = finali[k - 1].y + 14;
+      }
+    }
+    finali.forEach(function (f) {
+      s.appendChild(el('text', { x: f.x, y: f.y, class: 'dash-valore', style: 'fill:' + f.colore }, f.t));
     });
     return s;
   }
@@ -566,7 +653,7 @@ var AMB_DASH = (function () {
         ? Math.round(dm / d.confronto.missioni.prec * 1000) / 10 : 0;
       voci.push({ label: 'Rispetto allo stesso periodo ' + (annoCorr - 1),
                   valore: (dm >= 0 ? '+' : '−') + Math.abs(dm),
-                  nota: (dm >= 0 ? '+' : '−') + Math.abs(pm) + '%',
+                  nota: (dm >= 0 ? '+' : '−') + String(Math.abs(pm)).replace('.', ',') + '%',
                   segno: dm >= 0 ? 'su' : 'giu' });
     }
     var emerg = null;
@@ -591,7 +678,9 @@ var AMB_DASH = (function () {
 
     // missioni per anno
     var c1 = scheda('Missioni per anno',
-      'Interventi di emergenza-urgenza. L\'anno in corso è parziale.');
+      'Interventi di emergenza-urgenza. Il ' + annoCorr + ' è ancora in corso' +
+      (d.confronto ? ': arriva al ' + d.confronto.giorno + ' ' +
+                     MESI_LUNGHI[d.confronto.finoAMese - 1] : '') + '.');
     root.appendChild(c1);
     colonne(c1.corpo, {
       etichette: d.missioni.map(function (m) { return String(m.anno); }),
@@ -603,8 +692,16 @@ var AMB_DASH = (function () {
 
     // stagionalità
     var ultimi = d.missioni.slice(-3);
+    // la quota estiva si calcola sull'ultimo anno completo: prima era una frase
+    // scritta a mano ("circa un terzo") che non seguiva i dati
+    var completo = d.missioni.filter(function (m) { return !m.parziale && m.totale; }).pop();
+    var estate = completo ? Math.round((completo.mesi[6] + completo.mesi[7]) / completo.totale * 100) : 0;
     var c2 = scheda('Come si distribuiscono nell\'anno',
-      'Luglio e agosto valgono da soli circa un terzo degli interventi: è il periodo turistico dell\'Altopiano.');
+      (completo ? 'Nel ' + completo.anno + ' luglio e agosto da soli hanno fatto il ' + estate +
+                  '% degli interventi dell\'anno: è il periodo turistico dell\'Altopiano. '
+                : '') +
+      'I numeri sono quelli del ' + ultimi[ultimi.length - 1].anno +
+      '; gli anni prima, più chiari, servono per il confronto.');
     root.appendChild(c2);
     colonne(c2.corpo, {
       etichette: MESI,
@@ -630,8 +727,16 @@ var AMB_DASH = (function () {
                           etichetta: 'Interventi per comune' });
 
     // quota altopiano
+    // il titolo parla delle uscite, la linea della quota che RESTA sull'Altopiano:
+    // il sottotitolo dice quale delle due si sta guardando, con il numero di oggi
+    var altUlt = d.altopiano.filter(function (a) { return a.quota !== null; }).pop();
+    var dentro = altUlt ? Math.round(altUlt.quota * 100) : null;
     var c4 = scheda('Quanto usciamo dall\'Altopiano',
-      'Quota di interventi in Selvino e Aviatico sul totale: il resto sono uscite a supporto dei comuni vicini.');
+      'La linea è la quota di interventi dentro Selvino e Aviatico. ' +
+      (dentro !== null
+        ? 'Nel ' + altUlt.anno + ' è il ' + dentro + '%: gli altri ' + (100 - dentro) +
+          ' interventi su 100 sono uscite a supporto dei comuni vicini.'
+        : 'Il resto sono uscite a supporto dei comuni vicini.'));
     root.appendChild(c4);
     linee(c4.corpo, {
       etichette: d.altopiano.map(function (a) { return String(a.anno); }),

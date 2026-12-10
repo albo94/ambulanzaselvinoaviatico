@@ -131,6 +131,11 @@
 
 .dash-svg { width: 100%; height: auto; display: block; }
 .dash-svg .dash-tick { font-size: 12px; fill: #6b7783; font-family: 'Open Sans', sans-serif; }
+/* valori scritti su barre e punti (dal 11/12/2026): si leggono senza la scala */
+.dash-svg .dash-valore {
+  font-size: 13px; fill: #1e2a35; font-weight: 700; font-family: 'Open Sans', sans-serif;
+  stroke: #fff; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke;
+}
 .dash-svg .dash-tick-forte {
   font-size: 12.5px; fill: #2b3640; font-weight: 600; font-family: 'Open Sans', sans-serif;
 }

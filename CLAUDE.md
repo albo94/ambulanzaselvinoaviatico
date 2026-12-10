@@ -216,7 +216,7 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
 
 - **Dati**: `dati/statistiche.json`. **Non va modificato a mano**: lo riscrive ogni notte
   lo script Apps Script "Gestione Missioni 118 - automazioni" (progetto separato, sorgenti
-  in `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni\apps-script`) tramite le
+  in `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script`, file `.gs`) tramite le
   API di GitHub. Ogni notte in cui i dati cambiano arriva un commit automatico su `main`.
   Chiavi del payload pubblico: `aggiornato`, `annoCorrente`, `anni`, `missioni`, `comuni`,
   `altopiano`, `km`, `anniExtra`, `oreMesi`, `tipologie`, `oreEmergenza`, `confronto`.
@@ -226,7 +226,7 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
 - Lo **stesso** CSS e JS sono caricati anche dalla dashboard interna riservata (web app
   Apps Script), che li prende da questo dominio: se rinomini o sposti quei due file,
   la dashboard interna smette di disegnare i grafici. In `numeri.html` sono richiamati con
-  un `?v=<data>` di cache busting (oggi `?v=20261016a`): quando si modifica uno dei due file
+  un `?v=<data>` di cache busting (oggi `?v=20261211a`): quando si modifica uno dei due file
   va alzato **anche** nella web app, altrimenti una delle due dashboard resta sul file vecchio.
   ⚠️ È già successo (27/09/2026): la scheda Ossigeno era stata scritta, committata e pushata,
   ma con il `?v=` fermo al giorno prima il file servito restava quello vecchio — **senza alcun
@@ -239,6 +239,14 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
   repository, ed è per questo che si dimentica: `dashboard.html` del progetto missioni,
   poi `clasp --user ambulanza push --force`, `create-version` e `update-deployment`
   sul deployment della web app (`AKfycbwOYoEz…`, non quello @HEAD).
+  ⚠️ **E una terza**: il 06/12/2026 il sito era passato a `?v=20261206a` per il JS, ma la
+  riservata era ancora a `20260930a`. Allineati l'11/12/2026 a `20261211a` in tutti e due
+  i posti (web app alla versione 36).
+  ⚠️ **I sorgenti veri del progetto missioni stanno in** `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script`
+  (`.gs`, con `push.bat`). La cartella `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni` è una **copia
+  vecchia**, ferma a prima del 03/12/2026: non ha `03_chiusura` né `35_volontari`.
+  Un `clasp push` da lì cancellerebbe il lavoro più recente senza avvisare. Prima di
+  ogni push conviene confrontare i file locali con `script.googleapis.com/v1/projects/<id>/content`.
 - **Un solo file JS, due payload diversi.** `dashboard.js` disegna sia la pagina pubblica sia
   la dashboard riservata, ma la parte "composizione" (un grafico per tipo di personale +
   tabella persone) si accende solo se nel payload c'è `volontari`. Nel JSON pubblico
@@ -260,6 +268,21 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
   menu mobile), oltre che nel footer e in `sitemap.xml`. Per farci stare cinque voci, tra 769 e
   1180 px l'intestazione è compatta (blocco «Intestazione compatta» in `style.css`: gap ridotti e
   icone social nascoste; sotto i 900 px anche il pulsante «Dona Adesso», che resta nel menu mobile).
+- **Valori scritti sui grafici** (dal 11/12/2026): ogni barra porta il suo numero sopra e,
+  quando tutte le barre sono numerate, la scala verticale sparisce (resta solo la riga dello
+  zero). Con più serie si numera solo quella piena: le tenui sono il termine di confronto. Una
+  serie si numera tutta o per niente, e se i numeri non ci stanno (telefono, molte barre) torna
+  la scala. Nei grafici a linee: con una linea un numero su ogni punto, con più linee solo
+  l'ultimo valore di ciascuna, a destra. Si spegne passando `valori: false` a
+  `colonne()` o `linee()`. Stile `.dash-valore` in `dashboard.css` (alone bianco per
+  staccarlo dalle barre vicine). `n()` mette sempre il punto delle migliaia: il formato
+  italiano del browser non lo mette sotto le cinque cifre, e usciva «1942» accanto a «29.766».
+- **Confronto con lo stesso periodo dell'anno prima: allo stesso GIORNO** (dal 11/12/2026),
+  con `st_finoAl_()` in `20_statistiche.gs`, usato dalla dashboard e dal foglio statistiche.
+  Prima sommava i mesi interi fino al mese corrente: il 10/12/2026 confrontava le 508 missioni
+  del 2026 con **tutte** le 519 del 2025 e diceva «−11 (−2,1%)», mentre allo stesso giorno
+  erano 472, cioè **+36 (+7,6%)**. Lo stesso errore finiva nel riquadro «I numeri in breve»,
+  che legge `confronto` dal JSON.
 - Scheda «Le ore oltre l'emergenza»: le attività sotto **50 ore** (`MIN_ORE_EXTRA`) vanno in
   un'unica barra **«Altro»** in fondo; il totale nel testo resta quello di tutte le ore.
 - Sulla pagina finiscono **solo dati aggregati**: niente nomi di volontari, niente dati
@@ -552,12 +575,12 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   | Progetto `gestionale` (bot `@gestionaleselvinobot`) | `1i8Zk55u393zuUWSWgjhhUZ1YcnbevI2B_qF8zVZsZfZzyg6EI00xGWVY` |
   | Sorgenti del gestionale, clonate in locale | `G:\Drive condivisi\BOT TELEGRAM\GESTIONALE\AMB_gestionale` |
   | Progetto `Gestione Missioni 118 - automazioni` | `16FKmeZkrO92fNdM86oV0sR93AYmTLBvqXM5I2o82S1TyqvDdOQggSofU` |
-  | Sorgenti missioni, clonate in locale | `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni` |
+  | Sorgenti missioni, clonate in locale | `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script` (non `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni`, copia vecchia) |
 
   La dashboard riservata è `dashboard.html` **dentro il progetto missioni**: è lì che vive il
   secondo `?v=`, e la scheda Ossigeno si accende da `dashboard.js` (`montaSchede()`), non
   dall'HTML — cercare "ossigeno" nell'HTML non trova niente ed è normale.
-  ⚠️ La web app gira su una **versione fissata** (la 32 al 16/10/2026), non su HEAD: dopo un
+  ⚠️ La web app gira su una **versione fissata** (la 36 all'11/12/2026), non su HEAD: dopo un
   `clasp push` la riservata non cambia finché non si ridistribuisce. Per sapere cosa sta
   davvero servendo si confronta con
   `script.googleapis.com/v1/projects/<id>/content?versionNumber=<n>`.
@@ -582,7 +605,11 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   ⚠️ **Il login scade per policy di Google Workspace**: il 23/10/2026 il rinnovo del token
   rispondeva `invalid_grant` / `invalid_rapt` (*reauth related error*). Non è un
   problema di permessi: l'account dell'associazione chiede di riautenticarsi ogni tanto, e
-  va rifatto a mano `clasp --user ambulanza login`. Finché non si rifà, niente push
+  va rifatto a mano `clasp --user ambulanza login`. ⚠️ **Con `--user ambulanza`**: un
+  `clasp login` semplice finisce nel profilo `default` (è successo l'11/12/2026), e il profilo
+  `ambulanza` resta scaduto. Se capita, si copia la voce `default` su `ambulanza` in
+  `~/.clasprc.json` dopo aver controllato con `show-authorized-user` che l'account sia quello
+  dell'associazione. Finché non si rifà, niente push
   né lettura delle esecuzioni; e `show-authorized-user` resta appeso invece di dare errore.
   `clasp run` però **non** funziona: vuole l'API di Apps Script
   abilitata, una distribuzione *API executable* e credenziali GCP dedicate. Per eseguire una
