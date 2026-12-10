@@ -226,7 +226,7 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
 - Lo **stesso** CSS e JS sono caricati anche dalla dashboard interna riservata (web app
   Apps Script), che li prende da questo dominio: se rinomini o sposti quei due file,
   la dashboard interna smette di disegnare i grafici. In `numeri.html` sono richiamati con
-  un `?v=<data>` di cache busting (oggi `?v=20261211a`): quando si modifica uno dei due file
+  un `?v=<data>` di cache busting (oggi `?v=20261211b`): quando si modifica uno dei due file
   va alzato **anche** nella web app, altrimenti una delle due dashboard resta sul file vecchio.
   ⚠️ È già successo (27/09/2026): la scheda Ossigeno era stata scritta, committata e pushata,
   ma con il `?v=` fermo al giorno prima il file servito restava quello vecchio — **senza alcun
@@ -273,7 +273,12 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
   zero). Con più serie si numera solo quella piena: le tenui sono il termine di confronto. Una
   serie si numera tutta o per niente, e se i numeri non ci stanno (telefono, molte barre) torna
   la scala. Nei grafici a linee: con una linea un numero su ogni punto, con più linee solo
-  l'ultimo valore di ciascuna, a destra. Si spegne passando `valori: false` a
+  l'ultimo valore di ciascuna, a destra. **Con più serie affiancate e barre larghe almeno
+  11 px** (computer, non telefono) i numeri si scrivono **in verticale dentro ogni barra, per
+  tutte le serie**, tenui comprese: bianchi sulle piene, scuri sulle tenui, e subito sopra
+  la barra se è troppo bassa per contenerli (`.dash-valore-r`). Attenzione: `largo()`
+  limita la larghezza di disegno a 900 px, quindi la soglia si misura su quella, non sullo
+  schermo. Si spegne passando `valori: false` a
   `colonne()` o `linee()`. Stile `.dash-valore` in `dashboard.css` (alone bianco per
   staccarlo dalle barre vicine). `n()` mette sempre il punto delle migliaia: il formato
   italiano del browser non lo mette sotto le cinque cifre, e usciva «1942» accanto a «29.766».
@@ -580,7 +585,7 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   La dashboard riservata è `dashboard.html` **dentro il progetto missioni**: è lì che vive il
   secondo `?v=`, e la scheda Ossigeno si accende da `dashboard.js` (`montaSchede()`), non
   dall'HTML — cercare "ossigeno" nell'HTML non trova niente ed è normale.
-  ⚠️ La web app gira su una **versione fissata** (la 36 all'11/12/2026), non su HEAD: dopo un
+  ⚠️ La web app gira su una **versione fissata** (la 39 all'11/12/2026), non su HEAD: dopo un
   `clasp push` la riservata non cambia finché non si ridistribuisce. Per sapere cosa sta
   davvero servendo si confronta con
   `script.googleapis.com/v1/projects/<id>/content?versionNumber=<n>`.
@@ -862,6 +867,56 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   ⚠️ `parse_check.py` tocca solo `gruppi` e `voci`: `documenti`, `targa` e `scadenze`
   arrivano dagli altri due script e non vanno sovrascritte da qui.
 
+## Passaggio di consegne: cosa controllare prima di pubblicare (11/12/2026)
+
+Il sito e i progetti Apps Script li modificano **più persone e più sessioni di Claude**, in
+parallelo e da copie diverse. Quasi tutti i guasti degli ultimi mesi non erano errori di
+codice ma **lavoro di uno cancellato o lasciato indietro da un altro**, sempre in silenzio.
+Questi controlli costano un minuto e li hanno evitati tutti.
+
+1. **Sito: prima di lavorare, `git fetch` e `git status`.** Se nella cartella ci sono
+   modifiche non tue (` M` su file che non hai toccato), sono lavoro in corso di qualcun
+   altro: **non includerle nel tuo commit**. L'11/12/2026 c'erano la sezione Google Ad Grants
+   in questo file e l'approvazione dell'informativa in `privacy.html`. Per CLAUDE.md si
+   può committare solo la propria parte: si parte da `git show HEAD:CLAUDE.md`, si applicano
+   le proprie modifiche a quella copia e la si mette nell'indice con `git hash-object -w` +
+   `git update-index --cacheinfo`, lasciando le righe dell'altro nel file di lavoro.
+2. **Progetto missioni: i sorgenti veri sono in** `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script`.
+   `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni` è una copia vecchia con lo stesso `.clasp.json`: un push da lì
+   cancella il lavoro recente. È già successo **al contrario**: il 03/12/2026 un push dalla
+   copia vera ha cancellato il riquadro di `numeri.html` e il contatore della home, scritti
+   il 16/10 nella copia vecchia, e per una settimana non se n'è accorto nessuno.
+   **Prima di ogni `clasp push`** si confronta la copia locale con quella su Google
+   (`script.googleapis.com/v1/projects/<id>/content`, con il token di `~/.clasprc.json`):
+   se Google ha qualcosa che in locale non c'è, ci si ferma e si porta prima quello in
+   locale. Dopo il push si riconfronta: deve tornare tutto uguale.
+3. **Prima di spostare una web app su una versione nuova**, si confronta la versione in
+   produzione con quella nuova: si pubblica solo quello che si sa di pubblicare. Le
+   automazioni notturne girano sull'ultimo codice caricato (HEAD), le web app no: una
+   modifica può essere già attiva di notte e non ancora nella pagina riservata.
+4. **Chi tocca `js/dashboard.js` o `css/dashboard.css` alza il `?v=` in due posti**:
+   `numeri.html` qui e `dashboard.html` del progetto missioni, poi ridistribuisce la web app.
+   Dimenticato tre volte (27/09, 30/09, 06/12): il sintomo è una pagina che non cambia, senza
+   errori.
+5. **I generatori automatici si guardano nel `git log`**: ogni notte devono comparire i
+   commit «Statistiche aggiornate» e «Numeri in breve aggiornati» (il secondo solo se i dati
+   sono cambiati, cioè quasi sempre). Se c'è il primo e manca il secondo, una parte
+   dell'automazione è sparita.
+6. **clasp: `clasp --user ambulanza login`**, sempre con `--user`. Il login scade per
+   policy di Google Workspace (`invalid_rapt`); un `clasp login` semplice finisce nel
+   profilo `default` e `ambulanza` resta scaduto (11/12/2026).
+7. **I numeri si verificano contro il dato grezzo, non contro un altro numero della pagina.**
+   Due errori di significato trovati l'11/12/2026 dal presidente, non dal codice:
+   - «Rispetto allo stesso periodo» sommava i mesi interi: a dicembre confrontava l'anno in
+     corso con **tutto** l'anno prima (−11 invece di +36). Ora `st_finoAl_()` conta allo stesso
+     giorno.
+   - «Volontari e dipendenti hanno coperto 16.064 ore»: erano le ore dei soli volontari
+     (`ore`); quelle di tutti sono `oreTutti`.
+   Quando una frase dice *chi* o *quando*, controllare che il campo del JSON sia proprio quello.
+8. **Prova in locale prima di pubblicare** (`.claude/launch.json`, server `sito` sulla
+   porta 8777), a larghezza computer e telefono: diversi grafici cambiano comportamento
+   sotto i 520 px. Il browser tiene in cache `dashboard.js` finché il `?v=` non cambia.
+
 ## SEO
 
 - Canonical, geo meta, Open Graph, Twitter Card su tutte le pagine
@@ -892,7 +947,19 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
     Perplexity e Common Crawl leggono l'HTML grezzo: senza, la sola pagina con numeri
     verificabili era l'unica che nessun motore poteva citare (142 parole, e il contenitore
     diceva solo «Caricamento dei dati…»).
-    - Lo riscrive ogni notte `pubblicaSintesiNumeri()` in `30_dashboard.js` del progetto
+    - ⚠️ **Dal 04/12 all'11/12/2026 il riquadro è rimasto fermo al 03/12**, e il contatore
+      della home non si aggiornava più, senza nessun errore. `pubblicaSintesiNumeri()` e
+      `pubblicaContatoreHome()` erano state scritte il 16/10 nella copia vecchia dei sorgenti
+      (`MISSIONI 118`); il 03/12 il collega ha pubblicato dalla copia vera
+      (`PROGRAMMA GESTIONE MISSIONI`), che non le aveva, e su Google sono sparite. Riportate
+      l'11/12/2026 nella copia vera (versione 38). Il sintomo da riconoscere: in `git log`
+      ci sono ancora i commit notturni «Statistiche aggiornate» ma non più «Numeri in breve
+      aggiornati».
+    - **Ore di turno nel riquadro**: nel JSON `oreEmergenza[].ore` sono le ore dei **soli
+      volontari**, `oreTutti` quelle di volontari **e** dipendenti. Fino all'11/12/2026 la frase
+      «volontari e dipendenti hanno coperto 16.064 ore» usava le prime; ora dice il totale di
+      tutti e, a parte, quante ne hanno fatte i volontari.
+    - Lo riscrive ogni notte `pubblicaSintesiNumeri()` in `30_dashboard.gs` del progetto
       missioni, chiamata da `pubblicaDashboard()` subito dopo il PUT del JSON. A mano si
       rigenera con `_materiali/numeri/genera_sintesi.py` (`--scrivi` per applicare).
       ⚠️ Il formato è scritto **due volte**, nello script Apps Script e in quello Python:

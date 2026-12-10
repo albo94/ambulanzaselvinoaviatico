@@ -177,10 +177,22 @@ var AMB_DASH = (function () {
     var scritte = o.valori === false ? [] : piene.filter(function (se) {
       return se.valori.every(function (v) { return !v || largTesto(testoValore(o, v)) <= provaLargh + 6; });
     });
+
+    // Piu' serie affiancate e barre larghe almeno quanto l'altezza di una riga
+    // di testo: i numeri si scrivono IN VERTICALE dentro ogni barra, per tutte
+    // le serie, tenui comprese (richiesta dell'11/12/2026: si vedono anche gli
+    // anni di confronto). Sul telefono le barre sono troppo strette e resta la
+    // regola di sopra.
+    var ruotati = false;
+    if (o.valori !== false && o.serie.length > 1) {
+      var lcR = (W - 28) / nCat;
+      ruotati = (lcR - lcR * 0.36) / o.serie.length - 2 >= 11;   // cifre alte ~9 px
+      if (ruotati) scritte = o.serie.slice();
+    }
     var tutteScritte = scritte.length === o.serie.length;
 
     var ml = tutteScritte ? 14 : margineAsse(max, o.formatoAsse, stretto ? 40 : 54);
-    var mr = 14, mt = scritte.length ? 24 : 14, mb = 34;
+    var mr = 14, mt = ruotati ? 14 : (scritte.length ? 24 : 14), mb = 34;
     var s = tela(host, W, H, o.etichetta);
     var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb;
 
@@ -211,7 +223,20 @@ var AMB_DASH = (function () {
         });
         r.appendChild(el('title', {}, se.nome + ' · ' + etichetta + ': ' + n(v)));
         s.appendChild(r);
-        if (v && scritte.indexOf(se) >= 0) {
+        if (v && ruotati) {
+          // dentro la barra, dall'alto verso il basso; se la barra e' troppo
+          // bassa per contenerlo, subito sopra. Bianco sulle barre piene, scuro
+          // su quelle tenui e fuori dalla barra.
+          var t = testoValore(o, v), lungo = largTesto(t);
+          var dentro = h >= lungo + 8;
+          var tx = bx + Math.max(larghBarra - 2, 1) / 2 + 4.5;
+          var ty = dentro ? y1 - h + 6 : y1 - h - 4;
+          s.appendChild(el('text', {
+            x: tx, y: ty, transform: 'rotate(-90 ' + tx + ' ' + ty + ')',
+            'text-anchor': dentro ? 'end' : 'start',
+            class: 'dash-valore-r' + (dentro && !se.tenue ? ' chiaro' : '')
+          }, t));
+        } else if (v && scritte.indexOf(se) >= 0) {
           s.appendChild(el('text', {
             x: bx + Math.max(larghBarra - 2, 1) / 2, y: y1 - h - 6,
             'text-anchor': 'middle', class: 'dash-valore'
