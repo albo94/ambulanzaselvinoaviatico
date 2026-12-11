@@ -243,10 +243,12 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
   riservata era ancora a `20260930a`. Allineati l'11/12/2026 a `20261211a` in tutti e due
   i posti (web app alla versione 36).
   ⚠️ **I sorgenti veri del progetto missioni stanno in** `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script`
-  (`.gs`, con `push.bat`). La cartella `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni` è una **copia
-  vecchia**, ferma a prima del 03/12/2026: non ha `03_chiusura` né `35_volontari`.
-  Un `clasp push` da lì cancellerebbe il lavoro più recente senza avvisare. Prima di
-  ogni push conviene confrontare i file locali con `script.googleapis.com/v1/projects/<id>/content`.
+  (`.gs`, con `push.bat`), ed è l'**unica** copia: la vecchia `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni`,
+  ferma a prima del 03/12/2026 e collegata allo stesso progetto, è stata **eliminata l'11/12/2026**
+  dopo aver verificato che nessuno script la usasse e che non avesse funzioni assenti nella copia
+  vera (resta nel cestino di Drive per 30 giorni). Se ricompare un'altra cartella con un
+  `.clasp.json` che punta a `16FKmeZk…`, non si pubblica da lì. Prima di
+  ogni push conviene comunque confrontare i file locali con `script.googleapis.com/v1/projects/<id>/content`.
 - **Un solo file JS, due payload diversi.** `dashboard.js` disegna sia la pagina pubblica sia
   la dashboard riservata, ma la parte "composizione" (un grafico per tipo di personale +
   tabella persone) si accende solo se nel payload c'è `volontari`. Nel JSON pubblico
@@ -580,7 +582,7 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   | Progetto `gestionale` (bot `@gestionaleselvinobot`) | `1i8Zk55u393zuUWSWgjhhUZ1YcnbevI2B_qF8zVZsZfZzyg6EI00xGWVY` |
   | Sorgenti del gestionale, clonate in locale | `G:\Drive condivisi\BOT TELEGRAM\GESTIONALE\AMB_gestionale` |
   | Progetto `Gestione Missioni 118 - automazioni` | `16FKmeZkrO92fNdM86oV0sR93AYmTLBvqXM5I2o82S1TyqvDdOQggSofU` |
-  | Sorgenti missioni, clonate in locale | `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script` (non `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni`, copia vecchia) |
+  | Sorgenti missioni, clonate in locale | `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script` (la vecchia copia in `MISSIONI 118\AMB_programma missioni` è stata eliminata l'11/12/2026) |
 
   La dashboard riservata è `dashboard.html` **dentro il progetto missioni**: è lì che vive il
   secondo `?v=`, e la scheda Ossigeno si accende da `dashboard.js` (`montaSchede()`), non
@@ -882,8 +884,9 @@ Questi controlli costano un minuto e li hanno evitati tutti.
    le proprie modifiche a quella copia e la si mette nell'indice con `git hash-object -w` +
    `git update-index --cacheinfo`, lasciando le righe dell'altro nel file di lavoro.
 2. **Progetto missioni: i sorgenti veri sono in** `G:\Drive condivisi\BOT TELEGRAM\PROGRAMMA GESTIONE MISSIONI\apps-script`.
-   `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni` è una copia vecchia con lo stesso `.clasp.json`: un push da lì
-   cancella il lavoro recente. È già successo **al contrario**: il 03/12/2026 un push dalla
+   C'era una seconda copia, `G:\Drive condivisi\MISSIONI 118\AMB_programma missioni`, con lo stesso
+   `.clasp.json`: **eliminata l'11/12/2026** perché un push da una delle due cancellava il
+   lavoro fatto nell'altra. È successo davvero: il 03/12/2026 un push dalla
    copia vera ha cancellato il riquadro di `numeri.html` e il contatore della home, scritti
    il 16/10 nella copia vecchia, e per una settimana non se n'è accorto nessuno.
    **Prima di ogni `clasp push`** si confronta la copia locale con quella su Google
