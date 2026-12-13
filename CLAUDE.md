@@ -298,7 +298,7 @@ Dashboard con le statistiche reali del servizio, generate dal registro delle mis
 
 ## Pagine nascoste (fuori dal menu)
 
-Tre pagine del sito **non** sono raggiungibili dalla navigazione, **non** stanno in
+Quattro pagine del sito **non** sono raggiungibili dalla navigazione, **non** stanno in
 `sitemap.xml` e portano `<meta name="robots" content="noindex, nofollow, noarchive">`.
 Ci si arriva solo con un link diretto o un QR code.
 
@@ -309,6 +309,14 @@ Ci si arriva solo con un link diretto o un QR code.
 C'era anche `quiz60.html`, il quiz del 60° AVIS: **rimosso il 22/10/2026** perché non si
 usa più. Chi apre un vecchio link o QR code finisce sulla `404.html`. Resta nella storia
 di git se mai servisse.
+
+### `anno-2026/index.html` — riepilogo di fine anno (dal 13/12/2026)
+
+- Schede a tutto schermo da sfogliare (stile "Wrapped"): numeri 2026 e classifiche dei volontari.
+- **Numeri scritti a mano nella pagina**, calcolati il 13/12/2026 dal foglio missioni (`MISSIONI_ID`,
+  tab 118 ed EXTRA), da Ore Turnisti, MATRICOLE e Archivio del Riepilogo: missioni fino al 12/12, ore di
+  turno compresi i turni in programma fino al 31/12. Da rifare a fine dicembre se si vogliono i dati finali.
+- Contiene nickname di volontari: niente cognomi, niente dati sanitari.
 
 ### `gestionale/index.html` — gestionale missioni (dal 03/12/2026)
 
