@@ -36,7 +36,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .rk li:first-child{font-size:30px;font-weight:900}
 .rk b{margin-left:auto;font-weight:900}
 .bars{margin-top:18px;display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-weight:700}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-weight:700}
 .bar i{display:block;height:26px;border-radius:4px;background:currentColor;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
 .bar span:last-child{text-align:right;font-weight:900}
 .months{display:flex;align-items:flex-end;gap:5px;height:170px;margin-top:22px}
@@ -54,6 +54,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .duo .mid{font-size:clamp(32px,9vw,44px);color:#ffd23f}
 #mu{position:fixed;top:24px;right:12px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer}
 #mu svg{width:22px;height:22px}#mu .x{display:none}#mu.off .x{display:block}#mu.off .w{display:none}
+.tl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;font-size:16px}
+.tl li{border-left:3px solid #ffd23f;padding-left:8px}.tl i{font-style:normal;color:#ff6b6b;font-weight:700;font-size:13px;margin-left:4px}
 .blob{position:absolute;border-radius:50%;z-index:0}
 #prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
 #prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
@@ -121,6 +123,45 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
   <h2>Luglio: 97 uscite</h2>
   <div class="months" id="months"></div>
   <p>E il 10 luglio il record: <b>8 uscite in un solo giorno</b>.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#0b0f1e">
+ <div class="in">
+  <p class="k">La giornata più lunga · venerdì 10 luglio</p>
+  <h2>8 uscite in 24 ore, 3 codici rossi</h2>
+  <ul class="tl">
+   <li><b>00:40</b> Selvino</li><li><b>03:08</b> Costa Serina</li><li><b>07:46</b> Selvino</li><li><b>09:29</b> Nembro <i>rosso</i></li>
+   <li><b>10:41</b> Bergamo</li><li><b>17:53</b> Costa Serina <i>rosso</i></li><li><b>18:40</b> Serina <i>rosso</i></li><li><b>21:24</b> Selvino</li>
+  </ul>
+  <p>In turno quel giorno: Davide, Jacopo, Valentina, Matteo, Angelita, Bianka, Ameris, Vale, Martina, Sissi, Alberto, Marta, Tina e <b>Alice, a bordo in 5 uscite su 8</b>.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#e8331b">
+ <div class="in">
+  <p class="k">Le giornate più impegnative</p>
+  <h2>Quando il telefono non smetteva di suonare</h2>
+  <ol class="rk">
+   <li>Ven 10 luglio <b>8</b></li>
+   <li style="font-size:19px">Sab 27 e dom 28 giugno <b>6 + 6</b></li>
+   <li style="font-size:19px">Dom 12 e lun 13 luglio <b>6 + 6</b></li>
+   <li style="font-size:19px">Lun 14 settembre <b>6</b></li>
+  </ol>
+  <p>Due weekend di fila da 12 uscite: l'estate sull'altopiano si sente.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#ffd23f;color:#13204a">
+ <div class="in">
+  <p class="k">Il turno più impegnativo</p>
+  <p class="big">5</p>
+  <h2>uscite in un solo turno di mattina</h2>
+  <p>Lunedì 14 settembre, turno 6-13: <b>Marta, Fusco, Alessandro e Giorgia</b>, dalle 7:36 alle 12:20, un rosso compreso. Quasi senza tornare in sede.</p>
+  <ul class="rk nonum" style="margin-top:14px">
+   <li style="font-size:18px;font-weight:700">13 luglio 6-13: Alice, Maira, Agar, Martin <b>4</b></li>
+   <li style="font-size:18px">24 luglio 13-20: Alice, Bianka, Gaia <b>4</b></li>
+  </ul>
  </div>
 </section>
 
