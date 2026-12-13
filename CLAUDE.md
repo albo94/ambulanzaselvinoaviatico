@@ -316,7 +316,12 @@ di git se mai servisse.
 - **Numeri scritti a mano nella pagina**, calcolati il 13/12/2026 dal foglio missioni (`MISSIONI_ID`,
   tab 118 ed EXTRA), da Ore Turnisti, MATRICOLE e Archivio del Riepilogo: missioni fino al 12/12, ore di
   turno compresi i turni in programma fino al 31/12. Da rifare a fine dicembre se si vogliono i dati finali.
-- Contiene nickname di volontari: niente cognomi, niente dati sanitari.
+- **Eccezione voluta alla regola "solo aggregati"**: contiene nickname con numeri per persona (uscite, turni,
+  notti, ore), deciso dal presidente il 13/12/2026 ("più dati metti e più le persone si sentono coinvolte").
+  Mai cognomi, dati sanitari, ore o straordinari dei dipendenti (per loro solo uscite, rossi, notti, turni).
+- Musica di sottofondo **generata nel browser** (Web Audio, giro originale): niente brani protetti né file audio.
+  Parte al primo tocco "avanti" (i browser bloccano l'autoplay), pulsante altoparlante per spegnerla.
+- Anteprima WhatsApp: `anteprima.png` + tag Open Graph.
 
 ### `gestionale/index.html` — gestionale missioni (dal 03/12/2026)
 
