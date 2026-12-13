@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il nostro 2026 in ambulanza</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="/images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0f1e;color:#fff;font:17px/1.4 Archivo,system-ui,sans-serif;overflow:hidden}
+#deck{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.c{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;justify-content:center;align-items:center;padding:64px 22px 40px;position:relative;overflow:hidden}
+.in{width:100%;max-width:440px;position:relative;z-index:1}
+.k{font-weight:700;font-size:15px;opacity:.85;margin:0 0 10px}
+.big{font-weight:900;font-size:clamp(84px,30vw,150px);line-height:.9;letter-spacing:-.04em;margin:0}
+.mid{font-weight:900;font-size:clamp(40px,12vw,60px);line-height:1;letter-spacing:-.02em;margin:0}
+h2{font-weight:900;font-size:clamp(30px,8.5vw,44px);line-height:1.05;margin:0 0 14px}
+p{margin:12px 0 0;font-size:18px}
+small{display:block;margin-top:18px;font-size:13px;opacity:.75}
+.rk{list-style:none;padding:0;margin:18px 0 0;counter-reset:r}
+.rk li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:2px solid rgba(255,255,255,.18);font-size:22px;font-weight:700;counter-increment:r}
+.rk li::before{content:counter(r);font-weight:900;width:1.2em;opacity:.6}
+.nonum li::before{display:none}
+.rk li:first-child{font-size:30px;font-weight:900}
+.rk b{margin-left:auto;font-weight:900}
+.bars{margin-top:18px;display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;align-items:center;gap:10px;font-weight:700}
+.bar i{display:block;height:26px;border-radius:4px;background:currentColor;transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+.bar span:last-child{text-align:right;font-weight:900}
+.months{display:flex;align-items:flex-end;gap:5px;height:170px;margin-top:22px}
+.months div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;font-weight:700}
+.months i{width:100%;background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
+.months .hi i{background:#ffd23f}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.names span{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;font-weight:700;font-size:16px}
+.c:not(.on) .bar i,.c:not(.on) .months i{transform:scale(0)}
+.c .in>*{transition:opacity .5s,transform .5s}
+.c:not(.on) .in>*{opacity:0;transform:translateY(14px)}
+.c.on .in>*:nth-child(2){transition-delay:.12s}.c.on .in>*:nth-child(3){transition-delay:.24s}.c.on .in>*:nth-child(4){transition-delay:.36s}.c.on .in>*:nth-child(5){transition-delay:.48s}
+.blob{position:absolute;border-radius:50%;z-index:0}
+#prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
+#prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
+#prog i.d{background:#fff}
+.nav{position:fixed;top:0;bottom:0;width:30%;z-index:4;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#pv{left:0}#nx{right:0}
+.nav:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.hint{margin-top:30px;font-weight:700;font-size:15px;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<main id="deck">
+
+<section class="c" style="background:#ff5a1f">
+ <div class="blob" style="width:520px;height:520px;background:#ffd23f;right:-260px;top:-200px"></div>
+ <div class="blob" style="width:300px;height:300px;background:#e8331b;left:-140px;bottom:-120px"></div>
+ <div class="in">
+  <p class="k">Volontari Selvino Aviatico</p>
+  <p class="big">2026</p>
+  <h2>Il nostro anno in ambulanza</h2>
+  <p>Un anno di sirene, notti, chilometri e caffè alle 4 del mattino. Ecco com'è andata.</p>
+  <p class="hint">Tocca a destra per andare avanti →</p>
+ </div>
+</section>
+
+<section class="c" style="background:#13204a">
+ <div class="blob" style="width:420px;height:420px;background:#1d3170;right:-180px;bottom:-160px"></div>
+ <div class="in">
+  <p class="k">Quest'anno il 118 ci ha chiamato</p>
+  <p class="big">512</p>
+  <h2>volte</h2>
+  <p>Una volta e mezza al giorno, tutti i giorni. E 215 volte la chiamata era proprio a Selvino.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#1a1a1a">
+ <div class="in">
+  <p class="k">Con che codice siamo partiti</p>
+  <h2>Più di 100 rossi.</h2>
+  <div class="bars">
+   <div class="bar" style="color:#ff3b3b"><span>Rosso</span><i style="width:33%"></i><span>103</span></div>
+   <div class="bar" style="color:#ffd23f"><span>Giallo</span><i style="width:100%"></i><span>315</span></div>
+   <div class="bar" style="color:#3ddc84"><span>Verde</span><i style="width:30%"></i><span>93</span></div>
+  </div>
+  <p>Il giallo resta il nostro pane quotidiano: sei uscite su dieci.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#ffd23f;color:#13204a">
+ <div class="in">
+  <p class="k">Dalla chiamata alla partenza</p>
+  <p class="big">4'38"</p>
+  <h2>di tempo tipico</h2>
+  <p>In più di metà delle uscite eravamo in strada in meno di 5 minuti. Giorno e notte.</p>
+  <small>Mediana su 446 missioni con l'orario registrato</small>
+ </div>
+</section>
+
+<section class="c" style="background:#0e7a5f">
+ <div class="blob" style="width:560px;height:560px;border:28px solid rgba(255,255,255,.12);left:-280px;bottom:-280px"></div>
+ <div class="in">
+  <p class="k">Chilometri percorsi dai nostri mezzi</p>
+  <p class="mid">22.363 km</p>
+  <h2 style="margin-top:14px">Più di metà del giro della Terra.</h2>
+  <p>Su e giù per i tornanti dell'altopiano, fra Alzano, Seriate e San Giovanni Bianco.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#e8331b">
+ <div class="in">
+  <p class="k">Il mese più caldo, in tutti i sensi</p>
+  <h2>Luglio: 97 uscite</h2>
+  <div class="months" id="months"></div>
+  <p>E il 10 luglio il record: <b>8 uscite in un solo giorno</b>.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#0b0f1e">
+ <div class="blob" style="width:240px;height:240px;background:#f4f1e4;right:-60px;top:70px;box-shadow:-40px 10px 0 0 #0b0f1e inset"></div>
+ <div class="in">
+  <p class="k">Quando suona il telefono</p>
+  <p class="big">46</p>
+  <h2>uscite fra mezzanotte e le 6</h2>
+  <p>Il picco però è a metà mattina, fra le 9 e le 13. E il giorno più impegnativo? <b>La domenica</b>, con 91 uscite.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#5b2a86">
+ <div class="in">
+  <p class="k">Dove ci hanno chiamato</p>
+  <h2>Casa nostra, prima di tutto.</h2>
+  <div class="bars" style="color:#ffd23f">
+   <div class="bar"><span>Selvino</span><i style="width:100%"></i><span>215</span></div>
+   <div class="bar"><span>Aviatico</span><i style="width:25%"></i><span>53</span></div>
+   <div class="bar"><span>Costa Serina</span><i style="width:24%"></i><span>51</span></div>
+   <div class="bar"><span>Serina</span><i style="width:19%"></i><span>40</span></div>
+   <div class="bar"><span>Algua</span><i style="width:14%"></i><span>30</span></div>
+  </div>
+  <p>Ospedale più visitato: <b>Alzano Lombardo</b>, 140 volte.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#ff5a1f">
+ <div class="in">
+  <p class="k">E non solo 118</p>
+  <h2>Ci siamo stati anche qui</h2>
+  <ul class="rk nonum" style="margin-top:6px">
+   <li style="font-size:24px">Trasporti programmati <b>61</b></li>
+   <li style="font-size:22px;font-weight:700">Manifestazioni ed eventi <b>35</b></li>
+   <li>Presìdi in piazza e glicemia <b>10</b></li>
+   <li>Formazione in scuole e gruppi <b>9</b></li>
+  </ul>
+  <p>Dalla minimarcia di Carnevale alla Valli Legend, da Selvino in fiore alla notte bianca.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#13204a">
+ <div class="in">
+  <p class="k">L'ambulanza è stata pronta per</p>
+  <p class="mid">33.078 ore</p>
+  <h2 style="margin-top:14px">grazie a 86 persone in turno</h2>
+  <p>Di queste, <b>quasi 16.000 ore</b> le hanno regalate i volontari. Fanno quasi due anni interi, giorno e notte.</p>
+  <small>Ore dei turni nel Tabellone, compresi quelli già in programma fino al 31 dicembre</small>
+ </div>
+</section>
+
+<section class="c" style="background:#ffd23f;color:#13204a">
+ <div class="in">
+  <p class="k">Volontari · più ore di turno</p>
+  <h2>Le colonne del Tabellone</h2>
+  <ol class="rk" style="border-color:#13204a">
+   <li>Giada <b>1.107 h</b></li>
+   <li>Agar <b>820 h</b></li>
+   <li>Pia <b>796 h</b></li>
+   <li>Matteo <b>783 h</b></li>
+   <li>Valentina <b>610 h</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="c" style="background:#e8331b">
+ <div class="in">
+  <p class="k">Volontari · più uscite 118</p>
+  <h2>Sempre sul mezzo</h2>
+  <ol class="rk">
+   <li>Agar <b>43</b></li>
+   <li>Piero <b>36</b></li>
+   <li>Giada <b>35</b></li>
+   <li>Fausto <b>31</b></li>
+   <li>Maristella <b>29</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="c" style="background:#0b0f1e">
+ <div class="blob" style="width:6px;height:6px;background:#fff;left:20%;top:16%;box-shadow:120px 40px #fff,240px -10px #fff,60px 120px #fff,300px 90px #fff,180px 160px #fff"></div>
+ <div class="in">
+  <p class="k">Volontari · più turni di notte (0-6)</p>
+  <h2>Il popolo della notte</h2>
+  <ol class="rk">
+   <li>Davide <b>77</b></li>
+   <li>Matteo <b>73</b></li>
+   <li>Alberto e Giada <b>61</b></li>
+   <li>Pia <b>58</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="c" style="background:#0e7a5f">
+ <div class="in">
+  <p class="k">Volontari · ore di attività fuori dai turni</p>
+  <h2>Dietro le quinte</h2>
+  <ol class="rk">
+   <li>Fiore <b>157 h</b></li>
+   <li>Agar <b>150 h</b></li>
+   <li>Luisella <b>103 h</b></li>
+  </ol>
+  <p>Programmati, manutenzioni, eventi: il lavoro che non si vede, ma senza cui non si parte.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#5b2a86">
+ <div class="in">
+  <p class="k">Servizio civile</p>
+  <h2>Tina e Martin</h2>
+  <p class="mid">818 ore</p>
+  <p>a testa, con 90 uscite 118 in due. Un anno che conta.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#ff5a1f">
+ <div class="in">
+  <p class="k">Il nostro staff</p>
+  <h2>Dieci dipendenti, 1.108 presenze in uscita</h2>
+  <p class="big">142</p>
+  <p>le uscite di <b>Alice</b>, la più presente di tutti. Ma Marta, Bianka, Vale e Maira sono lì, a un passo.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#13204a">
+ <div class="in">
+  <p class="k">Mentre gli altri festeggiavano</p>
+  <h2>A Ferragosto, in sede c'erano</h2>
+  <div class="names"><span>Dodo</span><span>Banella</span><span>Gaia</span><span>Fausto</span><span>Marta</span><span>Maira</span><span>Brisso</span><span>Michele</span><span>Italo</span></div>
+  <h2 style="margin-top:26px">E a Capodanno</h2>
+  <div class="names"><span>Alberto</span><span>Fausto</span><span>Vale</span><span>Banella</span><span>Silvia</span><span>Agar</span><span>Ameris</span><span>Bianka</span><span>Alice</span><span>Luca</span><span>Pia</span><span>Brisso</span><span>Matteo</span></div>
+ </div>
+</section>
+
+<section class="c" style="background:#ffd23f;color:#13204a">
+ <div class="in">
+  <p class="k">Benvenuti in squadra</p>
+  <p class="big">7</p>
+  <h2>nuovi soccorritori certificati</h2>
+  <div class="names" style="color:#13204a"><span style="background:rgba(19,32,74,.12)">Carcano</span><span style="background:rgba(19,32,74,.12)">Carrara</span><span style="background:rgba(19,32,74,.12)">Gloria</span><span style="background:rgba(19,32,74,.12)">Paola</span><span style="background:rgba(19,32,74,.12)">Enrica</span><span style="background:rgba(19,32,74,.12)">Piazzoli</span><span style="background:rgba(19,32,74,.12)">Sonzogni</span></div>
+  <p>Esame superato il 9 novembre. Ci vediamo in turno!</p>
+ </div>
+</section>
+
+<section class="c" style="background:#ff5a1f">
+ <div class="blob" style="width:520px;height:520px;background:#e8331b;left:-260px;top:-220px"></div>
+ <div class="in">
+  <p class="big" style="font-size:clamp(70px,24vw,120px)">Grazie.</p>
+  <h2>A ognuno di voi, per ogni turno, ogni notte, ogni chilometro.</h2>
+  <p>Buone feste e buon 2027 da tutta l'ambulanza di Selvino Aviatico.</p>
+  <small>Missioni e servizi fino al 12 dicembre 2026. Ore di turno dal Tabellone, compresi i turni già in programma fino al 31 dicembre.</small>
+ </div>
+</section>
+
+</main>
+<button class="nav" id="pv" aria-label="Scheda precedente"></button>
+<button class="nav" id="nx" aria-label="Scheda successiva"></button>
+<script>
+{
+const deck=document.getElementById('deck'),cards=[...deck.children],prog=document.getElementById('prog');
+const M=[['G',30],['F',29],['M',29],['A',26],['M',30],['G',57],['L',97],['A',86],['S',36],['O',42],['N',32],['D',18]];
+document.getElementById('months').innerHTML=M.map(([l,v],i)=>`<div class="${i==6?'hi':''}"><i style="height:${v/97*100}%"></i>${l}</div>`).join('');
+prog.innerHTML=cards.map(()=>'<i></i>').join('');
+let cur=0;
+const show=i=>{cur=i;cards.forEach((c,j)=>c.classList.toggle('on',j===i));[...prog.children].forEach((b,j)=>b.classList.toggle('d',j<=i))};
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));cards[i].scrollIntoView({behavior:'smooth',inline:'start'})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)show(cards.indexOf(e.target))}),{root:deck,threshold:[.6]});
+cards.forEach(c=>io.observe(c));
+document.getElementById('nx').onclick=()=>go(cur+1);
+document.getElementById('pv').onclick=()=>go(cur-1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+show(0);
+}
+</script>
+</body>
+</html>
