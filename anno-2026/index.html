@@ -49,6 +49,11 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .c .in>*{transition:opacity .5s,transform .5s}
 .c:not(.on) .in>*{opacity:0;transform:translateY(14px)}
 .c.on .in>*:nth-child(2){transition-delay:.12s}.c.on .in>*:nth-child(3){transition-delay:.24s}.c.on .in>*:nth-child(4){transition-delay:.36s}.c.on .in>*:nth-child(5){transition-delay:.48s}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px}
+.duo ul{list-style:none;padding:0;margin:10px 0 0;font-size:16px}.duo li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.duo .mid{font-size:clamp(32px,9vw,44px);color:#ffd23f}
+#mu{position:fixed;top:24px;right:12px;z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer}
+#mu svg{width:22px;height:22px}#mu .x{display:none}#mu.off .x{display:block}#mu.off .w{display:none}
 .blob{position:absolute;border-radius:50%;z-index:0}
 #prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
 #prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
@@ -72,7 +77,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
   <p class="big">2026</p>
   <h2>Il nostro anno in ambulanza</h2>
   <p>Un anno di sirene, notti, chilometri e caffè alle 4 del mattino. Ecco com'è andata.</p>
-  <p class="hint">Tocca a destra per andare avanti →</p>
+  <p class="hint">Alza il volume e tocca a destra per iniziare →</p>
  </div>
 </section>
 
@@ -206,6 +211,21 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
+<section class="c" style="background:#5b2a86">
+ <div class="in">
+  <p class="k">Volontari · uscite 118 + programmati + manifestazioni + presìdi + formazione</p>
+  <h2>I tuttofare</h2>
+  <ol class="rk">
+   <li>Agar <b>93</b></li>
+   <li>Giada <b>55</b></li>
+   <li>Fausto <b>47</b></li>
+   <li>Piero <b>37</b></li>
+   <li>Maristella <b>36</b></li>
+  </ol>
+  <p>E c'è chi le ha fatte <b>tutte e cinque</b>: Giada, Fausto, Luisella, Mattia e Ameris.</p>
+ </div>
+</section>
+
 <section class="c" style="background:#0b0f1e">
  <div class="blob" style="width:6px;height:6px;background:#fff;left:20%;top:16%;box-shadow:120px 40px #fff,240px -10px #fff,60px 120px #fff,300px 90px #fff,180px 160px #fff"></div>
  <div class="in">
@@ -236,28 +256,68 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 <section class="c" style="background:#5b2a86">
  <div class="in">
   <p class="k">Servizio civile</p>
-  <h2>Tina e Martin</h2>
-  <p class="mid">818 ore</p>
-  <p>a testa, con 90 uscite 118 in due. Un anno che conta.</p>
+  <h2>Tina e Martin: 818 ore a testa</h2>
+  <div class="duo">
+   <div><p class="mid">Tina</p><ul><li><b>42</b> uscite 118</li><li><b>119</b> turni, <b>34</b> di notte</li><li><b>5</b> manifestazioni</li><li><b>3</b> giornate di formazione</li></ul></div>
+   <div><p class="mid">Martin</p><ul><li><b>48</b> uscite 118</li><li><b>106</b> turni, <b>14</b> di notte</li><li><b>8</b> trasporti programmati</li><li>e una manifestazione</li></ul></div>
+  </div>
  </div>
 </section>
 
 <section class="c" style="background:#ff5a1f">
  <div class="in">
   <p class="k">Il nostro staff</p>
-  <h2>Dieci dipendenti, 1.108 presenze in uscita</h2>
-  <p class="big">142</p>
-  <p>le uscite di <b>Alice</b>, la più presente di tutti. Ma Marta, Bianka, Vale e Maira sono lì, a un passo.</p>
+  <p class="big">95%</p>
+  <h2>delle uscite con almeno un dipendente a bordo</h2>
+  <p>Dieci dipendenti, <b>1.108 presenze</b> in uscita. Sono la spina dorsale del servizio H24, di giorno e di notte.</p>
+ </div>
+</section>
+
+<section class="c" style="background:#1a1a1a">
+ <div class="in">
+  <p class="k">Dipendenti · uscite 118</p>
+  <h2>Sempre in prima linea</h2>
+  <ol class="rk">
+   <li>Alice <b>142</b></li>
+   <li>Marta <b>128</b></li>
+   <li>Bianka <b>124</b></li>
+   <li>Vale e Maira <b>122</b></li>
+   <li>Gaia <b>117</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="c" style="background:#13204a">
+ <div class="in">
+  <p class="k">Dipendenti · i record</p>
+  <h2>Ognuno il suo primato</h2>
+  <ul class="rk nonum">
+   <li style="font-size:20px">Al volante: Fusco <b>58 uscite</b></li>
+   <li style="font-size:20px;font-weight:700">Più codici rossi: Bianka <b>31</b></li>
+   <li style="font-size:20px">Più notti (0-6): Alessandro <b>59</b></li>
+   <li style="font-size:20px">Più turni: Alice <b>280</b></li>
+  </ul>
+  <p>E un benvenuto a <b>Gaia</b> (da maggio) e <b>Alessandro</b> (da settembre), che sono entrati nello staff quest'anno.</p>
  </div>
 </section>
 
 <section class="c" style="background:#13204a">
  <div class="in">
   <p class="k">Mentre gli altri festeggiavano</p>
-  <h2>A Ferragosto, in sede c'erano</h2>
+  <h2>A Ferragosto, in turno c'erano</h2>
   <div class="names"><span>Dodo</span><span>Banella</span><span>Gaia</span><span>Fausto</span><span>Marta</span><span>Maira</span><span>Brisso</span><span>Michele</span><span>Italo</span></div>
   <h2 style="margin-top:26px">E a Capodanno</h2>
   <div class="names"><span>Alberto</span><span>Fausto</span><span>Vale</span><span>Banella</span><span>Silvia</span><span>Agar</span><span>Ameris</span><span>Bianka</span><span>Alice</span><span>Luca</span><span>Pia</span><span>Brisso</span><span>Matteo</span></div>
+ </div>
+</section>
+
+<section class="c" style="background:#0e7a5f">
+ <div class="in">
+  <p class="k">Formazione</p>
+  <h2>Abbiamo insegnato a salvare una vita</h2>
+  <p class="big">9</p>
+  <p>giornate fra scuole, scout e piazze: medie ed elementari di Costa Serina, Desenzano e le scuole di Albino, l'Abbazia, Viva Bergamo, la Giornata mondiale del soccorso e un corso di disostruzione. <b>215 ore</b> di volontari in aula.</p>
+  <p>Il più presente in cattedra: <b>Fausto</b>, 6 giornate su 9. Subito dietro <b>Luisella</b>, con 5.</p>
  </div>
 </section>
 
@@ -282,6 +342,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 </main>
+<button id="mu" class="off" aria-label="Musica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <button class="nav" id="pv" aria-label="Scheda precedente"></button>
 <button class="nav" id="nx" aria-label="Scheda successiva"></button>
 <script>
@@ -299,6 +360,29 @@ document.getElementById('nx').onclick=()=>go(cur+1);
 document.getElementById('pv').onclick=()=>go(cur-1);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' ')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
 show(0);
+
+// musica originale generata nel browser (nessun brano protetto): giro I-V-vi-IV a 104 bpm
+let ac=null,on=false,master,timer,step=0,next=0;
+const mu=document.getElementById('mu');
+const N=f=>440*2**((f-69)/12);
+const CH=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]];
+const MEL=[72,74,76,79,76,74,72,67, 71,74,79,74,71,67,71,74, 72,76,81,76,72,69,72,76, 69,72,77,72,69,65,69,72];
+const tone=(f,t,d,type,vol,dest)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||master);o.start(t);o.stop(t+d+.05)};
+const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.25)};
+const hat=t=>{const b=ac.createBuffer(1,ac.sampleRate*.05,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='highpass';f.frequency.value=7000;g.gain.value=.08;s.buffer=b;s.connect(f);f.connect(g);g.connect(master);s.start(t)};
+const E=60/104/2;
+const sched=()=>{while(next<ac.currentTime+.2){const bar=Math.floor(step/8)%4,b=step%8;
+ if(b==0)CH[bar].forEach(n=>{tone(N(n),next,E*8,'triangle',.05);tone(N(n-12),next,E*8,'sine',.04)});
+ if(b%2==0)tone(N(CH[bar][0]-24),next,E*1.8,'sine',.16);
+ if(b%4==0)kick(next); if(b%2==1)hat(next);
+ tone(N(MEL[step%32]),next,E*1.6,'square',.025);
+ step++;next+=E}};
+const startMusic=()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.7;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;master.connect(lp);lp.connect(ac.destination)}ac.resume();next=ac.currentTime+.05;clearInterval(timer);timer=setInterval(sched,50);on=true;mu.classList.remove('off')}catch(e){}};
+const stopMusic=()=>{clearInterval(timer);if(ac)ac.suspend();on=false;mu.classList.add('off')};
+mu.onclick=e=>{e.stopPropagation();on?stopMusic():startMusic()};
+let primo=true;const avvia=()=>{if(primo){primo=false;startMusic()}};
+document.getElementById('nx').addEventListener('click',avvia);
+addEventListener('keydown',avvia,{once:true});
 }
 </script>
 </body>
