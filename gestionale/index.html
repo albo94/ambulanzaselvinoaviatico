@@ -756,7 +756,7 @@ html, body {
   </ul>
 
   <div class="sidebar-footer">
-    <span id="sidebar-year"></span> · <span class="app-version">rev7.1</span>
+    <span id="sidebar-year"></span> · <span class="app-version">rev7.7</span>
   </div>
 </nav>
 
@@ -876,9 +876,21 @@ html, body {
               <input type="text" class="form-control" id="m-comune" placeholder="es. Bergamo" />
             </div>
             <div class="col-md-4">
-              <label class="form-label req">Ospedale / Esito</label>
-              <input type="text" class="form-control" id="m-ospedale" placeholder="es. Ospedale Papa Giovanni, Servizio Interrotto, Mezzo Avanzato (elicottero…)" />
+              <label class="form-label req" for="m-n-pazienti">N. pazienti</label>
+              <input type="number" class="form-control" id="m-n-pazienti" value="1" min="1" max="6" step="1" inputmode="numeric"
+                     oninput="aggiornaPazienti()" />
+              <div class="form-text">Più pazienti? Si salva UNA volta sola, con un esito per paziente.</div>
             </div>
+          </div>
+          <div class="row g-3 mt-1" id="m-esiti">
+            <div class="col-md-6">
+              <label class="form-label req" id="m-ospedale-label" for="m-ospedale">Ospedale / Esito</label>
+              <input type="text" class="form-control" id="m-ospedale" list="m-esiti-list" placeholder="es. Ospedale Papa Giovanni, Servizio Interrotto, Mezzo Avanzato (elicottero…)" />
+            </div>
+            <!-- esiti dei pazienti 2…6, creati da aggiornaPazienti() in App.html -->
+          </div>
+          <datalist id="m-esiti-list"></datalist>
+          <div class="row g-3 mt-1">
             <div class="col-md-4">
               <label class="form-label req">Mezzo</label>
               <select class="form-select" id="m-mezzo">
@@ -917,7 +929,7 @@ html, body {
           <i class="bi bi-file-earmark-pdf-fill"></i> Scansione Missione
         </div>
         <div class="card-body-custom">
-          <input type="file" id="file-input-missione" accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png,.bmp,.webp" style="display:none" onchange="onFileSelected(this,'pdf-filename','pdf-name-label')" />
+          <input type="file" id="file-input-missione" multiple accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png,.bmp,.webp" style="display:none" onchange="onFileSelected(this,'pdf-filename','pdf-name-label')" />
           <!-- Fotocamera aperta dalla pagina: la foto non va in galleria, resta solo qui finche' non si invia -->
           <input type="file" id="foto-input-missione" accept="image/*" capture="environment" style="display:none" onchange="onFotoScattata(this)" />
           <button type="button" class="btn btn-primary btn-lg w-100 mb-2 solo-telefono" onclick="document.getElementById('foto-input-missione').click()">
@@ -926,15 +938,11 @@ html, body {
           <div class="upload-area" onclick="document.getElementById('file-input-missione').click()">
             <i class="bi bi-cloud-upload-fill upload-icon"></i>
             <p class="upload-text">Scegli il file della scansione</p>
-            <p class="upload-hint">PDF oppure foto già salvata — le foto vengono convertite automaticamente in PDF</p>
-            <div id="pdf-filename" class="pdf-selected d-none">
-              <i class="bi bi-file-earmark-check-fill" id="pdf-icon"></i>
-              <span id="pdf-name-label"></span>
-              <button type="button" class="btn-clear-pdf" onclick="clearFile(event,'file-input-missione','pdf-filename')">
-                <i class="bi bi-x-lg"></i>
-              </button>
-            </div>
+            <p class="upload-hint">PDF oppure foto già salvata — le foto vengono convertite automaticamente in PDF.
+              Con più pazienti si allega una scheda per paziente (si possono aggiungere una alla volta).</p>
           </div>
+          <!-- elenco dei referti scelti, disegnato da _mostraReferti() in App.html -->
+          <div id="pdf-filename" class="d-none"></div>
         </div>
       </div>
 
@@ -1621,24 +1629,89 @@ function _populateStaffSelects() {
 // ── Selezione file ──────────────────────────────────────────
 const IMAGE_EXTS = new Set(['.jpg','.jpeg','.png','.bmp','.tiff','.tif','.webp']);
 
-function onFileSelected(input, boxId, labelId) {
-  const file = input.files[0];
-  if (!file) return;
-  const box   = document.getElementById(boxId);
-  const label = document.getElementById(labelId);
-  const icon  = box.querySelector('i');
-  const ext   = '.' + file.name.split('.').pop().toLowerCase();
-  const isImg = IMAGE_EXTS.has(ext);
+// Referti della missione: uno per paziente, aggiunti uno alla volta (file scelto o foto scattata).
+// Il primo va su Drive come <numero>.pdf, gli altri <numero>_p2.pdf, _p3 … (dal 18/12/2026)
+const MAX_PAZIENTI = 6;
+let _referti = [];
 
-  box.classList.remove('d-none');
-  label.textContent = isImg ? file.name + '  →  verrà convertita in PDF' : file.name;
-  if (icon) icon.className = isImg ? 'bi bi-image-fill' : 'bi bi-file-earmark-check-fill';
+function onFileSelected(input) {
+  for (const f of input.files) {
+    if (_referti.length >= MAX_PAZIENTI) { showToast('Al massimo ' + MAX_PAZIENTI + ' referti', 'error'); break; }
+    _referti.push(f);
+  }
+  input.value = '';   // così si può scegliere di nuovo lo stesso file
+  _mostraReferti();
 }
 
-function clearFile(event, inputId, boxId) {
-  event.stopPropagation();
-  document.getElementById(inputId).value = '';
-  document.getElementById(boxId).classList.add('d-none');
+function rimuoviReferto(i) {
+  _referti.splice(i, 1);
+  _mostraReferti();
+}
+
+function _mostraReferti() {
+  const box = document.getElementById('pdf-filename');
+  box.classList.toggle('d-none', !_referti.length);
+  const piu = _referti.length > 1;
+  box.innerHTML = _referti.map((f, i) => {
+    const isImg = IMAGE_EXTS.has('.' + f.name.split('.').pop().toLowerCase());
+    const nome = f.name.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return `<div class="pdf-selected mt-2">
+      <i class="bi ${isImg ? 'bi-image-fill' : 'bi-file-earmark-check-fill'}"></i>
+      <span>${piu ? '<strong>Paziente ' + (i + 1) + ':</strong> ' : ''}${nome}${isImg ? '  →  verrà convertita in PDF' : ''}</span>
+      <button type="button" class="btn-clear-pdf" onclick="rimuoviReferto(${i})" aria-label="Togli"><i class="bi bi-x-lg"></i></button>
+    </div>`;
+  }).join('');
+}
+
+// ── Più pazienti nella stessa missione: un esito per paziente, una riga sola nel foglio ──
+function _nPazienti() {
+  const n = parseInt(document.getElementById('m-n-pazienti').value, 10);
+  return isNaN(n) ? 1 : Math.min(MAX_PAZIENTI, Math.max(1, n));
+}
+
+function aggiornaPazienti() {
+  const n = _nPazienti();
+  const riga = document.getElementById('m-esiti');
+  document.getElementById('m-ospedale-label').textContent = n > 1 ? 'Esito paziente 1' : 'Ospedale / Esito';
+  for (let i = 2; i <= MAX_PAZIENTI; i++) {
+    let col = document.getElementById('m-esito-wrap-' + i);
+    if (i <= n && !col) {
+      col = document.createElement('div');
+      col.className = 'col-md-6';
+      col.id = 'm-esito-wrap-' + i;
+      col.innerHTML = `<label class="form-label req" for="m-esito-${i}">Esito paziente ${i}</label>
+        <input type="text" class="form-control" id="m-esito-${i}" list="m-esiti-list"
+               placeholder="es. stesso ospedale, Rifiuto trasporto…" oninput="_listaEsiti()" />`;
+      riga.appendChild(col);
+    } else if (i > n && col) {
+      col.remove();
+    }
+  }
+  _listaEsiti();
+}
+
+/** Suggerimenti per gli esiti: quelli già scritti negli altri pazienti */
+function _listaEsiti() {
+  const visti = new Set();
+  for (let i = 1; i <= _nPazienti(); i++) {
+    const el = document.getElementById(i === 1 ? 'm-ospedale' : 'm-esito-' + i);
+    if (el && el.value.trim()) visti.add(el.value.trim());
+  }
+  document.getElementById('m-esiti-list').innerHTML =
+    [...visti].map(v => `<option value="${v.replace(/"/g, '&quot;')}"></option>`).join('');
+}
+
+/** Stessa regola di unisciEsiti() in Logica.gs: "Alzano Lombardo (2) · Rifiuto trasporto (2)" */
+function _unisciEsiti(esiti) {
+  const ordine = [], conta = {}, testo = {};
+  esiti.forEach(e => {
+    const t = String(e || '').trim().replace(/\s+/g, ' ');
+    if (!t) return;
+    const k = t.toLowerCase();
+    if (!(k in conta)) { ordine.push(k); conta[k] = 0; testo[k] = t; }
+    conta[k]++;
+  });
+  return ordine.map(k => testo[k] + (conta[k] > 1 ? ' (' + conta[k] + ')' : '')).join(' · ');
 }
 
 // ── Modale di conferma ──────────────────────────────────────
@@ -1761,13 +1834,30 @@ async function submitMission() {
     vals[key] = val;
     if (!cfg.optional && !val) { markError(cfg.id); missing.push(cfg.label); }
   }
+  // Più pazienti: un esito ciascuno, uniti nella colonna OSPEDALE/ESITO
+  const nPaz = _nPazienti();
+  const esiti = [vals.ospedale];
+  for (let i = 2; i <= nPaz; i++) {
+    const v = document.getElementById('m-esito-' + i).value.trim();
+    if (!v) { markError('m-esito-' + i); missing.push('Esito paziente ' + i); }
+    esiti.push(v);
+  }
   if (missing.length) { showToast('Campi mancanti: ' + missing.join(', '), 'error'); return; }
+  if (!/^\d{9,10}$/.test(vals.numero_missione.replace(/\s/g, ''))) {
+    markError('m-numero');
+    showToast('Numero missione: solo cifre (9 o 10), senza punti né spazi', 'error');
+    return;
+  }
+  if (nPaz > 1) {
+    vals.ospedale = _unisciEsiti(esiti);
+    fd.set('ospedale', vals.ospedale);
+  }
+  fd.append('n_pazienti', String(nPaz));
 
   const ossigeno = document.getElementById('m-ossigeno').checked;
   fd.append('ossigeno', ossigeno ? 'SI' : '');
 
-  const fileInput = document.getElementById('file-input-missione');
-  if (fileInput.files[0]) fd.append('pdf_file', fileInput.files[0]);
+  _referti.forEach((f, i) => fd.append(i === 0 ? 'pdf_file' : 'pdf_file_' + (i + 1), f));
 
   const MEZZI = {'3':'Mezzo 3 – VW T5','5':'Mezzo 5 – Ducato','6':'Mezzo 6 – Crafter 006','7':'Mezzo 7 – Crafter 007'};
   const summary = _summaryTable([
@@ -1782,12 +1872,15 @@ async function submitMission() {
     _r('Soccorritore',  vals.socc),
     vals.socc_in_add ? _r('SOC3',   vals.socc_in_add) : '',
     _r('Codice Invio',  vals.cod_invio),
-    _r('Ospedale/Esito',vals.ospedale),
+    nPaz > 1 ? _r('N. pazienti', String(nPaz)) : '',
+    _r(nPaz > 1 ? 'Esiti' : 'Ospedale/Esito', vals.ospedale),
     _r('Comune',        vals.comune_intervento),
     _r('Mezzo',         MEZZI[vals.mezzo] || vals.mezzo),
     _r('KM',            vals.km_iniziali + ' → ' + vals.km_finali),
     _r('Ossigeno',      ossigeno ? 'Sì' : 'No'),
-    fileInput.files[0] ? _r('Allegato', fileInput.files[0].name) : '',
+    _referti.length ? _r(_referti.length > 1 ? 'Allegati' : 'Allegato', _referti.map(f => f.name).join(', ')) : '',
+    nPaz > 1 && _referti.length && _referti.length !== nPaz
+      ? _r('Attenzione', nPaz + ' pazienti ma ' + _referti.length + (_referti.length === 1 ? ' scheda allegata' : ' schede allegate')) : '',
   ]);
 
   showConfirm(summary, () => _doPost('/api/save_mission', fd, 'btn-submit-missione'));
@@ -1844,7 +1937,10 @@ function resetForm() {
   document.getElementById('form-altro').reset();
   document.getElementById('file-input-missione').value = '';
   document.getElementById('foto-input-missione').value = '';
-  document.getElementById('pdf-filename').classList.add('d-none');
+  _referti = [];
+  _mostraReferti();
+  document.getElementById('m-n-pazienti').value = '1';
+  aggiornaPazienti();
   clearErrors();
   _richiudiVolontari();
   _mostraDurata();
@@ -1923,12 +2019,10 @@ function _richiudiVolontari() {
 function onFotoScattata(input) {
   const f = input.files[0];
   if (!f) return;
-  const dt = new DataTransfer();
-  dt.items.add(new File([f], 'foto scheda.jpg', { type: f.type || 'image/jpeg' }));
-  const main = document.getElementById('file-input-missione');
-  main.files = dt.files;
   input.value = '';
-  onFileSelected(main, 'pdf-filename', 'pdf-name-label');
+  if (_referti.length >= MAX_PAZIENTI) { showToast('Al massimo ' + MAX_PAZIENTI + ' referti', 'error'); return; }
+  _referti.push(new File([f], 'foto scheda ' + (_referti.length + 1) + '.jpg', { type: f.type || 'image/jpeg' }));
+  _mostraReferti();
 }
 
 // Card "Mezzo e Chilometri" del form ALTRO: obbligatoria solo per SERV,
