@@ -65,6 +65,10 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .ph::before{content:"";position:absolute;z-index:0;background:var(--img) var(--fp,50% 50%)/cover}
 @media (min-aspect-ratio:1/1){.ph{padding-left:calc(var(--pw,42%) + 34px);padding-right:34px}.ph::before{left:0;top:0;bottom:0;width:var(--pw,42%);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
 @media (max-aspect-ratio:1/1){.ph{align-items:flex-end}.ph.np{align-items:center}.ph.np::before{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}.ph::before{left:0;right:0;top:0;height:var(--ph,42%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
+@media (min-aspect-ratio:1/1){.ph .duo .big{font-size:60px}}
+.pm::before{display:none}.mos{position:absolute;z-index:0;display:grid;gap:3px}.mos img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
+@media (min-aspect-ratio:1/1){.mos{left:0;top:0;bottom:0;width:var(--pw,42%);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}.mos.m6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.mos.m2{grid-template-rows:1fr 1fr}.mos.m3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.mos.m3 img:first-child{grid-row:span 2}}
+@media (max-aspect-ratio:1/1){.mos{left:0;right:0;top:0;height:var(--ph,42%);-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}.mos.m6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.mos.m2{grid-template-columns:1fr 1fr}.mos.m3{grid-template-columns:repeat(3,1fr)}.pm.np .mos{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}}
 .pol2{display:flex;justify-content:center;align-items:flex-start;margin:0 0 20px;padding-top:4px}.pol2 figure{margin:0;width:50%;background:#fff;padding:5px 5px 7px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.35);color:#13204a;font-weight:800;font-size:13px;text-align:center}.pol2 img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:5px}.pol2 figure:first-child{transform:rotate(-5deg);margin-right:-1%}.pol2 figure:last-child{transform:rotate(4deg) translateY(14px);position:relative;z-index:1}
 @media (min-aspect-ratio:1/1){.in.w{max-width:680px}}
 .pol{display:flex;justify-content:center;margin:0 0 18px;padding-top:6px}.pol img{width:38%;aspect-ratio:1;object-fit:cover;background:#fff;padding:5px 5px 18px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.35)}.pol img:nth-child(1){transform:rotate(-7deg);margin-right:-7%}.pol img:nth-child(2){transform:rotate(3deg) translateY(-6px);z-index:1;position:relative}.pol img:nth-child(3){transform:rotate(8deg);margin-left:-7%}
@@ -189,7 +193,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(91,42,134,.58),rgba(91,42,134,.86)),url(../images/servizi/emergenza/ambulanza4.jpg) 55% 55%/cover">
+<section class="c" style="background:linear-gradient(rgba(91,42,134,.58),rgba(91,42,134,.86)),url(foto/altopiano.jpg) 30% 55%/cover">
  <div class="in">
   <p class="k">Dove ci hanno chiamato</p>
   <h2>Sull'Altopiano, prima di tutto.</h2>
@@ -204,7 +208,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:255,90,31;--img:url(foto/manifestazioni.jpg);--fp:50% 40%">
+<section class="c ph pm" style="--c:255,90,31;--pw:50%">
+ <div class="mos m6"><img src="foto/qui1.jpg" alt="" style="object-position:50% 35%"><img src="foto/qui2.jpg" alt="" style="object-position:50% 35%"><img src="foto/qui3.jpg" alt="" style="object-position:50% 55%"><img src="foto/qui4.jpg" alt="" style="object-position:45% 40%"><img src="foto/qui5.jpg" alt="" style="object-position:50% 55%"><img src="foto/qui6.jpg" alt="" style="object-position:40% 50%"></div>
  <div class="in">
   <p class="k">E non solo 118</p>
   <h2>Ci siamo stati anche qui</h2>
@@ -228,7 +233,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,.58),rgba(14,122,95,.86)),url(../images/hero-principale.jpg) 55% 55%/cover">
+<section class="c" style="background:linear-gradient(rgba(14,122,95,.58),rgba(14,122,95,.86)),url(foto/cena.jpg) 50% 55%/cover">
  <div class="in">
   <p class="k">Rispetto al servizio base H24</p>
   <p class="big" style="font-size:clamp(70px,24vw,130px)">+5.397</p>
@@ -257,7 +262,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#e8331b">
+<section class="c ph" style="--c:232,51,27;--img:url(foto/regalate.jpg);--fp:40% 45%;--pw:56%">
  <div class="in">
   <p class="k">2026 contro 2025 · ore</p>
   <h2>Più ore in ambulanza, più ore regalate</h2>
@@ -402,7 +407,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:255,210,63;--img:url(foto/coppie.jpg);--fp:50% 48%;color:#13204a">
+<section class="c ph pm" style="--c:255,210,63;--pw:50%;color:#13204a">
+ <div class="mos m2"><img src="foto/coppie.jpg" alt="" style="object-position:50% 48%"><img src="foto/coppie2.jpg" alt="" style="object-position:60% 40%"></div>
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Le coppie inseparabili</h2>
@@ -588,7 +594,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:91,42,134;--img:url(../images/servizi/formazione/formazione-soccorritori-1.jpg);--fp:45% 40%">
+<section class="c ph pm" style="--c:91,42,134">
+ <div class="mos m3"><img src="../images/servizi/formazione/formazione-soccorritori-1.jpg" alt="" style="object-position:45% 40%"><img src="../images/team/vol12.jpg" alt="" style="object-position:50% 40%"><img src="foto/formare3.jpg" alt="" style="object-position:50% 50%"></div>
  <div class="in">
   <p class="k">Formazione dei soccorritori</p>
   <h2>Formare i nuovi, aggiornare tutti</h2>
@@ -598,7 +605,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:255,210,63;--img:url(../images/team/vol12.jpg);--fp:50% 40%;color:#13204a">
+<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/esame.jpg) 50% 75%/cover;color:#13204a">
  <div class="in">
   <p class="k">Benvenuti in squadra</p>
   <p class="big">20</p>
@@ -625,7 +632,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#5b2a86">
+<section class="c ph" style="--c:91,42,134;--img:url(foto/silvia.jpg);--fp:50% 40%">
  <div class="in">
   <p class="k">2026 · una persona, cinque ruoli</p>
   <h2>Silvia, tutto in un anno</h2>
