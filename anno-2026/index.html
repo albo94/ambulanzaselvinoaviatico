@@ -61,6 +61,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .mini{padding-left:1.3em;margin:6px 0 0;font-size:16px}.mini li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)}.mini b{float:right}
 @media (max-aspect-ratio:1/1){.c[style*="--mp"]{background-position:center,var(--mp)!important}.c[style*="--ms"]{background-size:auto,var(--ms)!important;background-repeat:no-repeat!important;background-color:var(--mc)!important}}
 .blob{position:absolute;border-radius:50%;z-index:0}
+.trio{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);z-index:0}.trio i{background:center/cover}.trio::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(91,42,134,.58),rgba(91,42,134,.86))}
+@media (max-aspect-ratio:1/1){.trio{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
 #prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
 #prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 #prog i.d{background:#fff}
@@ -121,7 +123,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#e8331b">
+<section class="c" style="background:linear-gradient(rgba(232,51,27,.58),rgba(232,51,27,.86)),url(foto/luglio.jpg) center/cover">
  <div class="in">
   <p class="k">Il mese più caldo, in tutti i sensi</p>
   <h2>Luglio: 97 uscite</h2>
@@ -130,7 +132,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#0b0f1e">
+<section class="c" style="background:linear-gradient(rgba(11,15,30,.6),rgba(11,15,30,.88)),url(foto/24ore.jpg) center/cover">
  <div class="in">
   <p class="k">La giornata più lunga · venerdì 10 luglio</p>
   <h2>8 uscite in 24 ore, 3 codici rossi</h2>
@@ -396,7 +398,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#ffd23f;color:#13204a">
+<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/coppie.jpg) center/cover;color:#13204a">
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Le coppie inseparabili</h2>
@@ -412,7 +414,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,0.58),rgba(14,122,95,0.86)),url(../images/servizi/emergenza/ambulanza4.jpg) center/cover">
+<section class="c" style="background:linear-gradient(rgba(14,122,95,0.58),rgba(14,122,95,0.86)),url(foto/esploratori.jpg) center/cover">
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Gli esploratori</h2>
@@ -464,7 +466,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="--mp:12% center;background:linear-gradient(rgba(91,42,134,0.58),rgba(91,42,134,0.86)),url(../images/eventi/inaugurazione/mg-6071.jpg) center/cover">
+<section class="c" style="background:#5b2a86">
+ <div class="trio"><i style="background-image:url(foto/oltre1.jpg)"></i><i style="background-image:url(foto/oltre2.jpg)"></i><i style="background-image:url(foto/oltre3.jpg)"></i></div>
  <div class="in">
   <p class="k">Volontari · ore di attività fuori dai turni</p>
   <h2>Oltre il 118</h2>
