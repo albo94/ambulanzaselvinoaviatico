@@ -61,6 +61,10 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .mini{padding-left:1.3em;margin:6px 0 0;font-size:16px}.mini li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)}.mini b{float:right}
 @media (max-aspect-ratio:1/1){.c[style*="--mp"]{background-position:center,var(--mp)!important}.c[style*="--ms"]{background-size:auto,var(--ms)!important;background-repeat:no-repeat!important;background-color:var(--mc)!important}}
 .blob{position:absolute;border-radius:50%;z-index:0}
+.ph{background:rgb(var(--c))}.ph .blob{display:none}
+.ph::before{content:"";position:absolute;z-index:0;background:var(--img) var(--fp,50% 50%)/cover}
+@media (min-aspect-ratio:1/1){.ph{padding-left:calc(var(--pw,42%) + 34px);padding-right:34px}.ph::before{left:0;top:0;bottom:0;width:var(--pw,42%);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
+@media (max-aspect-ratio:1/1){.ph{align-items:flex-end}.ph.np{align-items:center}.ph.np::before{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}.ph::before{left:0;right:0;top:0;height:var(--ph,42%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
 .pol{display:flex;justify-content:center;margin:0 0 18px;padding-top:6px}.pol img{width:38%;aspect-ratio:1;object-fit:cover;background:#fff;padding:5px 5px 18px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.35)}.pol img:nth-child(1){transform:rotate(-7deg);margin-right:-7%}.pol img:nth-child(2){transform:rotate(3deg) translateY(-6px);z-index:1;position:relative}.pol img:nth-child(3){transform:rotate(8deg);margin-left:-7%}
 #prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
 #prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
@@ -76,7 +80,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 <div id="prog"></div>
 <main id="deck">
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/tutti.jpg) center/cover">
+<section class="c ph" style="--c:255,90,31;--img:url(foto/tutti.jpg);--fp:50% 50%;--pw:56%">
  <div class="blob" style="width:520px;height:520px;background:#ffd23f;right:-260px;top:-200px"></div>
  <div class="blob" style="width:300px;height:300px;background:#e8331b;left:-140px;bottom:-120px"></div>
  <div class="in">
@@ -88,7 +92,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(../images/servizi/emergenza/ambulanza3.jpg) center/cover">
+<section class="c ph" style="--c:19,32,74;--img:url(../images/servizi/emergenza/ambulanza3.jpg);--fp:55% 45%;--pw:56%">
  <div class="blob" style="width:420px;height:420px;background:#1d3170;right:-180px;bottom:-160px"></div>
  <div class="in">
   <p class="k">Quest'anno il 118 ci ha chiamato</p>
@@ -98,7 +102,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(26,26,26,.55),rgba(26,26,26,.88)),url(../images/servizi/emergenza/elicottero-notte-1.jpg) 60% center/cover">
+<section class="c ph" style="--c:26,26,26;--img:url(../images/servizi/emergenza/elicottero-notte-1.jpg);--fp:60% 45%;--pw:56%">
  <div class="in">
   <p class="k">Con che codice siamo partiti</p>
   <h2>Più di 100 rossi.</h2>
@@ -111,7 +115,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,.58),rgba(14,122,95,.86)),url(foto/mezzo.jpg) center/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(foto/mezzo.jpg);--fp:40% 55%">
  <div class="blob" style="width:560px;height:560px;border:28px solid rgba(255,255,255,.12);left:-280px;bottom:-280px"></div>
  <div class="in">
   <p class="k">Chilometri percorsi dai nostri mezzi</p>
@@ -122,7 +126,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(232,51,27,.58),rgba(232,51,27,.86)),url(foto/luglio.jpg) center/cover">
+<section class="c ph" style="--c:232,51,27;--img:url(foto/luglio.jpg);--fp:50% 50%">
  <div class="in">
   <p class="k">Il mese più caldo, in tutti i sensi</p>
   <h2>Luglio: 97 uscite</h2>
@@ -131,7 +135,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(11,15,30,.6),rgba(11,15,30,.88)),url(foto/24ore.jpg) center/cover">
+<section class="c ph" style="--c:11,15,30;--img:url(foto/24ore.jpg);--fp:50% 65%">
  <div class="in">
   <p class="k">La giornata più lunga · venerdì 10 luglio</p>
   <h2>8 uscite in 24 ore, 3 codici rossi</h2>
@@ -174,7 +178,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(11,15,30,0.58),rgba(11,15,30,0.86)),url(../images/servizi/emergenza/elicottero-notte-2.jpg) center/cover">
+<section class="c ph" style="--c:11,15,30;--img:url(../images/servizi/emergenza/elicottero-notte-2.jpg);--fp:50% 35%;--pw:56%">
  <div class="blob" style="width:240px;height:240px;background:#f4f1e4;right:-60px;top:70px;box-shadow:-40px 10px 0 0 #0b0f1e inset"></div>
  <div class="in">
   <p class="k">Quando suona il telefono</p>
@@ -184,7 +188,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(91,42,134,0.58),rgba(91,42,134,0.86)),url(../images/servizi/emergenza/ambulanza4.jpg) center/cover">
+<section class="c ph" style="--c:91,42,134;--img:url(../images/servizi/emergenza/ambulanza4.jpg);--fp:55% 55%;--pw:56%">
  <div class="in">
   <p class="k">Dove ci hanno chiamato</p>
   <h2>Sull'Altopiano, prima di tutto.</h2>
@@ -199,7 +203,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/manifestazioni.jpg) center/cover">
+<section class="c ph" style="--c:255,90,31;--img:url(foto/manifestazioni.jpg);--fp:50% 40%">
  <div class="in">
   <p class="k">E non solo 118</p>
   <h2>Ci siamo stati anche qui</h2>
@@ -213,7 +217,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/gruppo.jpg) center/cover">
+<section class="c ph" style="--c:19,32,74;--img:url(foto/gruppo.jpg);--fp:50% 55%;--pw:56%">
  <div class="in">
   <p class="k">In turno abbiamo passato</p>
   <p class="mid">31.677 ore</p>
@@ -223,7 +227,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,0.58),rgba(14,122,95,0.86)),url(../images/hero-principale.jpg) center/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(../images/hero-principale.jpg);--fp:55% 55%;--pw:56%">
  <div class="in">
   <p class="k">Rispetto al servizio base H24</p>
   <p class="big" style="font-size:clamp(70px,24vw,130px)">+5.397</p>
@@ -233,7 +237,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,0.58),rgba(19,32,74,0.86)),url(foto/mezzi4.jpg) center/cover">
+<section class="c ph" style="--c:19,32,74;--img:url(foto/mezzi4.jpg);--fp:50% 65%;--pw:56%">
  <div class="in">
   <p class="k">Anno dopo anno · uscite 118</p>
   <h2>Mai così tante, o quasi</h2>
@@ -283,7 +287,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/consiglio.jpg) center/cover">
+<section class="c ph" style="--c:255,90,31;--img:url(foto/consiglio.jpg);--fp:45% 55%">
  <div class="in">
   <p class="k">2026 contro 2025 · riepilogo</p>
   <h2>Più uscite, più ore, più squadra</h2>
@@ -297,7 +301,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/sera.jpg) center/cover;color:#13204a">
+<section class="c ph" style="--c:255,210,63;--img:url(foto/sera.jpg);--fp:50% 60%;--pw:56%;color:#13204a">
  <div class="in">
   <p class="k">Volontari · più ore di volontariato</p>
   <h2>I più disponibili</h2>
@@ -306,7 +310,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/natale2.jpg) center/cover">
+<section class="c ph" style="--c:19,32,74;--img:url(foto/natale2.jpg);--fp:45% 50%">
  <div class="in">
   <p class="k">Volontari · settimana dopo settimana</p>
   <h2>Ci siamo ogni settimana</h2>
@@ -326,7 +330,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(232,51,27,0.58),rgba(232,51,27,0.86)),url(foto/selfie.jpg) center/cover">
+<section class="c ph" style="--c:232,51,27;--img:url(foto/selfie.jpg);--fp:55% 40%;--pw:56%">
  <div class="in">
   <p class="k">Volontari · più uscite 118</p>
   <h2>Sempre sul mezzo</h2>
@@ -340,7 +344,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(91,42,134,0.58),rgba(91,42,134,0.86)),url(foto/banchetto.jpg) center/cover">
+<section class="c ph" style="--c:91,42,134;--img:url(foto/banchetto.jpg);--fp:50% 45%;--pw:56%">
  <div class="in">
   <p class="k">Volontari · uscite 118 + programmati + manifestazioni + presìdi + formazione</p>
   <h2>I tuttofare</h2>
@@ -370,7 +374,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="--mp:center top;--ms:100% auto;--mc:#0e7a5f;background:linear-gradient(rgba(14,122,95,0.58),rgba(14,122,95,0.86)),url(../images/servizi/trasporto/trasporti-programmati.jpg) center 12%/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(../images/servizi/trasporto/trasporti-programmati.jpg);--fp:50% 35%;--pw:56%">
  <div class="in">
   <p class="k">Volontari · giorni feriali, dalle 6 alle 20</p>
   <h2>I turnisti della settimana</h2>
@@ -397,7 +401,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/coppie.jpg) center/cover;color:#13204a">
+<section class="c ph" style="--c:255,210,63;--img:url(foto/coppie.jpg);--fp:50% 48%;color:#13204a">
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Le coppie inseparabili</h2>
@@ -413,7 +417,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,0.58),rgba(14,122,95,0.86)),url(foto/esploratori.jpg) center/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(foto/esploratori.jpg);--fp:55% 30%">
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Gli esploratori</h2>
@@ -492,7 +496,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="--mp:61% center;background:linear-gradient(rgba(232,51,27,0.58),rgba(232,51,27,0.86)),url(foto/serviziocivile.jpg) center 100%/cover">
+<section class="c ph" style="--c:232,51,27;--img:url(foto/serviziocivile.jpg);--fp:60% 72%">
  <div class="in">
   <p class="k">Servizio civile</p>
   <h2>Tina e Martin: 818 ore a testa</h2>
@@ -503,7 +507,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/nuova.jpg) center/cover">
+<section class="c ph" style="--c:255,90,31;--img:url(foto/nuova.jpg);--fp:50% 55%">
  <div class="in">
   <p class="k">Il nostro staff</p>
   <p class="big">94%</p>
@@ -563,7 +567,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,.58),rgba(14,122,95,.86)),url(foto/natale.jpg) center 22%/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(foto/natale.jpg);--fp:50% 55%">
  <div class="in">
   <p class="k">Mentre gli altri festeggiavano</p>
   <h2>A Ferragosto, in turno c'erano</h2>
@@ -573,7 +577,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(91,42,134,0.58),rgba(91,42,134,0.86)),url(../images/servizi/formazione/formazione-soccorritori-1.jpg) center 8%/cover">
+<section class="c ph" style="--c:91,42,134;--img:url(../images/servizi/formazione/formazione-soccorritori-1.jpg);--fp:45% 40%">
  <div class="in">
   <p class="k">Formazione dei soccorritori</p>
   <h2>Formare i nuovi, aggiornare tutti</h2>
@@ -583,7 +587,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(../images/team/vol12.jpg) center 30%/cover;color:#13204a">
+<section class="c ph" style="--c:255,210,63;--img:url(../images/team/vol12.jpg);--fp:50% 40%;color:#13204a">
  <div class="in">
   <p class="k">Benvenuti in squadra</p>
   <p class="big">20</p>
@@ -625,7 +629,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,0.58),rgba(14,122,95,0.86)),url(../images/servizi/formazione/scuole/formazione-scuole.jpg) center 30%/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(../images/servizi/formazione/scuole/formazione-scuole.jpg);--fp:40% 50%;--pw:56%">
  <div class="in">
   <p class="k">Formazione sul territorio</p>
   <h2>Abbiamo insegnato a salvare una vita</h2>
@@ -635,7 +639,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,0.58),rgba(255,90,31,0.86)),url(foto/piazza.jpg) center/cover">
+<section class="c ph" style="--c:255,90,31;--img:url(foto/piazza.jpg);--fp:40% 55%;--pw:56%">
  <div class="blob" style="width:520px;height:520px;background:#e8331b;left:-260px;top:-220px"></div>
  <div class="in">
   <p class="big" style="font-size:clamp(70px,24vw,120px)">Grazie.</p>
@@ -649,6 +653,9 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 <button id="mu" class="off" aria-label="Musica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <button class="nav" id="pv" aria-label="Scheda precedente"></button>
 <button class="nav" id="nx" aria-label="Scheda successiva"></button>
+<script>
+(function(){function f(){var v=innerHeight<innerWidth;document.querySelectorAll('.ph').forEach(function(c){if(v){c.style.removeProperty('--ph');return}var h=c.clientHeight,i=c.querySelector('.in').offsetHeight,a=h-i-40-14;c.style.setProperty('--ph',Math.round(Math.min(h*.55,a))+'px');c.classList.toggle('np',a<110)})}addEventListener('resize',f);addEventListener('load',f);f()})();
+</script>
 <script>
 {
 const deck=document.getElementById('deck'),cards=[...deck.children],prog=document.getElementById('prog');
