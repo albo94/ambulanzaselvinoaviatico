@@ -1,0 +1,33 @@
+# Aggiorna i numeri di anno-2026/index.html da dati/statistiche.json (riscritto ogni notte
+# verso le 2:45 dall'automazione Apps Script del gestionale missioni). Creato il 20/12/2026.
+# Gira ogni mattina fino al 01/01/2027 compreso, poi non fa piu' niente: si puo' cancellare.
+name: Aggiorna riepilogo 2026
+
+on:
+  schedule:
+    - cron: "30 5 * * *"     # 6:30 ora italiana
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Solo fino al 01/01/2027
+        id: data
+        run: |
+          if [ "$(TZ=Europe/Rome date +%Y%m%d)" -gt 20270101 ]; then echo "fine=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.data.outputs.fine != '1'
+      - uses: actions/setup-python@v5
+        if: steps.data.outputs.fine != '1'
+        with:
+          python-version: "3.12"
+      - name: Aggiorna e pubblica
+        if: steps.data.outputs.fine != '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python .github/scripts/aggiorna_wrap.py --push
