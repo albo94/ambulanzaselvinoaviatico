@@ -11,7 +11,7 @@ ogni mattina: non serve nessun PC acceso. A mano: python .github/scripts/aggiorn
 
 statistiche.json lo riscrive ogni notte (verso le 2:45) l'automazione Apps Script del
 gestionale missioni. Da li' arrivano SOLO i numeri aggregati:
-  - uscite 118 dell'anno (totale meno gettonate) e per mese, uscite a Selvino, top 5 comuni;
+  - uscite 118 dell'anno (gettonate comprese) e per mese, uscite a Selvino, top 5 comuni;
   - barre anno per anno, confronto con lo stesso periodo del 2025;
   - ore di turno (tutti / volontari) contro il 2025.
 Tutto il resto (codici, tempi di partenza, km, notte, ospedale, servizi extra, classifiche
@@ -60,12 +60,10 @@ def sub1(h, pat, nuovo, nome, flags=re.S):
 
 def calcola(d):
     m = per_anno(d["missioni"], ANNO)
-    gett = int(m.get("gettonate") or 0)
-    tot = m["totale"] - gett
+    # le gettonate (servizi estemporanei AREU) contano come uscite 118: decisione del
+    # Presidente del 20/12/2026. Il totale del JSON le comprende gia'.
+    tot = m["totale"]
     mesi = list(m["mesi"])
-    # la gettonata del 2026 e' di novembre (la pagina del 19/12 aveva N=29 con 30 nel JSON)
-    if gett:
-        mesi[10] -= gett
     if sum(mesi) != tot:
         raise SystemExit("Mesi (%d) e totale (%d) non tornano" % (sum(mesi), tot))
     comuni = sorted(((c["comune"], c["valori"][d["anni"].index(ANNO)]) for c in d["comuni"]),
@@ -76,7 +74,7 @@ def calcola(d):
     # data dei dati missioni: il JSON di stanotte copre fino a ieri
     agg = dt.datetime.fromisoformat(d["aggiornato"]).date()
     fino = min(agg - dt.timedelta(days=1), dt.date(ANNO, 12, 31))
-    anni = [(x["anno"], x["totale"] - int(x.get("gettonate") or 0)) for x in d["missioni"]
+    anni = [(x["anno"], x["totale"]) for x in d["missioni"]
             if x["anno"] <= ANNO]
     prec25 = None
     if d.get("annoCorrente") == ANNO and d.get("confronto"):
