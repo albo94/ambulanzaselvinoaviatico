@@ -165,7 +165,7 @@ def applica(h, c):
     alq = "nel 2026" if o["al"] >= "%d-12-31" % ANNO else "al %s" % data_it(c["al"])
     pt = round((o["oreTutti"] / o25["oreTutti"] - 1) * 100)
     pv = round((o["ore"] / o25["ore"] - 1) * 100)
-    h = sub1(h, r'(<p class="k">2026 contro 2025 · ore di turno coperte</p>\s*<p class="big">)[^<]*(</p>)',
+    h = sub1(h, r'(<p class="big" data-k="ore-turno">)[^<]*(</p>)',
              r'\g<1>+%d%%\g<2>' % pt, "percentuale ore")
     dt_ore = o["oreTutti"] - o25["oreTutti"]
     h = sub1(h, r'<p>In tutto il 2025 erano <b>[\d.]+</b>\. .*?</p>',
@@ -173,7 +173,7 @@ def applica(h, c):
              % (it(o25["oreTutti"]), alq, it(o["oreTutti"]), it(dt_ore // 100 * 100),
                 "." if o["al"] >= "%d-12-31" % ANNO else ", e l'anno non è ancora finito."),
              "testo ore")
-    h = sub1(h, r'(<p class="k">2026 contro 2025 · ore dei volontari</p>\s*<p class="big">)[^<]*(</p>)',
+    h = sub1(h, r'(<p class="big" data-k="ore-vol">)[^<]*(</p>)',
              r'\g<1>+%d%%\g<2>' % pv, "percentuale ore volontari")
     h = sub1(h, r'<p>Da <b>[\d.]+</b> in tutto il 2025 a <b>[\d.]+</b> [^.]*\. Più di [\d.]+ ore in più, tutte donate\.</p>',
              "<p>Da <b>%s</b> in tutto il 2025 a <b>%s</b> %s. Più di %s ore in più, tutte donate.</p>"

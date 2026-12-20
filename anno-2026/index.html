@@ -44,7 +44,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .months i{width:100%;background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1) .2s}
 .months .hi i{background:#ffd23f}
 .months b{font-size:12px;margin-bottom:3px}.yr{height:240px}.yr div{font-size:13px}.rk li b{white-space:nowrap}
-.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;margin:18px 0 12px;line-height:1.05;font-weight:800}.cloud span{white-space:nowrap}.sp{margin-top:12px}.sp p{margin:0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px;line-height:1.3}.sp b{font-size:16px}.sp i{font-style:normal;font-weight:700;color:#ffd23f;font-size:16px}.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 12px;margin:18px 0 12px;line-height:1.05;font-weight:800}.cloud span{white-space:nowrap}.sp{margin-top:12px}.sp p{margin:0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px;line-height:1.3}.sp b{font-size:16px}.sp i{font-style:normal;font-weight:700;color:#ffd23f;font-size:16px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 6px}.duo .big{font-size:clamp(52px,15vw,120px);margin:0;line-height:1}.duo p:not(.big){margin:4px 0 0;font-weight:700;font-size:15px}.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .names span{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;font-weight:700;font-size:16px}
 .c:not(.on) .bar i,.c:not(.on) .months i{transform:scale(0)}
 .c .in>*{transition:opacity .5s,transform .5s}
@@ -254,20 +254,14 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 
 <section class="c" style="background:#e8331b">
  <div class="in">
-  <p class="k">2026 contro 2025 · ore di turno coperte</p>
-  <p class="big">+28%</p>
-  <h2>di ore in ambulanza</h2>
+  <p class="k">2026 contro 2025 · ore</p>
+  <h2>Più ore in ambulanza, più ore regalate</h2>
+  <div class="duo">
+   <div><p class="big" data-k="ore-turno">+28%</p><p>ore di turno coperte</p></div>
+   <div><p class="big" data-k="ore-vol">+17%</p><p>ore dei volontari</p></div>
+  </div>
   <p>In tutto il 2025 erano <b>23.833</b>. Quest'anno, al 19 dicembre, siamo già a <b>30.539</b>: più di 6.700 ore in più, e l'anno non è ancora finito.</p>
- </div>
-</section>
-
-<section class="c" style="background:#ffd23f;color:#13204a">
- <div class="in">
-  <p class="k">2026 contro 2025 · ore dei volontari</p>
-  <p class="big">+17%</p>
-  <h2>di ore regalate dai volontari</h2>
   <p>Da <b>14.326</b> in tutto il 2025 a <b>16.699</b> al 19 dicembre. Più di 2.300 ore in più, tutte donate.</p>
-  <p>Grazie: questo numero è il vostro.</p>
  </div>
 </section>
 
