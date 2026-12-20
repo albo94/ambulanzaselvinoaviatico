@@ -61,8 +61,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .mini{padding-left:1.3em;margin:6px 0 0;font-size:16px}.mini li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)}.mini b{float:right}
 @media (max-aspect-ratio:1/1){.c[style*="--mp"]{background-position:center,var(--mp)!important}.c[style*="--ms"]{background-size:auto,var(--ms)!important;background-repeat:no-repeat!important;background-color:var(--mc)!important}}
 .blob{position:absolute;border-radius:50%;z-index:0}
-.trio{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);z-index:0}.trio i{background:center/cover}.trio::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(91,42,134,.58),rgba(91,42,134,.86))}
-@media (max-aspect-ratio:1/1){.trio{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}}
+.pol{display:flex;justify-content:center;margin:0 0 18px;padding-top:6px}.pol img{width:38%;aspect-ratio:1;object-fit:cover;background:#fff;padding:5px 5px 18px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.35)}.pol img:nth-child(1){transform:rotate(-7deg);margin-right:-7%}.pol img:nth-child(2){transform:rotate(3deg) translateY(-6px);z-index:1;position:relative}.pol img:nth-child(3){transform:rotate(8deg);margin-left:-7%}
 #prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
 #prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 #prog i.d{background:#fff}
@@ -467,8 +466,9 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c" style="background:#5b2a86">
- <div class="trio"><i style="background-image:url(foto/oltre1.jpg)"></i><i style="background-image:url(foto/oltre2.jpg)"></i><i style="background-image:url(foto/oltre3.jpg)"></i></div>
+ <div class="blob" style="width:360px;height:360px;background:#7b3fb0;right:-150px;top:-120px"></div>
  <div class="in">
+  <div class="pol"><img src="foto/oltre1.jpg" alt=""><img src="foto/oltre2.jpg" alt=""><img src="foto/oltre3.jpg" alt=""></div>
   <p class="k">Volontari · ore di attività fuori dai turni</p>
   <h2>Oltre il 118</h2>
   <ol class="rk">
