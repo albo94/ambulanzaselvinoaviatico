@@ -66,6 +66,9 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 @media (min-aspect-ratio:1/1){.ph{padding-left:calc(var(--pw,42%) + 34px);padding-right:34px}.ph::before{left:0;top:0;bottom:0;width:var(--pw,42%);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
 @media (max-aspect-ratio:1/1){.ph{align-items:flex-end}.ph.np{align-items:center}.ph.np::before{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}.ph::before{left:0;right:0;top:0;height:var(--ph,42%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
 @media (min-aspect-ratio:1/1){.ph .duo .big{font-size:60px}}
+/* mosaico da 4: sul computer due colonne riempite dall'alto in basso, sul telefono una fila */
+@media (min-aspect-ratio:1/1){.mos.m4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-auto-flow:column}}
+@media (max-aspect-ratio:1/1){.mos.m4{grid-template-columns:repeat(4,1fr)}}
 /* nuvoletta sulla foto (scheda delle 5 uscite): sopra la testa sul computer, di fianco sul telefono */
 .bolla{position:absolute;z-index:2;background:#fff;color:#13204a;font-weight:800;line-height:1.2;border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:rotate(-3deg)}
 .bolla::after{content:"";position:absolute;width:0;height:0}
@@ -513,7 +516,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph pm" style="--c:91,42,134">
- <div class="mos m3"><img src="foto/quinte1.jpg" alt="" style="object-position:50% 45%"><img src="foto/quinte2.jpg" alt="" style="object-position:50% 45%"><img src="foto/quinte3.jpg" alt="" style="object-position:50% 35%"></div>
+ <div class="mos m4"><img src="foto/quinte4.jpg" alt="" style="object-position:25% 45%"><img src="foto/quinte5.jpg" alt="" style="object-position:50% 22%"><img src="foto/quinte2.jpg" alt="" style="object-position:50% 45%"><img src="foto/quinte3.jpg" alt="" style="object-position:50% 35%"></div>
  <div class="in">
   <p class="k">Dietro le quinte · senza sirena</p>
   <h2>Chi risponde al telefono e chi tiene i conti</h2>
