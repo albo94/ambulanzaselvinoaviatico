@@ -73,6 +73,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .bolla{position:absolute;z-index:2;background:#fff;color:#13204a;font-weight:800;line-height:1.2;border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:rotate(-3deg)}
 .bolla::after{content:"";position:absolute;width:0;height:0}
 @media (min-aspect-ratio:1/1){.bolla{left:var(--bx,14%);top:var(--by,21%);font-size:22px;max-width:270px}.bolla::after{left:26px;bottom:-15px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:16px solid #fff}}
+@media (min-aspect-ratio:1/1){.bolla.b26{font-size:clamp(14px,1.05vw,19px);max-width:min(15vw,240px)}}
 @media (max-aspect-ratio:1/1){.bolla{left:var(--mx,40%);top:var(--my,8%);font-size:14px;max-width:165px;padding:9px 12px;border-radius:14px}.bolla::after{left:-13px;top:58%;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:15px solid #fff}}
 /* telefono.jpg: sul computer la volontaria sta sul bordo destro della foto; ingrandita, finisce verso il centro */
 @media (min-aspect-ratio:1/1){.ph.zt::before{background-size:auto 165%;background-position:100% 9%}}
@@ -267,7 +268,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph" style="--c:14,122,95;--img:url(foto/piu26.jpg);--fp:45% 60%">
- <div class="bolla" style="--bx:12%;--by:30%;--mx:52%;--my:9%">26 uscite in pi&ugrave;&hellip; cinque minuti di riposo me li sono meritati</div>
+ <div class="bolla b26" style="--bx:4%;--by:9%;--mx:52%;--my:9%">26 uscite in pi&ugrave;&hellip; cinque minuti di riposo me li sono meritati</div>
  <div class="in">
   <p class="k">2026 contro 2025 · uscite 118</p>
   <p class="big">+26</p>
@@ -331,7 +332,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/natale2.jpg) 45% 50%/cover">
+<section class="c ph pm np" style="--c:19,32,74">
+ <div class="mos m2"><img src="foto/settimana.jpg" alt="" style="object-position:50% 62%"><img src="foto/natale2.jpg" alt="" style="object-position:45% 48%"></div>
  <div class="in">
   <p class="k">Volontari · settimana dopo settimana</p>
   <h2>Ci siamo ogni settimana</h2>
@@ -365,7 +367,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(91,42,134,.58),rgba(91,42,134,.86)),url(foto/banchetto.jpg) 50% 45%/cover">
+<section class="c ph pm" style="--c:91,42,134">
+ <div class="mos m2"><img src="foto/tuttofare2.jpg" alt="" style="object-position:50% 68%"><img src="foto/banchetto.jpg" alt="" style="object-position:50% 40%"></div>
  <div class="in">
   <p class="k">Volontari · uscite 118 + programmati + manifestazioni + presìdi + formazione</p>
   <h2>I tuttofare</h2>
@@ -395,7 +398,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:14,122,95;--img:url(../images/servizi/trasporto/trasporti-programmati.jpg);--fp:50% 35%;--pw:56%">
+<section class="c ph pm" style="--c:14,122,95;--pw:56%">
+ <div class="mos m2"><img src="../images/servizi/trasporto/trasporti-programmati.jpg" alt="" style="object-position:50% 35%"><img src="foto/turnisti.jpg" alt="" style="object-position:50% 62%"></div>
  <div class="in">
   <p class="k">Volontari · giorni feriali, dalle 6 alle 20</p>
   <h2>I turnisti della settimana</h2>
@@ -479,7 +483,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#13204a">
+<section class="c ph" style="--c:19,32,74;--img:url(foto/pranzo.jpg);--fp:50% 55%">
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Pranzo saltato e sabati in divisa</h2>
@@ -517,7 +521,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph pm" style="--c:91,42,134">
- <div class="mos m4"><img src="foto/quinte4.jpg" alt="" style="object-position:25% 45%"><img src="foto/quinte5.jpg" alt="" style="object-position:50% 22%"><img src="foto/quinte2.jpg" alt="" style="object-position:50% 45%"><img src="foto/quinte3.jpg" alt="" style="object-position:50% 35%"></div>
+ <div class="mos m4"><img src="foto/quinte4.jpg" alt="" style="object-position:25% 45%"><img src="foto/quinte5.jpg" alt="" style="object-position:50% 22%"><img src="foto/quinte3.jpg" alt="" style="object-position:50% 35%"><img src="foto/quinte2.jpg" alt="" style="object-position:62% 45%"></div>
  <div class="in">
   <p class="k">Dietro le quinte · senza sirena</p>
   <h2>Chi risponde al telefono e chi tiene i conti</h2>
