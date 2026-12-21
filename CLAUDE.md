@@ -424,6 +424,24 @@ lo stesso nome di oggi (`AAAA_MM_GG Mezzo.pdf`), e una riga va in un registro de
   I dati sono **incorporati nella pagina** come JSON (`<script id=dati-checklist>`): la
   pagina non dipende da Drive per funzionare. Se cambiano gli Excel vanno rigenerati con
   `parse_check.py` e `parse_doc.py` in `_materiali/checklist/`.
+- **Settimanale o mensile** (dal 21/12/2026). Al passo 1 si sceglie «Check list settimanale»
+  (quella di sempre, predefinita) o «Controllo mensile»: pneumatici, spie, livelli, luci, crick,
+  ruota di scorta, segnalatori acustici, tergicristallo. Sono 19 voci sui Crafter e 18 sul Ducato,
+  che ha «Livello liquido batteria» al posto dello sterzo e non ha i lampeggianti.
+  - **Sorgente**: `CONTROLLI MENSILI/002 controlli ambulanze - mensili.xlsx`, un foglio per mezzo,
+    colonna A fra `CONTROLLI` e `DATA`.
+    - Si rigenera con `_materiali/checklist/aggiorna_mensili.py` (`--scrivi` per applicare).
+      Tocca solo la chiave `mensile` dei dati: `[{titolo, voci[]}]`, voci in sezioni (Livelli, Luci…).
+    - Il refuso «Segnalotori» si corregge nello script (`CORREZIONI`).
+  - **Danni**: il passo danni e i difetti aperti restano anche nel mensile.
+  - **Payload**: porta `tipo` (`settimanale`|`mensile`), e `VERSIONE` è `2026-12-v4` in pagina e backend.
+  - **Archivio**: se `tipo` è `mensile`, il backend salva in
+    `CONTROLLI MENSILI/ARCHIVIO CONTROLLI MENSILI/<anno>/`, la stessa cartella delle scansioni cartacee.
+    - La cartella dell'anno la crea il backend se manca.
+    - Il file si chiama `AAAA_MM_GG Mezzo mensile.pdf`, con titolo «Controllo mensile …».
+    - Nel registro va la colonna `tipo`, aggiunta in coda da `perIntestazione_()`.
+  - ⚠️ **Ordine di pubblicazione**: prima il backend, poi la pagina. Un backend vecchio non
+    conosce `tipo` e archivierebbe il mensile fra le check list settimanali, come `AAAA_MM_GG Mezzo.pdf`.
 - **Si compila a due livelli**, nell'ordine in cui si gira il mezzo (prima carburante,
   documenti e vano guida, poi zaini, gavoni, vano sanitario). Il **gruppo** è il contenitore
   che si apre — `BORSA PORTA PARAMETRI`, `LATO SINISTRO` — e dentro ci sono le **zone** da
