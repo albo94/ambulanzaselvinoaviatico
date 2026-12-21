@@ -84,6 +84,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 @media (min-aspect-ratio:1/1){.bolla.b26{font-size:clamp(14px,1.05vw,19px);max-width:min(15vw,240px)}}
 @media (max-aspect-ratio:1/1){.bolla{left:var(--mx,40%);top:var(--my,8%);font-size:14px;max-width:165px;padding:9px 12px;border-radius:14px}.bolla::after{left:-13px;top:58%;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:15px solid #fff}}
 /* telefono.jpg: sul computer la volontaria sta sul bordo destro della foto; ingrandita, finisce verso il centro */
+@media (min-aspect-ratio:1/1){.ph.z26::before{background-size:auto 170%;background-position:50% 62%}}
+@media (max-aspect-ratio:1/1){.ph.z26::before{background-size:auto 165%;background-position:44% 66%}}
 @media (min-aspect-ratio:1/1){.ph.zt::before{background-size:auto 165%;background-position:100% 9%}}
 .pm::before{display:none}.mos{position:absolute;z-index:0;display:grid;gap:3px}.mos img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 @media (min-aspect-ratio:1/1){.mos{left:0;top:0;bottom:0;width:var(--pw,42%)}.mos.m5{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.mos.m5 img:nth-child(3){grid-column:span 2}.mos.m2{grid-template-rows:1fr 1fr}.mos.m3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.mos.m3 img:first-child{grid-row:span 2}.mos.m7{grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1.2fr 1.4fr}.mos.m7 img{grid-column:span 6}.mos.m7 img:nth-child(3),.mos.m7 img:nth-child(4),.mos.m7 img:nth-child(5){grid-column:span 4}}
@@ -275,8 +277,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:14,122,95;--img:url(foto/piu26.jpg);--fp:45% 60%">
- <div class="bolla b26" style="--bx:4%;--by:9%;--mx:52%;--my:9%">26 uscite in pi&ugrave;&hellip; cinque minuti di riposo me li sono meritati</div>
+<section class="c ph z26" style="--c:14,122,95;--img:url(foto/piu26.jpg);--fp:45% 60%">
+ <div class="bolla b26" style="--bx:9%;--by:17%;--mx:50%;--my:6%">Ecco perch&eacute; quest&rsquo;anno ero pi&ugrave; stanco dell&rsquo;anno scorso&hellip;</div>
  <div class="in">
   <p class="k">2026 contro 2025 · uscite 118</p>
   <p class="big">+26</p>
@@ -340,8 +342,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph pm np" style="--c:19,32,74">
- <div class="mos m2"><img src="foto/settimana.jpg" alt="" style="object-position:50% 62%"><img src="foto/natale2.jpg" alt="" style="object-position:45% 48%"></div>
+<section class="c ph np" style="--c:19,32,74;--img:url(foto/settimana.jpg);--fp:40% 60%">
  <div class="in">
   <p class="k">Volontari · settimana dopo settimana</p>
   <h2>Ci siamo ogni settimana</h2>
@@ -375,8 +376,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph pm" style="--c:91,42,134">
- <div class="mos m2"><img src="foto/tuttofare2.jpg" alt="" style="object-position:50% 68%"><img src="foto/banchetto.jpg" alt="" style="object-position:50% 40%"></div>
+<section class="c ph" style="--c:91,42,134;--img:url(foto/tuttofare2.jpg);--fp:50% 62%">
  <div class="in">
   <p class="k">Volontari · uscite 118 + programmati + manifestazioni + presìdi + formazione</p>
   <h2>I tuttofare</h2>
