@@ -66,6 +66,14 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 @media (min-aspect-ratio:1/1){.ph{padding-left:calc(var(--pw,42%) + 34px);padding-right:34px}.ph::before{left:0;top:0;bottom:0;width:var(--pw,42%);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
 @media (max-aspect-ratio:1/1){.ph{align-items:flex-end}.ph.np{align-items:center}.ph.np::before{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}.ph::before{left:0;right:0;top:0;height:var(--ph,42%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
 @media (min-aspect-ratio:1/1){.ph .duo .big{font-size:60px}}
+/* "Piede pesante": foto con didascalia e la casella del punto di domanda per chi non ha la foto */
+.mos .mf{position:relative;margin:0;min-height:0;min-width:0;overflow:hidden}
+.mos .mf figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:#13204a;font-weight:800;font-size:14px;padding:3px 9px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.mos .mq{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;background:#13204a;color:#fff;padding:10px;min-height:0;min-width:0}
+.mos .mq .qm{font-size:clamp(48px,7vw,110px);font-weight:900;line-height:1;color:#ffd23f;transform:rotate(-8deg);display:block}
+.mos .mq b{font-size:clamp(15px,1.4vw,22px)}.mos .mq span:last-child{font-size:clamp(12px,1vw,16px);opacity:.9;max-width:220px}
+@media (min-aspect-ratio:1/1){.mos.mpp{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.mos.mpp>:nth-child(3){grid-column:span 2}}
+@media (max-aspect-ratio:1/1){.mos.mpp{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.mos.mpp>:first-child{grid-row:span 2}.mos .mf figcaption{font-size:11px;left:4px;bottom:4px;padding:2px 6px}.mos .mq{padding:4px}.mos .mq .qm{font-size:40px}.mos .mq b{font-size:12px}.mos .mq span:last-child{font-size:10px;line-height:1.15}}
 /* mosaico da 4: sul computer due colonne riempite dall'alto in basso, sul telefono una fila */
 @media (min-aspect-ratio:1/1){.mos.m4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-auto-flow:column}}
 @media (max-aspect-ratio:1/1){.mos.m4{grid-template-columns:repeat(4,1fr)}}
@@ -467,7 +475,14 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#e8331b">
+<section class="c ph pm" style="--c:232,51,27">
+ <div class="mos mpp">
+  <figure class="mf"><img src="foto/piede1.jpg" alt="" style="object-position:62% 40%"></figure>
+  <figure class="mf"><img src="foto/piede2.jpg" alt="" style="object-position:55% 40%"><figcaption>1&deg; Piero</figcaption></figure>
+  <figure class="mf"><img src="foto/piede3.jpg" alt="" style="object-position:50% 45%"><figcaption>2&deg; Pia</figcaption></figure>
+  <figure class="mf"><img src="foto/piede4.jpg" alt="" style="object-position:62% 40%"><figcaption>3&deg; Giordano</figcaption></figure>
+  <div class="mq"><span class="qm">?</span><b>4&deg; Fausto</b><span>troppo veloce per farsi fotografare</span></div>
+ </div>
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
   <h2>Piede pesante</h2>
