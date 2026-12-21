@@ -69,6 +69,9 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 /* "I turnisti della settimana": tre foto orizzontali, una sotto l'altra su PC */
 @media (min-aspect-ratio:1/1){.mos.m3v{grid-template-columns:1fr;grid-template-rows:1.14fr 1.78fr 1fr}}
 @media (max-aspect-ratio:1/1){.mos.m3v{grid-template-columns:1fr 1fr;grid-template-rows:2.3fr 1fr}.mos.m3v img:first-child{grid-column:span 2}.mos.m3v img:first-child{object-position:50% 8%!important}.mos.m3v img:nth-child(2){object-position:40% 45%!important}}
+/* Superpoteri (9 foto), Squadre miste (5), Dottori (3) */
+@media (min-aspect-ratio:1/1){.mos.m9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}.mos.m5s{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.mos.m5s img:nth-child(5){grid-column:span 2}}
+@media (max-aspect-ratio:1/1){.mos.m9{grid-template-columns:repeat(20,1fr);grid-template-rows:1fr 1fr}.mos.m9 img{grid-column:span 5}.mos.m9 img:nth-child(-n+5){grid-column:span 4}.mos.m5s{grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}.mos.m5s img{grid-column:span 2}.mos.m5s img:nth-child(-n+2){grid-column:span 3}}
 /* "Piede pesante": foto con didascalia e la casella del punto di domanda per chi non ha la foto */
 .mos .mf{position:relative;margin:0;min-height:0;min-width:0;overflow:hidden}
 .mos .mf figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:#13204a;font-weight:800;font-size:14px;padding:3px 9px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
@@ -584,7 +587,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#0b0f1e">
+<section class="c ph pm np" style="--c:11,15,30">
+ <div class="mos m9"><img src="foto/staff1.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff2.jpg" alt="" style="object-position:50% 50%"><img src="foto/staff3.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff4.jpg" alt="" style="object-position:50% 35%"><img src="foto/staff5.jpg" alt="" style="object-position:50% 25%"><img src="foto/staff6.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff7.jpg" alt="" style="object-position:50% 45%"><img src="foto/staff8.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff9.jpg" alt="" style="object-position:50% 12%"></div>
  <div class="in">
   <p class="k">Dipendenti · statistiche inutili ma vere</p>
   <h2>I superpoteri dello staff</h2>
@@ -604,7 +608,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#ffd23f;color:#13204a">
+<section class="c ph pm" style="--c:255,210,63;--pw:56%;color:#13204a">
+ <div class="mos m5s"><img src="foto/miste2.jpg" alt="" style="object-position:50% 40%"><img src="foto/miste3.jpg" alt="" style="object-position:40% 35%"><img src="foto/miste4.jpg" alt="" style="object-position:50% 40%"><img src="foto/miste5.jpg" alt="" style="object-position:50% 40%"><img src="foto/miste1.jpg" alt="" style="object-position:35% 38%"></div>
  <div class="in">
   <p class="k">Dipendenti, servizio civile e volontari · statistiche inutili ma vere</p>
   <h2>Squadre miste</h2>
@@ -654,7 +659,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#13204a">
+<section class="c ph pm" style="--c:19,32,74">
+ <div class="mos m3"><img src="foto/dott2.jpg" alt="" style="object-position:50% 30%"><img src="foto/dott1.jpg" alt="" style="object-position:50% 30%"><img src="foto/dott3.jpg" alt="" style="object-position:72% 40%"></div>
  <div class="in">
   <p class="k">2026 · fuori dall'ambulanza</p>
   <h2>Dottori in divisa</h2>
