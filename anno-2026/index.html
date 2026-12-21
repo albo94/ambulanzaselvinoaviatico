@@ -66,6 +66,13 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 @media (min-aspect-ratio:1/1){.ph{padding-left:calc(var(--pw,42%) + 34px);padding-right:34px}.ph::before{left:0;top:0;bottom:0;width:var(--pw,42%);-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}}
 @media (max-aspect-ratio:1/1){.ph{align-items:flex-end}.ph.np{align-items:center}.ph.np::before{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}.ph::before{left:0;right:0;top:0;height:var(--ph,42%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}}
 @media (min-aspect-ratio:1/1){.ph .duo .big{font-size:60px}}
+/* nuvoletta sulla foto (scheda delle 5 uscite): sopra la testa sul computer, di fianco sul telefono */
+.bolla{position:absolute;z-index:2;background:#fff;color:#13204a;font-weight:800;line-height:1.2;border-radius:18px;padding:12px 16px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:rotate(-3deg)}
+.bolla::after{content:"";position:absolute;width:0;height:0}
+@media (min-aspect-ratio:1/1){.bolla{left:14%;top:21%;font-size:22px;max-width:270px}.bolla::after{left:26px;bottom:-15px;border-left:9px solid transparent;border-right:9px solid transparent;border-top:16px solid #fff}}
+@media (max-aspect-ratio:1/1){.bolla{left:40%;top:8%;font-size:14px;max-width:165px;padding:9px 12px;border-radius:14px}.bolla::after{left:-13px;top:58%;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:15px solid #fff}}
+/* telefono.jpg: sul computer la volontaria sta sul bordo destro della foto; ingrandita, finisce verso il centro */
+@media (min-aspect-ratio:1/1){.ph.zt::before{background-size:auto 165%;background-position:100% 9%}}
 .pm::before{display:none}.mos{position:absolute;z-index:0;display:grid;gap:3px}.mos img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}
 @media (min-aspect-ratio:1/1){.mos{left:0;top:0;bottom:0;width:var(--pw,42%)}.mos.m5{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.mos.m5 img:nth-child(3){grid-column:span 2}.mos.m2{grid-template-rows:1fr 1fr}.mos.m3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.mos.m3 img:first-child{grid-row:span 2}.mos.m7{grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1.2fr 1.4fr}.mos.m7 img{grid-column:span 6}.mos.m7 img:nth-child(3),.mos.m7 img:nth-child(4),.mos.m7 img:nth-child(5){grid-column:span 4}}
 @media (max-aspect-ratio:1/1){.mos{left:0;right:0;top:0;height:var(--ph,42%)}.mos.m5{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.mos.m5 img:first-child{grid-row:span 2}.mos.m2{grid-template-columns:1fr 1fr}.mos.m3{grid-template-columns:repeat(3,1fr)}.mos.m7{grid-template-columns:repeat(12,1fr);grid-template-rows:1fr 1fr}.mos.m7 img{grid-column:span 3}.mos.m7 img:nth-child(-n+3){grid-column:span 4}.pm.np .mos{bottom:0;height:auto;opacity:.3;-webkit-mask-image:none;mask-image:none}}
@@ -157,7 +164,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:232,51,27;--img:url(foto/telefono.jpg);--fp:72% 16%">
+<section class="c ph zt" style="--c:232,51,27;--img:url(foto/telefono.jpg);--fp:72% 16%">
  <div class="in">
   <p class="k">Le giornate più impegnative</p>
   <h2>Quando il telefono non smetteva di suonare</h2>
@@ -174,6 +181,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph" style="--c:255,210,63;--img:url(foto/turno5.jpg);--fp:42% 50%;color:#13204a">
+ <div class="bolla">Una mattinata tranquilla, dicevano&hellip;</div>
  <div class="in">
   <p class="k">Il turno più impegnativo</p>
   <p class="big">5</p>
