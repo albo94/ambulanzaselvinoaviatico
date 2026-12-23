@@ -66,20 +66,21 @@ def sub1(h, pat, nuovo, nome, flags=re.S):
 def calcola(d):
     m = per_anno(d["missioni"], ANNO)
     # le gettonate (servizi estemporanei AREU) contano come uscite 118: decisione del
-    # Presidente del 20/12/2026. Il JSON le ESCLUDE da totale, mesi e comuni (le conta solo
-    # in "gettonate"): fino al 23/12/2026 qui si credeva il contrario e ne mancavano 3.
+    # Presidente del 20/12/2026. Dal 23/12/2026 il JSON le comprende gia' (gettonateIncluse);
+    # in un JSON senza quel segno mancano da totale, mesi e comuni e si aggiungono qui.
     gett = int(m.get("gettonate") or 0)
-    if gett != sum(GETTONATE["mesi"].values()):
+    incluse = bool(d.get("gettonateIncluse"))
+    if not incluse and gett != sum(GETTONATE["mesi"].values()):
         raise SystemExit("Gettonate nel JSON: %d, attese %d. Aggiornare GETTONATE (righe GET "
                          "del foglio missioni, tab 118)." % (gett, sum(GETTONATE["mesi"].values())))
-    tot = m["totale"] + gett
+    tot = m["totale"] + (0 if incluse else gett)
     mesi = list(m["mesi"])
-    for k, v in GETTONATE["mesi"].items():
+    for k, v in ({} if incluse else GETTONATE["mesi"]).items():
         mesi[k - 1] += v
     if sum(mesi) != tot:
         raise SystemExit("Mesi (%d) e totale (%d) non tornano" % (sum(mesi), tot))
     comuni = sorted(((c["comune"], c["valori"][d["anni"].index(ANNO)]
-                      + GETTONATE["comuni"].get(c["comune"], 0)) for c in d["comuni"]),
+                      + (0 if incluse else GETTONATE["comuni"].get(c["comune"], 0))) for c in d["comuni"]),
                     key=lambda x: -x[1])
     ore = per_anno(d["oreEmergenza"], ANNO)
     ore25 = per_anno(d["oreEmergenza"], ANNO - 1)
