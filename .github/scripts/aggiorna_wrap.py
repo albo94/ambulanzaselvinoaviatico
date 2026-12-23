@@ -37,6 +37,11 @@ JSON = os.path.join(SITO, "dati", "statistiche.json")
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto",
         "settembre", "ottobre", "novembre", "dicembre"]
 LETTERE = "GFMAMGLASOND"
+# righe GET del foglio missioni 2026: 08/08 Vertova, 09/08 Aviatico, 13/08 Selvino
+GETTONATE = {"mesi": {8: 3}, "comuni": {"Vertova": 1, "Aviatico": 1, "Selvino": 1}}
+# uscite 118 del 2025 dal 1 gennaio al giorno di dicembre indicato (foglio missioni 2025)
+AL_GIORNO_2025 = {19: 492, 20: 492, 21: 493, 22: 497, 23: 498, 24: 500, 25: 504, 26: 504,
+                  27: 505, 28: 509, 29: 512, 30: 512, 31: 519}
 
 
 def it(n):
@@ -61,12 +66,20 @@ def sub1(h, pat, nuovo, nome, flags=re.S):
 def calcola(d):
     m = per_anno(d["missioni"], ANNO)
     # le gettonate (servizi estemporanei AREU) contano come uscite 118: decisione del
-    # Presidente del 20/12/2026. Il totale del JSON le comprende gia'.
-    tot = m["totale"]
+    # Presidente del 20/12/2026. Il JSON le ESCLUDE da totale, mesi e comuni (le conta solo
+    # in "gettonate"): fino al 23/12/2026 qui si credeva il contrario e ne mancavano 3.
+    gett = int(m.get("gettonate") or 0)
+    if gett != sum(GETTONATE["mesi"].values()):
+        raise SystemExit("Gettonate nel JSON: %d, attese %d. Aggiornare GETTONATE (righe GET "
+                         "del foglio missioni, tab 118)." % (gett, sum(GETTONATE["mesi"].values())))
+    tot = m["totale"] + gett
     mesi = list(m["mesi"])
+    for k, v in GETTONATE["mesi"].items():
+        mesi[k - 1] += v
     if sum(mesi) != tot:
         raise SystemExit("Mesi (%d) e totale (%d) non tornano" % (sum(mesi), tot))
-    comuni = sorted(((c["comune"], c["valori"][d["anni"].index(ANNO)]) for c in d["comuni"]),
+    comuni = sorted(((c["comune"], c["valori"][d["anni"].index(ANNO)]
+                      + GETTONATE["comuni"].get(c["comune"], 0)) for c in d["comuni"]),
                     key=lambda x: -x[1])
     ore = per_anno(d["oreEmergenza"], ANNO)
     ore25 = per_anno(d["oreEmergenza"], ANNO - 1)
@@ -74,11 +87,14 @@ def calcola(d):
     # data dei dati missioni: il JSON di stanotte copre fino a ieri
     agg = dt.datetime.fromisoformat(d["aggiornato"]).date()
     fino = min(agg - dt.timedelta(days=1), dt.date(ANNO, 12, 31))
-    anni = [(x["anno"], x["totale"]) for x in d["missioni"]
+    anni = [(x["anno"], tot if x["anno"] == ANNO else x["totale"]) for x in d["missioni"]
             if x["anno"] <= ANNO]
     prec25 = None
     if d.get("annoCorrente") == ANNO and d.get("confronto"):
-        prec25 = d["confronto"]["missioni"]["prec"]
+        # il "prec" del JSON arriva al giorno in cui gira (un giorno oltre "fino"):
+        # per dicembre si usa il totale 2025 allo stesso giorno, letto dal foglio 2025
+        prec25 = AL_GIORNO_2025.get(fino.day) if fino.month == 12 else None
+        prec25 = prec25 or d["confronto"]["missioni"]["prec"]
     if fino >= dt.date(ANNO, 12, 31):
         prec25 = per_anno(d["missioni"], ANNO - 1)["totale"]
     return dict(tot=tot, mesi=mesi, comuni=comuni, ore=ore, ore25=ore25, al=al, fino=fino,
@@ -100,6 +116,9 @@ def applica(h, c):
              r'\g<1>%d\g<2>' % tot, "uscite totali")
     h = sub1(h, r'E \d+ volte la chiamata era proprio a Selvino\.',
              "E %d volte la chiamata era proprio a Selvino." % selv, "volte a Selvino")
+    h, n = re.subn(r'content="\d+ uscite, ', 'content="%d uscite, ' % tot, h)   # anteprima del link
+    if n != 2:
+        raise SystemExit("Non trovo le descrizioni dell'anteprima: niente scritto.")
 
     # 2. mesi (grafico) e mese record
     mx = max(c["mesi"])
