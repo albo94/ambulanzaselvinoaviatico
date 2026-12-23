@@ -101,6 +101,18 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .pol{display:flex;justify-content:center;margin:0 0 18px;padding-top:6px}.pol img{width:38%;aspect-ratio:1;object-fit:cover;background:#fff;padding:5px 5px 18px;border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,.35)}.pol img:nth-child(1){transform:rotate(-7deg);margin-right:-7%}.pol img:nth-child(2){transform:rotate(3deg) translateY(-6px);z-index:1;position:relative}.pol img:nth-child(3){transform:rotate(8deg);margin-left:-7%}
 /* "Oltre il 118" su schermo largo: polaroid grandi a sinistra, testo a destra; il telefono resta com'era */
 @media (min-aspect-ratio:1/1){.pl{padding-left:50%;padding-right:5%}.pl .in{position:static;max-width:520px}.pl .in>*{position:relative;z-index:1}.pl .pol{position:absolute;left:3%;width:45%;top:0;bottom:0;margin:0;padding:0;flex-wrap:wrap;justify-content:center;align-content:center;gap:3vh 2vw}.pl .pol img{width:min(19vw,37vh);margin:0}.pl .pol img:nth-child(1){transform:rotate(-5deg)}.pl .pol img:nth-child(2){transform:rotate(4deg) translateY(2vh)}.pl .pol img:nth-child(3){transform:rotate(-2deg)}}
+/* foto del 23/12/2026: regalate (6), turnisti intere, squadre miste (6), notte, gufo, servizio civile */
+.stelle,.monti{position:absolute;left:0;right:0;z-index:0;pointer-events:none}.stelle{top:0;bottom:0}.stelle i{position:absolute;border-radius:50%;background:#fff}
+.monti{bottom:0;width:100%;height:17%;display:block}.luna{position:absolute;z-index:0;right:13%;top:11%;width:clamp(46px,7vw,92px);aspect-ratio:1;border-radius:50%;box-shadow:inset -14px -8px 0 0 #fff3c4;transform:rotate(-15deg)}
+@media (min-aspect-ratio:1/1){.mpp .mq .qm{font-size:clamp(70px,8vw,130px)!important}.bolla.bs{font-size:clamp(16px,1.35vw,24px);max-width:16vw}}
+.gufo{display:flex;align-items:center;gap:14px}.gufo h2{flex:1;margin-bottom:6px}.gufo svg{width:78px;flex:none;transform:rotate(5deg)}
+.mos.m6r{grid-template-columns:repeat(6,1fr);grid-template-rows:1.15fr 1fr 1.25fr}.mos.m6r img{grid-column:span 2}.mos.m6r img:nth-child(-n+2){grid-column:span 3}.mos.m6r img:nth-child(3){grid-column:span 6}
+.mos.m6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+.mos.m3t{grid-template-columns:1fr 1.125fr;grid-template-rows:1fr 1fr;aspect-ratio:2.125/1.5}.mos.m3t img:nth-child(2){grid-column:2;grid-row:1/3}.mos.m3t img:nth-child(3){grid-column:1;grid-row:2}
+@media (min-aspect-ratio:1/1){.mos.m3t{bottom:auto;top:50%;transform:translateY(-50%)}.bolla.bs::after{left:-13px;bottom:auto;top:55%;border:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:16px solid #fff}
+.ph.sc::before{bottom:auto;aspect-ratio:1;top:-3%;-webkit-mask-image:linear-gradient(#000 86%,transparent),linear-gradient(90deg,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 86%,transparent),linear-gradient(90deg,#000 90%,transparent);mask-composite:intersect}
+.mos.mpp{grid-template-rows:1fr 1.1fr 1.15fr!important}}
+@media (max-aspect-ratio:1/1){.mos.m3t{height:auto;max-height:var(--ph)}.bolla.bs{max-width:37%}.fitt .in{padding:0}.fitt .k{font-size:13px;margin-bottom:6px}.fitt h2{font-size:28px;margin-bottom:8px}.fitt p:not(.k){font-size:14px!important;margin-top:8px}.fitt .mini{font-size:15px}.fitt .mini li{padding:2px 0}.fitt small{margin-top:8px;font-size:12px}.fitt .rk{margin-top:6px}.fitt .rk li{font-size:17px!important;padding:5px 0}.mos.m6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.mos.mpp{grid-template-columns:1fr 1.25fr 1fr!important}.mos.mpp>:first-child{grid-column:3;grid-row:1!important}.mos.mpp>:nth-child(2){grid-column:1;grid-row:1}.mos.mpp .mq .qm{font-size:64px}.mos.mpp .mq b{font-size:15px}.mos.mpp .mq span:last-child{font-size:12px}.mos.mpp>:nth-child(3){grid-column:2;grid-row:1/3}.mos.mpp>:nth-child(4){grid-column:1;grid-row:2}.mos.mpp>:nth-child(5){grid-column:3;grid-row:2}.gufo svg{width:58px}}
 #prog{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
 #prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}
 #prog i.d{background:#fff}
@@ -259,7 +271,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(14,122,95,.58),rgba(14,122,95,.86)),url(foto/cena.jpg) 50% 55%/cover">
+<section class="c ph" style="--c:14,122,95;--img:url(foto/oreinpiu.jpg);--fp:0% 38%">
+ <div class="bolla b26" style="--bx:9%;--by:14%;--mx:44%;--my:9%">Ancora cinque minuti&hellip; tanto le ore in pi&ugrave; le abbiamo gi&agrave; fatte!</div>
  <div class="in">
   <p class="k">Rispetto al servizio base H24</p>
   <p class="big" style="font-size:clamp(70px,24vw,130px)">+5.410</p>
@@ -289,7 +302,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:232,51,27;--img:url(foto/regalate.jpg);--fp:40% 45%;--pw:56%">
+<section class="c ph pm" style="--c:232,51,27;--pw:56%">
+ <div class="mos m6r"><img src="foto/reg1.jpg" alt="" style="object-position:50% 45%"><img src="foto/reg2.jpg" alt="" style="object-position:50% 60%"><img src="foto/reg3.jpg" alt="" style="object-position:50% 40%"><img src="foto/reg4.jpg" alt="" style="object-position:45% 60%"><img src="foto/reg5.jpg" alt="" style="object-position:50% 55%"><img src="foto/reg6.jpg" alt="" style="object-position:40% 75%"></div>
  <div class="in">
   <p class="k">2026 contro 2025 · ore</p>
   <h2>Più ore in ambulanza, più ore regalate</h2>
@@ -344,7 +358,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#13204a">
+<section class="c" style="background:linear-gradient(rgba(19,32,74,.7),rgba(19,32,74,.88)),url(foto/cena.jpg) 50% 55%/cover">
  <div class="in">
   <p class="k">Volontari · settimana dopo settimana</p>
   <h2>Ci siamo ogni settimana</h2>
@@ -394,8 +408,10 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#0b0f1e">
- <div class="blob" style="width:6px;height:6px;background:#fff;left:20%;top:16%;box-shadow:120px 40px #fff,240px -10px #fff,60px 120px #fff,300px 90px #fff,180px 160px #fff"></div>
+<section class="c notte" style="background:linear-gradient(#02030a 0%,#070d26 45%,#13224d 82%,#22345f 100%)">
+ <div class="stelle" aria-hidden="true"><i style="left:91.6%;top:77.9%;width:6px;height:6px;opacity:0.45"></i><i style="left:13.8%;top:18.2%;width:3px;height:3px;opacity:0.45"></i><i style="left:22.7%;top:38.9%;width:2px;height:2px;opacity:0.45"></i><i style="left:51.2%;top:61.0%;width:2px;height:2px;opacity:0.45"></i><i style="left:21.2%;top:5.8%;width:2px;height:2px;opacity:0.6"></i><i style="left:61.9%;top:79.7%;width:2px;height:2px;opacity:0.8"></i><i style="left:95.9%;top:25.2%;width:2px;height:2px;opacity:0.45"></i><i style="left:80.8%;top:17.0%;width:3px;height:3px;opacity:1"></i><i style="left:67.2%;top:15.9%;width:6px;height:6px;opacity:0.6"></i><i style="left:58.1%;top:9.5%;width:3px;height:3px;opacity:0.45"></i><i style="left:56.7%;top:77.3%;width:2px;height:2px;opacity:0.8"></i><i style="left:88.7%;top:38.9%;width:2px;height:2px;opacity:0.8"></i><i style="left:15.7%;top:52.0%;width:2px;height:2px;opacity:1"></i><i style="left:93.7%;top:16.2%;width:2px;height:2px;opacity:0.45"></i><i style="left:62.8%;top:34.1%;width:2px;height:2px;opacity:0.6"></i><i style="left:68.3%;top:79.9%;width:6px;height:6px;opacity:0.45"></i><i style="left:53.8%;top:81.1%;width:4px;height:4px;opacity:0.45"></i><i style="left:34.9%;top:80.0%;width:3px;height:3px;opacity:1"></i><i style="left:19.9%;top:9.0%;width:3px;height:3px;opacity:0.6"></i><i style="left:75.0%;top:39.3%;width:2px;height:2px;opacity:0.6"></i><i style="left:68.7%;top:47.1%;width:2px;height:2px;opacity:0.8"></i><i style="left:10.8%;top:16.0%;width:2px;height:2px;opacity:1"></i><i style="left:54.5%;top:36.6%;width:2px;height:2px;opacity:0.45"></i><i style="left:82.0%;top:11.6%;width:4px;height:4px;opacity:0.6"></i><i style="left:25.3%;top:78.2%;width:2px;height:2px;opacity:0.8"></i><i style="left:56.1%;top:45.8%;width:2px;height:2px;opacity:1"></i><i style="left:79.4%;top:81.1%;width:2px;height:2px;opacity:0.45"></i><i style="left:34.1%;top:4.9%;width:2px;height:2px;opacity:1"></i><i style="left:21.0%;top:56.8%;width:2px;height:2px;opacity:1"></i><i style="left:74.1%;top:78.4%;width:3px;height:3px;opacity:0.8"></i><i style="left:52.6%;top:26.5%;width:2px;height:2px;opacity:0.6"></i><i style="left:29.6%;top:28.3%;width:2px;height:2px;opacity:0.8"></i><i style="left:27.8%;top:76.5%;width:2px;height:2px;opacity:1"></i><i style="left:68.7%;top:33.3%;width:2px;height:2px;opacity:0.6"></i><i style="left:50.2%;top:11.7%;width:3px;height:3px;opacity:0.45"></i><i style="left:28.2%;top:63.8%;width:2px;height:2px;opacity:0.45"></i><i style="left:26.4%;top:70.2%;width:2px;height:2px;opacity:1"></i><i style="left:5.2%;top:66.8%;width:2px;height:2px;opacity:0.6"></i><i style="left:36.5%;top:14.6%;width:6px;height:6px;opacity:0.45"></i><i style="left:29.7%;top:9.2%;width:4px;height:4px;opacity:0.6"></i><i style="left:5.0%;top:12.5%;width:4px;height:4px;opacity:0.6"></i><i style="left:97.6%;top:13.8%;width:4px;height:4px;opacity:0.6"></i><i style="left:60.1%;top:49.7%;width:2px;height:2px;opacity:0.45"></i><i style="left:14.1%;top:10.3%;width:6px;height:6px;opacity:0.6"></i><i style="left:21.2%;top:36.7%;width:2px;height:2px;opacity:0.6"></i><i style="left:53.1%;top:20.3%;width:3px;height:3px;opacity:0.8"></i><i style="left:35.9%;top:80.6%;width:2px;height:2px;opacity:0.45"></i><i style="left:49.2%;top:30.7%;width:2px;height:2px;opacity:0.6"></i><i style="left:21.6%;top:35.1%;width:2px;height:2px;opacity:0.45"></i><i style="left:58.8%;top:35.7%;width:2px;height:2px;opacity:0.8"></i><i style="left:91.0%;top:80.5%;width:4px;height:4px;opacity:1"></i><i style="left:97.2%;top:39.1%;width:2px;height:2px;opacity:1"></i><i style="left:63.4%;top:23.1%;width:4px;height:4px;opacity:0.45"></i><i style="left:71.5%;top:14.3%;width:2px;height:2px;opacity:1"></i><i style="left:54.2%;top:12.6%;width:2px;height:2px;opacity:1"></i><i style="left:47.4%;top:14.5%;width:4px;height:4px;opacity:0.8"></i><i style="left:12.5%;top:4.4%;width:3px;height:3px;opacity:0.6"></i><i style="left:53.1%;top:18.6%;width:2px;height:2px;opacity:0.8"></i><i style="left:34.1%;top:61.4%;width:2px;height:2px;opacity:0.6"></i><i style="left:7.2%;top:64.7%;width:2px;height:2px;opacity:0.45"></i><i style="left:69.3%;top:27.5%;width:2px;height:2px;opacity:0.45"></i><i style="left:95.3%;top:5.7%;width:3px;height:3px;opacity:0.45"></i><i style="left:98.3%;top:54.1%;width:2px;height:2px;opacity:0.45"></i><i style="left:65.4%;top:13.4%;width:6px;height:6px;opacity:0.6"></i><i style="left:48.9%;top:61.2%;width:2px;height:2px;opacity:0.8"></i><i style="left:96.6%;top:3.0%;width:6px;height:6px;opacity:1"></i></div>
+ <div class="luna" aria-hidden="true"></div>
+ <svg class="monti" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a1230" d="M0 200V120L90 70l70 45 110-85 95 80 80-45 120 75 95-90 110 85 90-50 140 75v120z"/><path fill="#03050d" d="M0 200v-45l120-40 130 45 140-60 150 65 130-45 150 50 180-55v85z"/></svg>
  <div class="in">
   <p class="k">Volontari · più turni di notte (0-6)</p>
   <h2>Il popolo della notte</h2>
@@ -409,8 +425,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph pm" style="--c:14,122,95;--pw:min(50%,49vh)">
- <div class="mos m3v"><img src="foto/turnisti3.jpg" alt="" style="object-position:50% 10%"><img src="foto/turnisti.jpg" alt="" style="object-position:50% 60%"><img src="foto/turnisti2.jpg" alt="" style="object-position:50% 40%"></div>
+<section class="c ph pm fitt" style="--c:14,122,95;--pw:min(66%,136vh)">
+ <div class="mos m3t"><img src="foto/turnisti3.jpg" alt="" style="object-position:50% 50%"><img src="foto/turnisti.jpg" alt="" style="object-position:50% 50%"><img src="foto/turnisti2.jpg" alt="" style="object-position:50% 50%"></div>
  <div class="in">
   <p class="k">Volontari · giorni feriali, dalle 6 alle 20</p>
   <h2>I turnisti della settimana</h2>
@@ -424,11 +440,12 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:#ff5a1f">
+<section class="c ph" style="--c:226,74,18;--img:url(foto/gufo.jpg);--fp:50% 5%;--pw:48%">
+ <div class="bolla b26 bs" style="--bx:30.5%;--by:12%;--mx:60%;--my:10%">No, ma tranquilli: oggi non chiamano!</div>
  <div class="in">
   <p class="k">Uscite in rapporto alle ore di turno</p>
-  <h2>Le calamite delle chiamate</h2>
-  <p style="font-size:16px">Quando ci sono loro in turno, il telefono suona di più. In media un volontario esce <b>una volta ogni 21 ore</b> di turno; loro molto più spesso.</p>
+  <div class="gufo"><h2>Le calamite delle chiamate</h2><svg viewBox="0 0 100 120" role="img" aria-label="Un gufo"><path d="M18 30 14 6l22 12a44 44 0 0 1 28 0L86 6l-4 24c8 12 10 28 8 44-3 24-18 36-40 36S13 98 10 74c-2-16 0-32 8-44z" fill="#5b3418"/><path d="M50 60c18 0 26 14 24 28-2 13-11 20-24 20s-22-7-24-20c-2-14 6-28 24-28z" fill="#e9c79a"/><path d="M36 78q4 5 8 0m12 0q4 5 8 0M46 90q4 5 8 0" fill="none" stroke="#5b3418" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="42" r="17" fill="#fff"/><circle cx="68" cy="42" r="17" fill="#fff"/><circle cx="34" cy="43" r="8" fill="#13204a"/><circle cx="66" cy="43" r="8" fill="#13204a"/><circle cx="37" cy="40" r="2.5" fill="#fff"/><circle cx="69" cy="40" r="2.5" fill="#fff"/><path d="M50 48l7 9-7 10-7-10z" fill="#ffd23f"/><path d="M36 109v7m6-7v7m16-7v7m6-7v7" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <p style="font-size:16px">Quando ci sono loro in turno, il telefono suona di più. In media un volontario esce <b>una volta ogni 21 ore</b> di turno; loro molto più spesso. E chi dice «oggi non chiamano» è un <b>gufo</b>: il telefono lo sente.</p>
   <div class="duo">
    <div><p class="k" style="margin:6px 0 0">Volontari</p><ol class="mini"><li>Giorgia <b>10 h</b></li><li>Piero <b>10 h</b></li><li>Fausto <b>11 h</b></li><li>Mattia <b>11 h</b></li><li>Sissi <b>11 h</b></li></ol></div>
    <div><p class="k" style="margin:6px 0 0">Dipendenti</p><ol class="mini"><li>Brisso <b>9 h</b></li><li>Martina <b>10 h</b></li><li>Gaia <b>11 h</b></li><li>Alice <b>13 h</b></li><li>Marta <b>14 h</b></li></ol></div>
@@ -482,9 +499,9 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  <div class="mos mpp">
   <figure class="mf"><img src="foto/piede3.jpg" alt="" style="object-position:50% 35%"></figure>
   <figure class="mf"><img src="foto/piede2.jpg" alt="" style="object-position:40% 60%"></figure>
-  <figure class="mf"><img src="foto/piede1.jpg" alt="" style="object-position:62% 40%"></figure>
-  <figure class="mf"><img src="foto/piede4.jpg" alt="" style="object-position:50% 45%"></figure>
   <div class="mq"><span class="qm">?</span><b>Fausto dov&rsquo;&egrave;?</b><span>Forse &egrave; troppo veloce per farsi fotografare&hellip;</span></div>
+  <figure class="mf"><img src="foto/piede4.jpg" alt="" style="object-position:50% 45%"></figure>
+  <figure class="mf"><img src="foto/piede5.jpg" alt="" style="object-position:50% 25%"></figure>
  </div>
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
@@ -551,7 +568,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph" style="--c:232,51,27;--img:url(foto/serviziocivile.jpg);--fp:100% 72%">
+<section class="c ph sc" style="--c:232,51,27;--img:url(foto/serviziocivile.jpg);--fp:50% 100%;--pw:50%;--ph:47%">
  <div class="in">
   <p class="k">Servizio civile</p>
   <h2>Tina e Martin: 818 ore a testa</h2>
@@ -573,7 +590,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph pm np" style="--c:11,15,30">
- <div class="mos m9"><img src="foto/staff1.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff2.jpg" alt="" style="object-position:50% 50%"><img src="foto/staff3.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff4.jpg" alt="" style="object-position:50% 35%"><img src="foto/staff5.jpg" alt="" style="object-position:50% 25%"><img src="foto/staff6.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff7.jpg" alt="" style="object-position:50% 45%"><img src="foto/staff8.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff9.jpg" alt="" style="object-position:50% 12%"></div>
+ <div class="mos m9"><img src="foto/staff1.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff2.jpg" alt="" style="object-position:50% 50%"><img src="foto/staff5.jpg" alt="" style="object-position:50% 25%"><img src="foto/staff4.jpg" alt="" style="object-position:50% 35%"><img src="foto/staff3.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff6.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff7.jpg" alt="" style="object-position:50% 45%"><img src="foto/staff8.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff10.jpg" alt="" style="object-position:50% 30%"></div>
  <div class="in">
   <p class="k">Dipendenti · statistiche inutili ma vere</p>
   <h2>I superpoteri dello staff</h2>
@@ -609,8 +626,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph pm" style="--c:255,210,63;--pw:56%;color:#13204a">
- <div class="mos m5s"><img src="foto/miste2.jpg" alt="" style="object-position:50% 40%"><img src="foto/miste3.jpg" alt="" style="object-position:40% 35%"><img src="foto/miste4.jpg" alt="" style="object-position:50% 40%"><img src="foto/miste5.jpg" alt="" style="object-position:50% 40%"><img src="foto/miste1.jpg" alt="" style="object-position:35% 38%"></div>
+<section class="c ph pm fitt" style="--c:255,210,63;--pw:56%;color:#13204a">
+ <div class="mos m6"><img src="foto/miste2.jpg" alt="" style="object-position:50% 60%"><img src="foto/miste3.jpg" alt="" style="object-position:40% 60%"><img src="foto/miste4.jpg" alt="" style="object-position:50% 45%"><img src="foto/miste6.jpg" alt="" style="object-position:50% 45%"><img src="foto/miste7.jpg" alt="" style="object-position:50% 45%"><img src="foto/miste8.jpg" alt="" style="object-position:50% 27%"></div>
  <div class="in">
   <p class="k">Dipendenti, servizio civile e volontari · statistiche inutili ma vere</p>
   <h2>Squadre miste</h2>
