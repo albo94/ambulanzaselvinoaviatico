@@ -220,9 +220,6 @@ def applica(h, c):
              % ("anno intero" if o["al"] >= "%d-12-31" % ANNO else "fino al %s" % data_it(c["al"])),
              "nota riepilogo")
 
-    # 8. nota finale
-    h = sub1(h, r'<small>Missioni e servizi fino al [^.]*\. ',
-             "<small>Missioni e servizi fino al %s %d. " % (data_it(fino), ANNO), "nota finale")
     return h
 
 
