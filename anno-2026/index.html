@@ -80,6 +80,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .mos .mq b{font-size:clamp(15px,1.4vw,22px)}.mos .mq span:last-child{font-size:clamp(12px,1vw,16px);opacity:.9;max-width:220px}
 @media (min-aspect-ratio:1/1){.mos.mpp{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.mos.mpp>:nth-child(3){grid-column:span 2}}
 @media (max-aspect-ratio:1/1){.mos.mpp{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}.mos.mpp>:first-child{grid-row:span 2}.mos .mf figcaption{font-size:11px;left:4px;bottom:4px;padding:2px 6px}.mos .mq{padding:4px}.mos .mq .qm{font-size:40px}.mos .mq b{font-size:12px}.mos .mq span:last-child{font-size:10px;line-height:1.15}}
+/* "Ci siamo stati anche qui": 2 foto, 1 larga, 3 in basso (computer e telefono) */
+.mos.m6q{grid-template-columns:repeat(24,1fr);grid-template-rows:1fr 1fr 1fr}.mos.m6q img{grid-column:span 12}.mos.m6q img:nth-child(3){grid-column:span 24}.mos.m6q img:nth-child(4){grid-column:span 7}.mos.m6q img:nth-child(5){grid-column:span 11}.mos.m6q img:nth-child(6){grid-column:span 6}
 /* mosaico da 4: sul computer due colonne riempite dall'alto in basso, sul telefono una fila */
 @media (min-aspect-ratio:1/1){.mos.m4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-auto-flow:column}}
 @media (max-aspect-ratio:1/1){.mos.m4{grid-template-columns:repeat(4,1fr)}}
@@ -270,7 +272,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph pm" style="--c:255,90,31;--pw:50%">
- <div class="mos m5"><img src="foto/qui4.jpg" alt="" style="object-position:45% 40%"><img src="foto/qui1.jpg" alt="" style="object-position:50% 35%"><img src="foto/qui3.jpg" alt="" style="object-position:50% 55%"><img src="foto/qui5.jpg" alt="" style="object-position:50% 55%"><img src="foto/qui6.jpg" alt="" style="object-position:40% 50%"></div>
+ <div class="mos m6q"><img src="foto/qui4.jpg" alt="" style="object-position:45% 40%"><img src="foto/qui1.jpg" alt="" style="object-position:50% 35%"><img src="foto/qui3.jpg" alt="" style="object-position:50% 55%"><img src="foto/qui5b.jpg" alt="" style="object-position:35% 45%"><img src="foto/qui7.jpg" alt="" style="object-position:55% 62%"><img src="foto/qui6b.jpg" alt="" style="object-position:45% 15%"></div>
  <div class="in">
   <p class="k">E non solo 118</p>
   <h2>Ci siamo stati anche qui</h2>
