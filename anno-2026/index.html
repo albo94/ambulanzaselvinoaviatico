@@ -46,7 +46,10 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .months b{font-size:12px;margin-bottom:3px}.yr{height:240px}.yr div{font-size:13px}.rk li b{white-space:nowrap;flex:none}
 .rk.fit{margin-top:8px}.rk.fit li{padding:6px 0}@media(max-height:760px){.sp p{padding-top:3px!important;padding-bottom:3px!important}}.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px 12px;margin:10px 0 6px;line-height:1.02;font-weight:800}.cloud span{white-space:nowrap}.sp{margin-top:12px}.sp p{margin:0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px;line-height:1.3}.sp b{font-size:16px}.sp i{font-style:normal;font-weight:700;color:#ffd23f;font-size:16px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 6px}.duo .big{font-size:clamp(46px,14vw,78px);margin:0;line-height:1}.duo p:not(.big){margin:4px 0 0;font-weight:700;font-size:15px}.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .names span{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;font-weight:700;font-size:16px}
-.c:not(.on) .bar i,.c:not(.on) .months i{transform:scale(0)}
+/* istogramma elisoccorso (scheda dei codici): altezze in px, 6 per missione */
+.in>.elit{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);font-weight:800}
+.eli{display:flex;align-items:flex-end;gap:12px;margin-top:10px}.eli div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700}.eli b{font-size:16px;font-weight:900}.eli i{display:block;width:100%;margin:3px 0 4px;background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1) .4s}.eli .hi i{background:#ff8a1f}
+.c:not(.on) .bar i,.c:not(.on) .months i,.c:not(.on) .eli i{transform:scale(0)}
 .c .in>*{transition:opacity .5s,transform .5s}
 .c:not(.on) .in>*{opacity:0;transform:translateY(14px)}
 .c.on .in>*:nth-child(2){transition-delay:.12s}.c.on .in>*:nth-child(3){transition-delay:.24s}.c.on .in>*:nth-child(4){transition-delay:.36s}.c.on .in>*:nth-child(5){transition-delay:.48s}
@@ -166,6 +169,8 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
    <div class="bar" style="color:#3ddc84"><span>Verde</span><i style="width:30%"></i><span>97</span></div>
   </div>
   <p>Il giallo resta il nostro pane quotidiano: sei uscite su dieci.</p>
+  <p class="elit">E 14 volte è arrivato l'elisoccorso</p>
+  <div class="eli" role="img" aria-label="Missioni con l'elisoccorso: 7 nel 2022, 8 nel 2023, 6 nel 2024, 9 nel 2025, 14 nel 2026"><div><b>7</b><i style="height:42px"></i><span>2022</span></div><div><b>8</b><i style="height:48px"></i><span>2023</span></div><div><b>6</b><i style="height:36px"></i><span>2024</span></div><div><b>9</b><i style="height:54px"></i><span>2025</span></div><div class="hi"><b>14</b><i style="height:84px"></i><span>2026</span></div></div>
  </div>
 </section>
 
