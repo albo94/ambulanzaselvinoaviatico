@@ -51,6 +51,12 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .anni{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35)}.anni .k{margin-bottom:6px}.anni h2{font-size:28px;margin-bottom:0}
 .months i{flex-shrink:0}#months{height:152px;margin-top:40px}.anni .yr{height:135px;margin-top:34px}
 @media (max-height:660px){.volte .big{font-size:70px}.volte .k{margin-bottom:4px}.volte~p{margin-top:6px;font-size:14px;line-height:1.35}.anni{margin-top:10px;padding-top:8px}.anni .k{margin-bottom:2px}.anni h2{font-size:23px}.anni .yr{height:92px;margin-top:32px}.anni p:not(.k){font-size:14px;margin-top:8px;line-height:1.35}.anni small{font-size:11.5px}}
+/* telefono (27/12/2026): nelle schede con la foto di gruppo di sfondo (.fb) la foto va in una fascia in alto e il testo sotto, cosi' non copre i volti.
+   Lo decide lo script in fondo (.su) se restano almeno 125 px; su PC, o se non c'e' posto, resta lo sfondo. */
+@media (max-aspect-ratio:1/1){.fb.su{background:rgb(var(--c))!important;align-items:flex-end}.fb.su::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:var(--ph);background:var(--img) var(--fp)/cover;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.mos.m6r{grid-template-rows:.95fr 1.15fr 1fr}.mos.m6r img:nth-child(1){object-position:50% 25%!important}.mos.m6r img:nth-child(2){object-position:50% 48%!important}
+.mos.m4 img:nth-child(4){object-position:68% 40%!important}
+.cop .k{font-size:13px;margin-bottom:4px}.cop h2{font-size:27px;margin-bottom:4px}.cop p:not(.k){font-size:14.5px!important;margin-top:6px;line-height:1.35}.cop .rk{margin-top:4px}.cop .rk li{font-size:17px!important;padding:4px 0}.cop .rk li:first-child{font-size:20px!important}.mos.m2c img:first-child{object-position:50% 40%!important}.mos.m2c img:last-child{object-position:50% 6%!important}}
 /* istogramma elisoccorso (scheda dei codici): altezze in px, 6 per missione */
 .in>.elit{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);font-weight:800}
 .eli{display:flex;align-items:flex-end;gap:12px;margin-top:10px}.eli div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700}.eli b{font-size:16px;font-weight:900}.eli i{display:block;width:100%;margin:3px 0 4px;background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1) .4s}.eli .hi i{background:#ff8a1f}
@@ -145,7 +151,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 <div id="prog"></div>
 <main id="deck">
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/tutti.jpg) 50% 50%/cover">
+<section class="c fb" style="--c:255,90,31;--img:url(foto/tutti.jpg);--fp:50% 62%;background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/tutti.jpg) 50% 50%/cover">
  <div class="in">
   <p class="k">Volontari Selvino Aviatico</p>
   <p class="big">2026</p>
@@ -308,7 +314,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/gruppo.jpg) 50% 55%/cover">
+<section class="c fb" style="--c:19,32,74;--img:url(foto/gruppo.jpg);--fp:55% 80%;background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/gruppo.jpg) 50% 55%/cover">
  <div class="in">
   <p class="k">In turno abbiamo passato</p>
   <p class="mid">31.690 ore</p>
@@ -353,7 +359,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c fits" style="background:linear-gradient(rgba(19,32,74,.62),rgba(19,32,74,.88)),url(foto/ore100.jpg) 50% 72%/cover">
+<section class="c fits fb" style="--c:19,32,74;--img:url(foto/ore100.jpg);--fp:50% 62%;background:linear-gradient(rgba(19,32,74,.62),rgba(19,32,74,.88)),url(foto/ore100.jpg) 50% 72%/cover">
  <div class="in">
   <p class="k">Quante ore, volontario per volontario</p>
   <h2>47 volontari oltre le 100 ore.</h2>
@@ -386,7 +392,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/cena2026.jpg) 50% 50%/cover;color:#13204a">
+<section class="c fb" style="--c:255,210,63;--img:url(foto/cena2026.jpg);--fp:50% 45%;background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/cena2026.jpg) 50% 50%/cover;color:#13204a">
  <div class="in">
   <p class="k">Volontari · più ore di volontariato</p>
   <h2>I più disponibili</h2>
@@ -429,7 +435,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(91,42,134,.72),rgba(91,42,134,.9)),url(foto/settimana.jpg) 50% 50%/cover">
+<section class="c fb" style="--c:91,42,134;--img:url(foto/settimana.jpg);--fp:50% 52%;background:linear-gradient(rgba(91,42,134,.72),rgba(91,42,134,.9)),url(foto/settimana.jpg) 50% 50%/cover">
  <div class="in">
   <p class="k">Volontari · uscite 118 + programmati + manifestazioni + presìdi + formazione</p>
   <h2>I tuttofare</h2>
@@ -491,7 +497,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c ph pm fits" style="--c:255,210,63;--pw:50%;color:#13204a">
+<section class="c ph pm fits cop" style="--c:255,210,63;--pw:50%;color:#13204a">
  <div class="mos m2 m2c"><img src="foto/coppie.jpg" alt="" style="object-position:50% 48%"><img src="foto/coppie2.jpg" alt="" style="object-position:60% 40%"></div>
  <div class="in">
   <p class="k">Volontari · statistiche inutili ma vere</p>
@@ -631,7 +637,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 </section>
 
 <section class="c ph pm np spd" style="--c:11,15,30">
- <div class="mos m9"><img src="foto/staff1.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff2.jpg" alt="" style="object-position:50% 50%"><img src="foto/staff5.jpg" alt="" style="object-position:50% 25%"><img src="foto/staff4.jpg" alt="" style="object-position:50% 35%"><img src="foto/staff3.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff6.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff7.jpg" alt="" style="object-position:50% 45%"><img src="foto/staff8.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff10.jpg" alt="" style="object-position:50% 30%"></div>
+ <div class="mos m9"><img src="foto/staff1.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff2.jpg" alt="" style="object-position:50% 50%"><img src="foto/staff5.jpg" alt="" style="object-position:50% 25%"><img src="foto/staff4.jpg" alt="" style="object-position:50% 35%"><img src="foto/staff3.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff6.jpg" alt="" style="object-position:50% 30%"><img src="foto/staff7.jpg" alt="" style="object-position:50% 45%"><img src="foto/staff8.jpg" alt="" style="object-position:50% 40%"><img src="foto/staff11.jpg" alt="" style="object-position:75% 20%"></div>
  <div class="in">
   <p class="k">Dipendenti · statistiche inutili ma vere</p>
   <h2>I superpoteri dello staff</h2>
@@ -704,7 +710,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/esame.jpg) 50% 64%/cover;color:#13204a">
+<section class="c fb" style="--c:255,210,63;--img:url(foto/esame.jpg);--fp:50% 56%;background:linear-gradient(rgba(255,210,63,.72),rgba(255,210,63,.90)),url(foto/esame.jpg) 50% 64%/cover;color:#13204a">
  <div class="in">
   <p class="k">Benvenuti in squadra</p>
   <p class="big">20</p>
@@ -757,7 +763,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/piazza.jpg) 40% 55%/cover">
+<section class="c fb" style="--c:255,90,31;--img:url(foto/piazza.jpg);--fp:62% 58%;background:linear-gradient(rgba(255,90,31,.58),rgba(255,90,31,.86)),url(foto/piazza.jpg) 40% 55%/cover">
  <div class="in">
   <p class="big" style="font-size:clamp(70px,24vw,120px)">Grazie.</p>
   <h2>A ognuno di voi, per ogni turno, ogni notte, ogni chilometro.</h2>
@@ -770,7 +776,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 <button class="nav" id="pv" aria-label="Scheda precedente"></button>
 <button class="nav" id="nx" aria-label="Scheda successiva"></button>
 <script>
-(function(){function f(){var v=innerHeight<innerWidth;document.querySelectorAll('.ph').forEach(function(c){if(v){c.style.removeProperty('--ph');return}var h=c.clientHeight,i=c.querySelector('.in').offsetHeight,a=h-i-40-14;c.style.setProperty('--ph',Math.round(Math.min(h*.55,a))+'px');c.classList.toggle('np',a<110)})}addEventListener('resize',f);addEventListener('load',f);f()})();
+(function(){function f(){var v=innerHeight<innerWidth;document.querySelectorAll('.ph').forEach(function(c){if(v){c.style.removeProperty('--ph');return}var h=c.clientHeight,i=c.querySelector('.in').offsetHeight,a=h-i-40-14;c.style.setProperty('--ph',Math.round(Math.min(h*.55,a))+'px');c.classList.toggle('np',a<110)});document.querySelectorAll('.fb').forEach(function(c){c.classList.remove('su');if(v)return;c.classList.add('su');var h=c.clientHeight,a=h-c.querySelector('.in').offsetHeight-54;if(a<125)c.classList.remove('su');else c.style.setProperty('--ph',Math.round(Math.min(h*.55,a))+'px')})}addEventListener('resize',f);addEventListener('load',f);f()})();
 </script>
 <script>
 {
