@@ -46,11 +46,11 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
 .months b{font-size:12px;margin-bottom:3px}.yr{height:240px}.yr div{font-size:13px}.rk li b{white-space:nowrap;flex:none}
 .rk.fit{margin-top:8px}.rk.fit li{padding:6px 0}@media(max-height:760px){.sp p{padding-top:3px!important;padding-bottom:3px!important}}.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1px 12px;margin:10px 0 6px;line-height:1.02;font-weight:800}.cloud span{white-space:nowrap}.sp{margin-top:12px}.sp p{margin:0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px;line-height:1.3}.sp b{font-size:16px}.sp i{font-style:normal;font-weight:700;color:#ffd23f;font-size:16px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 6px}.duo .big{font-size:clamp(46px,14vw,78px);margin:0;line-height:1}.duo p:not(.big){margin:4px 0 0;font-weight:700;font-size:15px}.names{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .names span{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;font-weight:700;font-size:16px}
-/* scheda "529 volte" unita al grafico dei mesi (27/12/2026): numero e "volte" sulla stessa riga, colonne in scala */
+/* scheda "529 volte" con le uscite anno per anno (27/12/2026): numero e "volte" sulla stessa riga, colonne in scala */
 .volte{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:14px}.volte .k{grid-column:span 2}.volte .big{font-size:clamp(84px,25vw,120px)}.volte h2{margin:0}
-.in>.k.mesi{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35);margin-bottom:6px}.k.mesi+h2{font-size:28px;margin-bottom:0}
-#months{height:112px;margin-top:30px}#months i{flex-shrink:0}
-@media (max-height:660px){.volte .big{font-size:76px}.volte~p{margin-top:8px;font-size:15px}.in>.k.mesi{margin-top:12px;padding-top:10px}.k.mesi+h2{font-size:24px}#months{height:84px;margin-top:26px}}
+.anni{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.35)}.anni .k{margin-bottom:6px}.anni h2{font-size:28px;margin-bottom:0}
+.months i{flex-shrink:0}#months{height:152px;margin-top:40px}.anni .yr{height:135px;margin-top:34px}
+@media (max-height:660px){.volte .big{font-size:70px}.volte .k{margin-bottom:4px}.volte~p{margin-top:6px;font-size:14px;line-height:1.35}.anni{margin-top:10px;padding-top:8px}.anni .k{margin-bottom:2px}.anni h2{font-size:23px}.anni .yr{height:92px;margin-top:32px}.anni p:not(.k){font-size:14px;margin-top:8px;line-height:1.35}.anni small{font-size:11.5px}}
 /* istogramma elisoccorso (scheda dei codici): altezze in px, 6 per missione */
 .in>.elit{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);font-weight:800}
 .eli{display:flex;align-items:flex-end;gap:12px;margin-top:10px}.eli div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700}.eli b{font-size:16px;font-weight:900}.eli i{display:block;width:100%;margin:3px 0 4px;background:#fff;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1) .4s}.eli .hi i{background:#ff8a1f}
@@ -155,7 +155,7 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
  </div>
 </section>
 
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(../images/servizi/emergenza/ambulanza3.jpg) 55% 45%/cover">
+<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/mezzi4.jpg) 50% 65%/cover">
  <div class="in">
   <div class="volte">
   <p class="k">Quest'anno il 118 ci ha chiamato</p>
@@ -163,10 +163,13 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
   <h2>volte</h2>
   </div>
   <p>Ci sono giorni tranquilli e giorni in cui non ci si ferma mai. E 224 volte la chiamata era proprio a Selvino.</p>
-  <p class="k mesi">Il mese più caldo, in tutti i sensi</p>
-  <h2>Luglio: 95 uscite</h2>
-  <div class="months" id="months"></div>
-  <p>E il 10 luglio il record: <b>8 uscite in un solo giorno</b>.</p>
+  <div class="anni">
+  <p class="k">Anno dopo anno · uscite 118</p>
+  <h2>Mai così tante</h2>
+  <div class="months yr"><div class=""><b>333</b><i style="height:16%"></i>19</div><div class=""><b>357</b><i style="height:25%"></i>20</div><div class=""><b>328</b><i style="height:14%"></i>21</div><div class=""><b>453</b><i style="height:61%"></i>22</div><div class=""><b>459</b><i style="height:64%"></i>23</div><div class=""><b>455</b><i style="height:62%"></i>24</div><div class=""><b>519</b><i style="height:86%"></i>25</div><div class="hi"><b>529</b><i style="height:90%"></i>26</div></div>
+  <small style="margin-top:6px">Le barre partono da 300 uscite, per far vedere meglio le differenze</small>
+  <p>Erano 333 nel 2019. Quest'anno siamo già a <b>529</b>, e mancano ancora 5 giorni: il record del 2025 (519) è già battuto, di 10 uscite.</p>
+  </div>
  </div>
 </section>
 
@@ -193,6 +196,15 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
   <h2 style="margin-top:14px">Due terzi del giro della Terra.</h2>
   <p>Su e giù per i tornanti dell'Altopiano, fra Alzano, Seriate e San Giovanni Bianco.</p>
   <small>Contachilometri delle due ambulanze 118, del Ducato e del T5, al 22 dicembre</small>
+ </div>
+</section>
+
+<section class="c" style="background:linear-gradient(rgba(232,51,27,.58),rgba(232,51,27,.86)),url(foto/luglio.jpg) 50% 50%/cover">
+ <div class="in">
+  <p class="k">Il mese più caldo, in tutti i sensi</p>
+  <h2>Luglio: 95 uscite</h2>
+  <div class="months" id="months"></div>
+  <p>E il 10 luglio il record: <b>8 uscite in un solo giorno</b>.</p>
  </div>
 </section>
 
@@ -314,16 +326,6 @@ small{display:block;margin-top:18px;font-size:13px;opacity:.75}
   <h2>ore in più</h2>
   <p>Il servizio base, 3 persone in ambulanza 24 ore su 24 per tutto l'anno, vale 26.280 ore. Noi ne abbiamo coperte il <b>21% in più</b>, soprattutto grazie al quarto soccorritore in equipaggio.</p>
   <small>24 ore × 3 persone × 365 giorni = 26.280 ore</small>
- </div>
-</section>
-
-<section class="c" style="background:linear-gradient(rgba(19,32,74,.58),rgba(19,32,74,.86)),url(foto/mezzi4.jpg) 50% 65%/cover">
- <div class="in">
-  <p class="k">Anno dopo anno · uscite 118</p>
-  <h2>Mai così tante</h2>
-  <div class="months yr"><div class=""><b>333</b><i style="height:16%"></i>19</div><div class=""><b>357</b><i style="height:25%"></i>20</div><div class=""><b>328</b><i style="height:14%"></i>21</div><div class=""><b>453</b><i style="height:61%"></i>22</div><div class=""><b>459</b><i style="height:64%"></i>23</div><div class=""><b>455</b><i style="height:62%"></i>24</div><div class=""><b>519</b><i style="height:86%"></i>25</div><div class="hi"><b>529</b><i style="height:90%"></i>26</div></div>
-  <small style="margin-top:6px">Le barre partono da 300 uscite, per far vedere meglio le differenze</small>
-  <p>Erano 333 nel 2019. Quest'anno siamo già a <b>529</b>, e mancano ancora 5 giorni: il record del 2025 (519) è già battuto, di 10 uscite.</p>
  </div>
 </section>
 
