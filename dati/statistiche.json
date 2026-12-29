@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-28T02:43:33+01:00",
+ "aggiornato": "2026-12-29T02:43:03+01:00",
  "annoCorrente": 2026,
  "anni": [
   2019,
@@ -161,7 +161,7 @@
   },
   {
    "anno": 2026,
-   "totale": 531,
+   "totale": 534,
    "mesi": [
     30,
     29,
@@ -174,7 +174,7 @@
     37,
     43,
     30,
-    38
+    41
    ],
    "fonte": "dettaglio",
    "parziale": true,
@@ -388,7 +388,7 @@
     9,
     3,
     5,
-    5
+    6
    ]
   },
   {
@@ -1053,6 +1053,32 @@
     0,
     1
    ]
+  },
+  {
+   "comune": "Serina Bagnella",
+   "valori": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "comune": "Fioraio Al Serio",
+   "valori": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
   }
  ],
  "altopiano": [
@@ -1093,8 +1119,8 @@
   },
   {
    "anno": 2026,
-   "quota": 0.522,
-   "totale": 531
+   "quota": 0.519,
+   "totale": 534
   }
  ],
  "km": [
@@ -1135,7 +1161,7 @@
   },
   {
    "anno": 2026,
-   "km": 19630,
+   "km": 19826,
    "interrotte": 26
   }
  ],
@@ -1251,18 +1277,18 @@
   },
   {
    "anno": 2026,
-   "ore": 16987,
-   "oreTutti": 31146,
-   "giorni": 361,
-   "al": "2026-12-27"
+   "ore": 17031,
+   "oreTutti": 31231,
+   "giorni": 362,
+   "al": "2026-12-28"
   }
  ],
  "confronto": {
   "finoAMese": 12,
-  "giorno": 28,
+  "giorno": 29,
   "missioni": {
-   "prec": 509,
-   "corr": 531
+   "prec": 512,
+   "corr": 534
   },
   "ore": {
    "prec": 1597,
