@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T02:43:03+01:00",
+ "aggiornato": "2026-12-30T02:42:51+01:00",
  "annoCorrente": 2026,
  "anni": [
   2019,
@@ -161,7 +161,7 @@
   },
   {
    "anno": 2026,
-   "totale": 534,
+   "totale": 536,
    "mesi": [
     30,
     29,
@@ -174,7 +174,7 @@
     37,
     43,
     30,
-    41
+    43
    ],
    "fonte": "dettaglio",
    "parziale": true,
@@ -232,7 +232,7 @@
     26,
     36,
     37,
-    51
+    52
    ]
   },
   {
@@ -340,6 +340,19 @@
    ]
   },
   {
+   "comune": "Fiorano al Serio",
+   "valori": [
+    2,
+    2,
+    2,
+    6,
+    4,
+    6,
+    8,
+    7
+   ]
+  },
+  {
    "comune": "Zogno",
    "valori": [
     2,
@@ -350,19 +363,6 @@
     5,
     5,
     4
-   ]
-  },
-  {
-   "comune": "Fiorano al Serio",
-   "valori": [
-    2,
-    2,
-    2,
-    6,
-    4,
-    6,
-    8,
-    6
    ]
   },
   {
@@ -1068,7 +1068,7 @@
    ]
   },
   {
-   "comune": "Fioraio Al Serio",
+   "comune": "Sambusita",
    "valori": [
     0,
     0,
@@ -1119,8 +1119,8 @@
   },
   {
    "anno": 2026,
-   "quota": 0.519,
-   "totale": 534
+   "quota": 0.517,
+   "totale": 536
   }
  ],
  "km": [
@@ -1161,7 +1161,7 @@
   },
   {
    "anno": 2026,
-   "km": 19826,
+   "km": 19927,
    "interrotte": 26
   }
  ],
@@ -1277,21 +1277,21 @@
   },
   {
    "anno": 2026,
-   "ore": 17031,
-   "oreTutti": 31231,
-   "giorni": 362,
-   "al": "2026-12-28"
+   "ore": 17076,
+   "oreTutti": 31303,
+   "giorni": 363,
+   "al": "2026-12-29"
   }
  ],
  "confronto": {
   "finoAMese": 12,
-  "giorno": 29,
+  "giorno": 30,
   "missioni": {
    "prec": 512,
-   "corr": 534
+   "corr": 536
   },
   "ore": {
-   "prec": 1597,
+   "prec": 1621,
    "corr": 2068
   }
  }
