@@ -44,6 +44,10 @@ AL_GIORNO_2025 = {19: 492, 20: 492, 21: 493, 22: 497, 23: 498, 24: 500, 25: 504,
                   27: 505, 28: 509, 29: 512, 30: 512, 31: 519}
 
 
+# ore di turno del 2025, anno chiuso: dal 01/01/2027 il JSON porta solo 2026 e 2027
+ORE_2025 = {"anno": 2025, "ore": 14326, "oreTutti": 23833}
+
+
 def it(n):
     return "{:,}".format(int(round(n))).replace(",", ".")
 
@@ -83,7 +87,7 @@ def calcola(d):
                       + (0 if incluse else GETTONATE["comuni"].get(c["comune"], 0))) for c in d["comuni"]),
                     key=lambda x: -x[1])
     ore = per_anno(d["oreEmergenza"], ANNO)
-    ore25 = per_anno(d["oreEmergenza"], ANNO - 1)
+    ore25 = next((x for x in d["oreEmergenza"] if x.get("anno") == ANNO - 1), ORE_2025)
     al = dt.date.fromisoformat(ore["al"])
     # data dei dati missioni: il JSON di stanotte copre fino a ieri
     agg = dt.datetime.fromisoformat(d["aggiornato"]).date()
@@ -189,8 +193,8 @@ def applica(h, c):
              r'\g<1>+%d%%\g<2>' % pt, "percentuale ore")
     dt_ore = o["oreTutti"] - o25["oreTutti"]
     h = sub1(h, r'<p>In tutto il 2025 erano <b>[\d.]+</b>\. .*?</p>',
-             "<p>In tutto il 2025 erano <b>%s</b>. Quest'anno, %s, siamo già a <b>%s</b>: più di %s ore in più%s</p>"
-             % (it(o25["oreTutti"]), alq, it(o["oreTutti"]), it(dt_ore // 100 * 100),
+             "<p>In tutto il 2025 erano <b>%s</b>. %s <b>%s</b>: più di %s ore in più%s</p>"
+             % (it(o25["oreTutti"]), "Nel 2026 siamo arrivati a" if finito else "Quest'anno, %s, siamo già a" % alq, it(o["oreTutti"]), it(dt_ore // 100 * 100),
                 "." if o["al"] >= "%d-12-31" % ANNO else ", e l'anno non è ancora finito."),
              "testo ore")
     h = sub1(h, r'(<p class="big" data-k="ore-vol">)[^<]*(</p>)',
