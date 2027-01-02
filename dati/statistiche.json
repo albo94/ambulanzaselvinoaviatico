@@ -1,5 +1,5 @@
 {
- "aggiornato": "2027-01-01T02:43:09+01:00",
+ "aggiornato": "2027-01-02T02:43:04+01:00",
  "annoCorrente": 2027,
  "anni": [
   2019,
@@ -183,9 +183,9 @@
   },
   {
    "anno": 2027,
-   "totale": 2,
+   "totale": 3,
    "mesi": [
-    2,
+    3,
     0,
     0,
     0,
@@ -216,7 +216,7 @@
     208,
     200,
     224,
-    1
+    2
    ]
   },
   {
@@ -1230,7 +1230,7 @@
   {
    "anno": 2027,
    "quota": 1,
-   "totale": 2
+   "totale": 3
   }
  ],
  "km": [
@@ -1276,7 +1276,7 @@
   },
   {
    "anno": 2027,
-   "km": 6,
+   "km": 40,
    "interrotte": 0
   }
  ],
@@ -1385,17 +1385,18 @@
   },
   {
    "anno": 2027,
-   "ore": 5359,
-   "oreTutti": 12494,
-   "pianificate": true
+   "ore": 39,
+   "oreTutti": 83,
+   "giorni": 1,
+   "al": "2027-01-01"
   }
  ],
  "confronto": {
   "finoAMese": 1,
-  "giorno": 1,
+  "giorno": 2,
   "missioni": {
-   "prec": 3,
-   "corr": 2
+   "prec": 5,
+   "corr": 3
   },
   "ore": {
    "prec": 0,
